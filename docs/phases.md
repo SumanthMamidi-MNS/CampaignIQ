@@ -23,15 +23,16 @@ Living plan, focused on completion. Results are announced 2026-12-15.
 - `evaluation/main.py`: sample scoring vs expected (allocations, metric values, comparisons, refs overlap) and per-case checks for evidence, reasoning and decision on the scored run. It writes `evaluation.md` (one verdict per case) and `usage_report.md`.
 - **Success:** the reports are generated from a real run.
 
-## Phase 5 — Full run, packaging and docs
+## Phase 5 — Full run, packaging and docs (in progress)
 - Full 500-case LLM run, then `start.bat`, the solution README, `code.zip`, `output.csv` and `chat_transcript.zip` (`log.txt` + `agent-trace.zip`).
 - **Success:** every SUBMISSION.md check passes. Upload only with explicit user approval.
 
 ## Remaining / next
-- Status 2026-12-12: 60 tests pass, ruff clean, offline 37/37 sample allocations, start.bat verified offline.
-- Next (needs keys): build the creative catalog, then an LLM run on the 37 samples. Tune prompts and the number-grounding strictness against the evaluator's sample scores (proposed-test and creative presence are currently 0/7 offline), then the full 500-case run.
-- Then: solution README, code.zip, chat_transcript.zip (log.txt + agent-trace.zip).
-- Needs from the user: GEMINI_API_KEY and GROQ_API_KEY in .env, and confirmation of the git author identity (commits are held).
+- Status 2026-12-13 (IST): 101 tests pass, ruff clean. Live LLM sample run: 37/37 allocations, 270/270 metrics, 7/7 proposed tests and 7/7 creatives where expected, 0 unrequested, citations 95% recall / 99% precision.
+- Creative catalog built (91 media files). Model pool: gemini-3.5-flash → 3.5-flash-lite → 3.1-flash-lite → Groq gpt-oss-120b → qwen3.8 (3.5-flash free tier is 20 requests/day).
+- In progress: full 500-case LLM run (resumable under one run id).
+- Next: run the evaluator on the full run, fill in the README results, run code/scripts/package_submission.py (code.zip, output.csv, chat_transcript.zip), then final verification and commit. Optional last: a small read-only trace viewer for the interview demo.
+- Upload only with explicit user approval.
 
 ## Notes
 - If a phase runs long, the plan shifts. Don't ship unfinished work to keep to a schedule.
