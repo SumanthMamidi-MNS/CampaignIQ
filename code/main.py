@@ -59,8 +59,20 @@ def _git_commit() -> str | None:
         return None
 
 
-def _resume_row(store: DataStore, req: Request, partial: dict[str, dict], tdir: Path) -> dict | None:
+LLM_STAGES = {"interpret", "compose", "plan_case"}
+
+
+def _degraded(trace: dict | None) -> bool:
+    """True when an LLM stage of this case fell back to the deterministic path (e.g. quota exhausted)."""
+    return any(s.get("type") == "fallback" and s.get("name") in LLM_STAGES for s in (trace or {}).get("steps", []))
+
+
+def _resume_row(
+    store: DataStore, req: Request, partial: dict[str, dict], tdir: Path, redo_fallbacks: bool = False
+) -> dict | None:
     t = load_trace(req.case_id, tdir)
+    if redo_fallbacks and _degraded(t):
+        return None
     row = (t or {}).get("final_row")
     if row is None:
         row = partial.get(req.case_id)
@@ -124,7 +136,7 @@ def run_llm(args, store: DataStore, requests: list[Request], out: Path) -> tuple
     stats = {"llm_calls": 0, "cache_hits": 0, "fallbacks": 0, "overrides_applied": 0, "overrides_dropped": 0, "validator_issues": 0}
     todo = []
     for r in requests:
-        row = _resume_row(store, r, partial, tdir) if args.resume else None
+        row = _resume_row(store, r, partial, tdir, args.redo_fallbacks) if args.resume else None
         if row is not None:
             rows[r.case_id] = row
             resumed += 1
@@ -191,6 +203,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=1, help="parallel cases (LLM mode)")
     ap.add_argument("--resume", action="store_true", help="reuse cases whose trace has a valid final_row")
     ap.add_argument("--out", help="output path")
+    ap.add_argument(
+        "--redo-fallbacks",
+        action="store_true",
+        help="with --resume: re-plan cases whose LLM stages fell back to the deterministic path",
+    )
     args = ap.parse_args(argv)
 
     store = DataStore()
