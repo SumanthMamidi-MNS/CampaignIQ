@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -77,7 +78,14 @@ class CaseTrace:
         path = d / f"{self.data['case_id']}.json"
         tmp = path.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(self.data, indent=1, ensure_ascii=False, default=str) + "\n", encoding="utf-8", newline="\n")
-        os.replace(tmp, path)
+        for attempt in range(10):  # cloud-sync clients (OneDrive) can briefly lock files on Windows
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                if attempt == 9:
+                    raise
+                time.sleep(0.5 * (attempt + 1))
         return path
 
 

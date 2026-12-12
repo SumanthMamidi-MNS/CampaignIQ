@@ -21,6 +21,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--force", action="store_true", help="re-inspect all files")
     ap.add_argument("--limit", type=int, default=None, help="only the first N media paths (testing)")
+    ap.add_argument("--workers", type=int, default=4, help="media paths inspected concurrently")
     args = ap.parse_args(argv)
 
     settings = load_settings()
@@ -30,7 +31,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     client = LLMClient(settings)
     try:
-        stats = build_catalog(client, catalog_path=CATALOG_PATH, force=args.force, limit=args.limit)
+        stats = build_catalog(client, catalog_path=CATALOG_PATH, force=args.force, limit=args.limit,
+                              workers=args.workers)
     except LLMConfigError as exc:
         print(f"Configuration error: {exc}")
         return 2

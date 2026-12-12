@@ -195,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Evaluate the campaign agent's scored run")
     ap.add_argument("--output", default=str(REPO_ROOT / "output.csv"))
-    ap.add_argument("--traces", default=str(CODE_DIR / "traces"))
+    ap.add_argument("--traces", default=str(CODE_DIR / "traces" / "scored"))
     ap.add_argument("--sample-output", default=None, help="sample-run CSV (default artifacts/sample_run_llm.csv, then sample_run.csv)")
     ap.add_argument("--ledger", default=None)
     ap.add_argument("--llm-judge", action="store_true")

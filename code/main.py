@@ -58,8 +58,8 @@ def _git_commit() -> str | None:
         return None
 
 
-def _resume_row(store: DataStore, req: Request, partial: dict[str, dict]) -> dict | None:
-    t = load_trace(req.case_id)
+def _resume_row(store: DataStore, req: Request, partial: dict[str, dict], tdir: Path) -> dict | None:
+    t = load_trace(req.case_id, tdir)
     row = (t or {}).get("final_row")
     if row is None:
         row = partial.get(req.case_id)
@@ -82,10 +82,18 @@ def run_llm(args, store: DataStore, requests: list[Request], out: Path) -> tuple
         )
         raise SystemExit(2)
     llm = LLMClient(settings)
+    tdir = TRACES_DIR / ("sample" if args.sample else "scored")
+    tdir.mkdir(parents=True, exist_ok=True)
     run_id = datetime.now(UTC).strftime("run-%Y%m%dT%H%M%SZ")
-    llm.run_id = run_id
     started = datetime.now(UTC).isoformat()
-    partial_path = REPO_ROOT / "code" / ".cache" / "partial_rows.jsonl"
+    prev_manifest = tdir / "run_manifest.json"
+    if args.resume and prev_manifest.is_file():
+        # A resumed run continues the previous run: keep its id so usage is reported as one run.
+        prev = json.loads(prev_manifest.read_text(encoding="utf-8"))
+        if prev.get("n_requests") == len(requests) and prev.get("run_id"):
+            run_id, started = prev["run_id"], prev.get("started_at", started)
+    llm.run_id = run_id
+    partial_path = REPO_ROOT / "code" / ".cache" / f"partial_rows_{'sample' if args.sample else 'scored'}.jsonl"
     partial_path.parent.mkdir(parents=True, exist_ok=True)
     partial: dict[str, dict] = {}
     if args.resume and partial_path.is_file():
@@ -101,7 +109,7 @@ def run_llm(args, store: DataStore, requests: list[Request], out: Path) -> tuple
     stats = {"llm_calls": 0, "cache_hits": 0, "fallbacks": 0, "overrides_applied": 0, "overrides_dropped": 0, "validator_issues": 0}
     todo = []
     for r in requests:
-        row = _resume_row(store, r, partial) if args.resume else None
+        row = _resume_row(store, r, partial, tdir) if args.resume else None
         if row is not None:
             rows[r.case_id] = row
             resumed += 1
@@ -111,14 +119,14 @@ def run_llm(args, store: DataStore, requests: list[Request], out: Path) -> tuple
     def work(req: Request) -> None:
         trace = CaseTrace(req.case_id, run_id, asdict(req))
         try:
-            row = plan_case(req.case_id, store, llm, trace, run_id)
+            row = plan_case(req.case_id, store, llm, trace, run_id, traces_dir=tdir)
         except LLMConfigError:
             raise
         except Exception as exc:  # noqa: BLE001 - keep the run alive; fall back to the deterministic plan
             trace.add("fallback", "plan_case", output_summary=f"{type(exc).__name__}: {exc}")
             row = offline_planner(store, req)
             trace.finish(row)
-            trace.save()
+            trace.save(tdir)
         d = trace.data
         with lock:
             rows[req.case_id] = row
@@ -153,8 +161,7 @@ def run_llm(args, store: DataStore, requests: list[Request], out: Path) -> tuple
         "counts": stats,
         "output": str(out),
     }
-    TRACES_DIR.mkdir(parents=True, exist_ok=True)
-    (TRACES_DIR / "run_manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+    (tdir / "run_manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     return ordered, resumed
 
 

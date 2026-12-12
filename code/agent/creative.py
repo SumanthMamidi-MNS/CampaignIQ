@@ -15,6 +15,8 @@ import re
 import sqlite3
 import subprocess
 import tempfile
+import threading
+import time
 from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
@@ -209,7 +211,15 @@ def save_catalog(catalog: dict, path: Path | str | None = None) -> None:
     tmp = p.with_suffix(p.suffix + ".tmp")
     tmp.write_text(json.dumps(catalog, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8",
                    newline="\n")
-    os.replace(tmp, p)
+    # Cloud-sync clients (e.g. OneDrive) can briefly lock the target on Windows; retry the rename.
+    for attempt in range(10):
+        try:
+            os.replace(tmp, p)
+            break
+        except PermissionError:
+            if attempt == 9:
+                raise
+            time.sleep(0.5 * (attempt + 1))
     _LOAD_CACHE.pop(str(p), None)
 
 
@@ -258,8 +268,13 @@ def build_catalog(
     force: bool = False,
     limit: int | None = None,
     progress: Callable[[str], None] = print,
+    workers: int = 1,
 ) -> dict:
-    """Inspect every media file; resumable and hash-aware. Saves after each file."""
+    """Inspect every media file; resumable and hash-aware. Saves after each file.
+
+    ``workers`` > 1 inspects several media paths concurrently (the LLM client's RPM limiter
+    still bounds the request rate); catalog mutation and saving are serialized by a lock.
+    """
     dataset_dir = dataset_dir or DATASET_DIR
     db_path = db_path or dataset_dir / "ads.sqlite"
     catalog = load_catalog(catalog_path)
@@ -271,22 +286,27 @@ def build_catalog(
     targets = list_media_paths(db_path)
     if limit:
         targets = targets[:limit]
-    for n, (media_path, brand) in enumerate(targets, 1):
-        entry = catalog["entries"].setdefault(media_path, {"media_path": media_path, "items": []})
-        old = {it["file"]: it for it in entry.get("items", [])}
+    lock = threading.Lock()
+
+    def process(n: int, media_path: str, brand: str) -> None:
+        with lock:
+            entry = catalog["entries"].setdefault(media_path, {"media_path": media_path, "items": []})
+            old = {it["file"]: it for it in entry.get("items", [])}
         new_items: list[dict] = []
         dirty = False
         for rel in split_media_paths(media_path):
             f = dataset_dir / rel
             if not f.is_file():
-                stats["missing"] += 1
-                errors.append(f"missing file: {rel}")
+                with lock:
+                    stats["missing"] += 1
+                    errors.append(f"missing file: {rel}")
                 continue
             digest = sha256_file(f)
             prev = old.get(rel)
             if prev and prev.get("sha256") == digest and not force:
                 new_items.append(prev)
-                stats["skipped"] += 1
+                with lock:
+                    stats["skipped"] += 1
                 continue
             kind = media_kind(rel)
             progress(f"[{n}/{len(targets)}] inspecting {rel}")
@@ -300,23 +320,37 @@ def build_catalog(
             except LLMConfigError:
                 raise
             except Exception as exc:  # noqa: BLE001
-                stats["failed"] += 1
-                errors.append(f"{rel}: {type(exc).__name__}: {exc}")
-                progress(f"  failed: {exc}")
+                with lock:
+                    stats["failed"] += 1
+                    errors.append(f"{rel}: {type(exc).__name__}: {exc}")
+                progress(f"  failed: {rel}: {exc}")
                 if prev:
                     new_items.append(prev)
                 continue
             new_items.append({"file": rel, "kind": kind, "sha256": digest,
                               "inspected_at": datetime.now(UTC).isoformat(timespec="seconds"), **res})
-            stats["inspected"] += 1
             dirty = True
-            entry["items"] = new_items + [it for it in old.values() if it["file"] not in {x["file"] for x in new_items}]
-            save_catalog(catalog, catalog_path)  # resumable: persist after each file
-        entry["items"] = new_items
-        if not new_items:
-            catalog["entries"].pop(media_path, None)
-        elif dirty:
-            save_catalog(catalog, catalog_path)
+            with lock:
+                stats["inspected"] += 1
+                entry["items"] = new_items + [it for it in old.values() if it["file"] not in {x["file"] for x in new_items}]
+                save_catalog(catalog, catalog_path)  # resumable: persist after each file
+        with lock:
+            entry["items"] = new_items
+            if not new_items:
+                catalog["entries"].pop(media_path, None)
+            elif dirty:
+                save_catalog(catalog, catalog_path)
+
+    if workers <= 1:
+        for n, (media_path, brand) in enumerate(targets, 1):
+            process(n, media_path, brand)
+    else:
+        from concurrent.futures import ThreadPoolExecutor
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(process, n, mp, b) for n, (mp, b) in enumerate(targets, 1)]
+            for fut in futures:
+                fut.result()
     save_catalog(catalog, catalog_path)
     stats["errors"] = errors
     return stats
