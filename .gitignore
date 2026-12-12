@@ -18,3 +18,4 @@ code/.cache/
 /agent-trace/
 /submission-stage/
 code/artifacts/sample_run.csv
+/submission/
