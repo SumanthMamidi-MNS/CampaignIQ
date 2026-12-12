@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.sqlite binary
+*.jpg binary
+*.mp4 binary

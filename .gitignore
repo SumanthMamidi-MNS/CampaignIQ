@@ -1,0 +1,20 @@
+# Environments and secrets
+.venv/
+venv/
+.env
+code/.env
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+code/.cache/
+# Generated submission artifacts (keep out of version control per AGENTS.md)
+/output.csv
+/log.txt
+/code.zip
+/chat_transcript.zip
+/agent-trace.zip
+/agent-trace/
+/submission-stage/
+code/artifacts/sample_run.csv
