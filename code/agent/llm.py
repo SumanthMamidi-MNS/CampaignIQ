@@ -1,4 +1,4 @@
-"""Provider abstraction: Gemini (primary, text+vision+video) -> Groq (text fallback).
+"""Provider abstraction: Gemini (primary, text+vision+video) -> optional second Gemini model -> Groq (text fallback).
 
 Features: retries with full-jitter backoff honouring Retry-After/retryDelay, client-side
 RPM token bucket per provider, SQLite response cache, JSON repair, JSONL usage ledger.
@@ -291,8 +291,10 @@ class GeminiBackend(Backend):
     name = "gemini"
     supports_media = True
 
-    def __init__(self, settings: Settings):
-        super().__init__(settings.gemini_model)
+    def __init__(self, settings: Settings, model_override: str | None = None, name: str = "gemini"):
+        super().__init__(model_override or settings.gemini_model)
+        self.name = name
+        self._model_override = model_override
         from google import genai
         from google.genai import types
 
@@ -306,6 +308,8 @@ class GeminiBackend(Backend):
         self._upload_lock = threading.Lock()
 
     def model_for(self, req: Request) -> str:
+        if self._model_override:
+            return self._model_override
         return self.settings.gemini_vision_model if req.has_media else self.settings.gemini_model
 
     def _video_file(self, path: Path) -> Any:
@@ -346,7 +350,9 @@ class GeminiBackend(Backend):
         }
         if req.json_mode:
             kwargs["response_mime_type"] = "application/json"
-            if req.schema:
+            # Gemini rejects schemas that list `required` keys without `properties`; such
+            # schemas are still enforced locally by validate_required().
+            if req.schema and req.schema.get("properties"):
                 kwargs["response_json_schema"] = req.schema
         if self.settings.gemini_thinking_budget >= 0:
             kwargs["thinking_config"] = t.ThinkingConfig(thinking_budget=self.settings.gemini_thinking_budget)
@@ -483,6 +489,8 @@ class LLMClient:
             built: list[Backend] = []
             if s.has_gemini:
                 built.append(GeminiBackend(s))
+                if s.gemini_fallback_model and s.gemini_fallback_model != s.gemini_model:
+                    built.append(GeminiBackend(s, model_override=s.gemini_fallback_model, name="gemini-fallback"))
             if s.has_groq:
                 built.append(GroqBackend(s))
             self._backends = built
@@ -490,7 +498,11 @@ class LLMClient:
 
     def _limiter(self, backend: Backend) -> RateLimiter:
         if backend.name not in self._limiters:
-            rpm = {"gemini": self.settings.gemini_rpm, "groq": self.settings.groq_rpm}.get(backend.name, 600)
+            rpm = {
+                "gemini": self.settings.gemini_rpm,
+                "gemini-fallback": self.settings.gemini_rpm,
+                "groq": self.settings.groq_rpm,
+            }.get(backend.name, 600)
             self._limiters[backend.name] = RateLimiter(rpm, self._clock, self._sleep)
         return self._limiters[backend.name]
 

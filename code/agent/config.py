@@ -50,8 +50,9 @@ def _path(name: str, default: Path) -> Path:
 @dataclass(frozen=True)
 class Settings:
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
-    gemini_vision_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash"
+    gemini_vision_model: str = "gemini-3.5-flash"
+    gemini_fallback_model: str = "gemini-3.5-flash-lite"
     groq_api_key: str = ""
     groq_model: str = "llama-3.3-70b-versatile"
     gemini_rpm: int = 8
@@ -92,11 +93,12 @@ class Settings:
 
 def load_settings() -> Settings:
     _load_env()
-    gemini_model = _str("GEMINI_MODEL", "gemini-2.5-flash")
+    gemini_model = _str("GEMINI_MODEL", "gemini-3.5-flash")
     return Settings(
         gemini_api_key=_str("GEMINI_API_KEY") or _str("GOOGLE_API_KEY"),
         gemini_model=gemini_model,
         gemini_vision_model=_str("GEMINI_VISION_MODEL", gemini_model),
+        gemini_fallback_model=_str("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite"),
         groq_api_key=_str("GROQ_API_KEY"),
         groq_model=_str("GROQ_MODEL", "llama-3.3-70b-versatile"),
         gemini_rpm=_int("GEMINI_RPM", 8),
