@@ -52,9 +52,9 @@ class Settings:
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.5-flash"
     gemini_vision_model: str = "gemini-3.5-flash"
-    gemini_fallback_model: str = "gemini-3.5-flash-lite"
+    gemini_fallback_model: str = "gemini-3.5-flash-lite,gemini-3.1-flash-lite"
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b,qwen/qwen3.8-27b"
     gemini_rpm: int = 8
     groq_rpm: int = 25
     llm_max_retries: int = 6
@@ -98,9 +98,9 @@ def load_settings() -> Settings:
         gemini_api_key=_str("GEMINI_API_KEY") or _str("GOOGLE_API_KEY"),
         gemini_model=gemini_model,
         gemini_vision_model=_str("GEMINI_VISION_MODEL", gemini_model),
-        gemini_fallback_model=_str("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite"),
+        gemini_fallback_model=_str("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite,gemini-3.1-flash-lite"),
         groq_api_key=_str("GROQ_API_KEY"),
-        groq_model=_str("GROQ_MODEL", "llama-3.3-70b-versatile"),
+        groq_model=_str("GROQ_MODEL", "openai/gpt-oss-120b,qwen/qwen3.8-27b"),
         gemini_rpm=_int("GEMINI_RPM", 8),
         groq_rpm=_int("GROQ_RPM", 25),
         llm_max_retries=_int("LLM_MAX_RETRIES", 6),

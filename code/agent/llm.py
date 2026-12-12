@@ -98,6 +98,11 @@ def is_timeout(exc: BaseException) -> bool:
     )
 
 
+def _model_list(value: str | None) -> list[str]:
+    """Comma-separated model names (env-configurable model pools)."""
+    return [m.strip() for m in (value or "").split(",") if m.strip()]
+
+
 def is_daily_quota(exc: BaseException) -> bool:
     return error_status(exc) == 429 and bool(_DAILY_RE.search(str(exc)))
 
@@ -259,6 +264,11 @@ class Backend:
     def __init__(self, model: str):
         self.model = model
 
+    @property
+    def key(self) -> str:
+        """Unique id per (provider, model): separate rate limiter and quota state per model."""
+        return f"{self.name}:{self.model}"
+
     def generate(self, req: Request) -> RawResult:  # pragma: no cover - interface
         raise NotImplementedError
 
@@ -291,9 +301,8 @@ class GeminiBackend(Backend):
     name = "gemini"
     supports_media = True
 
-    def __init__(self, settings: Settings, model_override: str | None = None, name: str = "gemini"):
+    def __init__(self, settings: Settings, model_override: str | None = None):
         super().__init__(model_override or settings.gemini_model)
-        self.name = name
         self._model_override = model_override
         from google import genai
         from google.genai import types
@@ -375,8 +384,8 @@ class GroqBackend(Backend):
     name = "groq"
     supports_media = False
 
-    def __init__(self, settings: Settings):
-        super().__init__(settings.groq_model)
+    def __init__(self, settings: Settings, model_override: str | None = None):
+        super().__init__(model_override or settings.groq_model)
         from groq import Groq
 
         self.settings = settings
@@ -476,6 +485,7 @@ class LLMClient:
             self._backends = [MockBackend(responder)]
         self._limiters: dict[str, RateLimiter] = {}
         self.run_id: str | None = None  # stamped on every usage-ledger row when set
+        self._exhausted: set[str] = set()  # backend keys whose daily quota ran out during this run
 
     # ---- backend setup
     def _get_backends(self) -> list[Backend]:
@@ -489,22 +499,21 @@ class LLMClient:
             built: list[Backend] = []
             if s.has_gemini:
                 built.append(GeminiBackend(s))
-                if s.gemini_fallback_model and s.gemini_fallback_model != s.gemini_model:
-                    built.append(GeminiBackend(s, model_override=s.gemini_fallback_model, name="gemini-fallback"))
+                for m in _model_list(s.gemini_fallback_model):
+                    if m != s.gemini_model:
+                        built.append(GeminiBackend(s, model_override=m))
             if s.has_groq:
-                built.append(GroqBackend(s))
+                for m in _model_list(s.groq_model):
+                    built.append(GroqBackend(s, model_override=m))
             self._backends = built
         return self._backends
 
     def _limiter(self, backend: Backend) -> RateLimiter:
-        if backend.name not in self._limiters:
-            rpm = {
-                "gemini": self.settings.gemini_rpm,
-                "gemini-fallback": self.settings.gemini_rpm,
-                "groq": self.settings.groq_rpm,
-            }.get(backend.name, 600)
-            self._limiters[backend.name] = RateLimiter(rpm, self._clock, self._sleep)
-        return self._limiters[backend.name]
+        key = getattr(backend, "key", backend.name)
+        if key not in self._limiters:
+            rpm = {"gemini": self.settings.gemini_rpm, "groq": self.settings.groq_rpm}.get(backend.name, 600)
+            self._limiters[key] = RateLimiter(rpm, self._clock, self._sleep)
+        return self._limiters[key]
 
     # ---- public API
     def complete_json(
@@ -570,6 +579,8 @@ class LLMClient:
 
         backends = self._get_backends()
         chain = [b for b in backends if b.supports_media or not req.has_media]
+        live = [b for b in chain if getattr(b, "key", b.name) not in self._exhausted]
+        chain = live or chain
         if not chain:
             raise LLMConfigError(
                 "Vision/video tasks require GEMINI_API_KEY (Gemini is the only vision provider)."
@@ -581,6 +592,8 @@ class LLMClient:
                 data, model = self._call_backend(backend, req, att)
             except LLMError as exc:
                 last_exc = exc
+                if isinstance(exc, LLMQuotaError):
+                    self._exhausted.add(getattr(backend, "key", backend.name))
                 att.errors.append(f"{backend.name}: {exc}")
                 continue
             except Exception as exc:  # noqa: BLE001 - provider SDK errors are heterogeneous
@@ -649,7 +662,7 @@ class LLMClient:
                 res = backend.generate(req)
             except Exception as exc:  # noqa: BLE001
                 if is_daily_quota(exc):
-                    raise LLMQuotaError(f"{backend.name} daily quota exhausted") from exc
+                    raise LLMQuotaError(f"{backend.name}:{backend.model} daily quota exhausted") from exc
                 if not is_retryable(exc) or attempt == max_retries:
                     raise
                 hint = error_retry_after(exc)

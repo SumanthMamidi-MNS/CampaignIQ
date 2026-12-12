@@ -217,3 +217,17 @@ def test_rate_limiter_fake_clock():
 def test_settings_repr_hides_keys():
     s = replace(Settings(), gemini_api_key="SECRETKEY")
     assert "SECRETKEY" not in repr(s)
+
+
+def test_exhausted_model_is_skipped_for_rest_of_run(settings):
+    daily = HttpErr(429, "Quota exceeded: generate_content_free_tier_requests per day limit exceeded")
+    primary = FakeBackend("gemini", [daily])
+    backup = FakeBackend("gemini", ['{"ok": 1}'])
+    backup.model = "backup-model"  # same provider, different model -> separate quota/limiter
+    client, _ = make(replace(settings, llm_max_retries=0), [primary, backup])
+    client.cache = None
+    d1, m1 = client.complete_json("t", "s", "u1")
+    d2, m2 = client.complete_json("t", "s", "u2")
+    assert d1 == d2 == {"ok": 1}
+    assert m1["model"] == m2["model"] == "backup-model"
+    assert primary.calls == 1  # second call skipped the exhausted primary entirely

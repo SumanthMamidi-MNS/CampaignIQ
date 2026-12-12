@@ -72,7 +72,7 @@ output row ◄─ VALIDATE/REPAIR ◄─ COMPOSE (Gemini) ◄─ tools (A/B, seg
 | `GEMINI_API_KEY` | — | Gemini key (required for LLM mode) |
 | `GEMINI_MODEL` / `GEMINI_VISION_MODEL` | `gemini-3.5-flash` | text and vision models |
 | `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash-lite` | second Gemini model (separate quota) tried before Groq |
-| `GROQ_API_KEY` / `GROQ_MODEL` | — / `llama-3.3-70b-versatile` | optional text fallback |
+| `GROQ_API_KEY` / `GROQ_MODEL` | — / `openai/gpt-oss-120b` | optional text fallback |
 | `GEMINI_RPM`, `GROQ_RPM` | 8 / 25 | client-side rate limits (free tier) |
 | `LLM_MAX_RETRIES` | 6 | backoff retries on 429/5xx, honouring Retry-After |
 
