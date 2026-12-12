@@ -47,14 +47,26 @@ def held_fixed_items(text: str) -> list[str]:
 
 
 _SKIP_VARIED = re.compile(r"^(This is the|The caption opens with|The button reads|Arm [AB] )", re.I)
+# "Use the ad catalog and the delivery playback window to verify the treatment." is an instruction, not a difference
+_INSTRUCTION = re.compile(r"^\W*(?:use|check|verify|inspect|compare|consult|refer to|look at|review|see)\b", re.I)
+_INSTRUCTION_HINT = re.compile(r"\b(?:catalog|playback|export|verify|treatment|delivery|served|window)\b", re.I)
+_GENERIC_CHANGE = re.compile(r"^The planned comparison changed the presentation$", re.I)
+FULL_CUT = "presentation (full cut)"
+
+
+def is_instruction(sentence: str) -> bool:
+    """Imperative guidance copied from the dataset text (Use/Check/Verify ... the catalog or window)."""
+    s = sentence.strip()
+    return bool(_INSTRUCTION.match(s) and _INSTRUCTION_HINT.search(s))
 
 
 def varied_items(text: str) -> list[str]:
     # mask periods inside curly quotes so quoted copy is not split into sentences
     masked = re.sub(r"“[^”]*”", lambda m: m.group(0).replace(".", "\x00"), text.strip())
     sentences = [s.strip() for s in re.split(r"\.\s+", masked) if s.strip()]
-    keep = [s.rstrip(".").replace("\x00", ".") for s in sentences if not _SKIP_VARIED.match(s)]
-    return keep or [text.strip().rstrip(".")]
+    keep = [s.rstrip(".").replace("\x00", ".") for s in sentences if not _SKIP_VARIED.match(s)] or [text.strip().rstrip(".")]
+    keep = [FULL_CUT if _GENERIC_CHANGE.match(s) else s for s in keep if not is_instruction(s)]
+    return list(dict.fromkeys(keep)) or [FULL_CUT]
 
 
 def _arm_summary(req: Request, arm: str, pm: PairMetrics, store: DataStore) -> str:

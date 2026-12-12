@@ -67,9 +67,26 @@ def _degraded(trace: dict | None) -> bool:
     return any(s.get("type") == "fallback" and s.get("name") in LLM_STAGES for s in (trace or {}).get("steps", []))
 
 
+def parse_case_list(spec: str | None) -> set[str]:
+    """Case ids from a comma list, or from ``@file`` (one id per line; blank lines and # comments ignored)."""
+    if not spec:
+        return set()
+    if spec.startswith("@"):
+        lines = Path(spec[1:]).read_text(encoding="utf-8").splitlines()
+        return {ln.split("#")[0].strip() for ln in lines if ln.split("#")[0].strip()}
+    return {c.strip() for c in spec.split(",") if c.strip()}
+
+
 def _resume_row(
-    store: DataStore, req: Request, partial: dict[str, dict], tdir: Path, redo_fallbacks: bool = False
+    store: DataStore,
+    req: Request,
+    partial: dict[str, dict],
+    tdir: Path,
+    redo_fallbacks: bool = False,
+    redo: set[str] | None = None,
 ) -> dict | None:
+    if redo and req.case_id in redo:
+        return None
     t = load_trace(req.case_id, tdir)
     if redo_fallbacks and _degraded(t):
         return None
@@ -136,7 +153,7 @@ def run_llm(args, store: DataStore, requests: list[Request], out: Path) -> tuple
     stats = {"llm_calls": 0, "cache_hits": 0, "fallbacks": 0, "overrides_applied": 0, "overrides_dropped": 0, "validator_issues": 0}
     todo = []
     for r in requests:
-        row = _resume_row(store, r, partial, tdir, args.redo_fallbacks) if args.resume else None
+        row = _resume_row(store, r, partial, tdir, args.redo_fallbacks, getattr(args, "redo_set", None)) if args.resume else None
         if row is not None:
             rows[r.case_id] = row
             resumed += 1
@@ -208,7 +225,16 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="with --resume: re-plan cases whose LLM stages fell back to the deterministic path",
     )
+    ap.add_argument(
+        "--redo",
+        help="with --resume: re-plan these cases even when their traces are complete (comma list or @file, one case id per line)",
+    )
     args = ap.parse_args(argv)
+    try:
+        args.redo_set = parse_case_list(args.redo)
+    except OSError as exc:
+        print(f"Cannot read --redo list: {exc}", file=sys.stderr)
+        return 2
 
     store = DataStore()
     requests = store.sample_requests if args.sample else store.requests
@@ -219,6 +245,10 @@ def main(argv: list[str] | None = None) -> int:
         if missing:
             print(f"Unknown case ids: {sorted(missing)}", file=sys.stderr)
             return 2
+    unknown = args.redo_set - {r.case_id for r in store.requests} - {r.case_id for r in store.sample_requests}
+    if unknown:
+        print(f"Unknown --redo case ids: {sorted(unknown)[:10]}", file=sys.stderr)
+        return 2
     if args.limit:
         requests = requests[: args.limit]
     if args.out:

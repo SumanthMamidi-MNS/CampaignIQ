@@ -19,8 +19,9 @@ from .data import DataStore, Request
 from .llm import LLMConfigError, LLMError
 from .metrics import PairMetrics, all_pair_metrics, meets
 from .optimizer import AllocationResult
-from .overrides import validate_overrides
+from .overrides import check_source, validate_overrides
 from .pipeline_offline import build_row
+from .playback import ad_playback, pack_playback
 from .required_outputs import (
     derived_figures,
     fallback_creative,
@@ -88,6 +89,17 @@ def _alloc_lines(store: DataStore, result: AllocationResult) -> list[dict]:
     ]
 
 
+_QUOTE_LIKE = re.compile(r"\barm\b|\bquote\b|\bslot\b|\bset-?up\b|\bafter delivery\b|\breview days?\b", re.I)
+
+
+def _limit_entry(h: dict) -> dict:
+    """Limit history entry; the full reason text is included when it reads like a test quote."""
+    out = {k: h[k] for k in ("limit_id", "max_spend_usd", "effective_on", "future_effective")}
+    if h.get("reason") and _QUOTE_LIKE.search(h["reason"]):
+        out["reason"] = h["reason"]
+    return out
+
+
 def interpret_pack(ctx: ToolContext, pairs: list[dict], limits: list[dict], ab: list[dict], default_row: dict, default_result: AllocationResult) -> dict:
     store, req = ctx.store, ctx.req
     brief = ctx.call("get_brief")["text"] or ""
@@ -126,10 +138,7 @@ def interpret_pack(ctx: ToolContext, pairs: list[dict], limits: list[dict], ab: 
                 "ad_id": lim["ad_id"],
                 "scope_id": lim["scope_id"],
                 "cap_in_force_usd": lim["cap_in_force_usd"],
-                "history": [
-                    {k: h[k] for k in ("limit_id", "max_spend_usd", "effective_on", "future_effective")}
-                    for h in lim["history"]
-                ],
+                "history": [_limit_entry(h) for h in lim["history"]],
             }
             for lim in limits
         ],
@@ -145,13 +154,23 @@ def interpret_pack(ctx: ToolContext, pairs: list[dict], limits: list[dict], ab: 
                         "cost_per_outcome": a["cost_per_outcome"],
                         "secondary": _sec_short(a["secondary"]),
                         "changed": clip(a["changed_element"], 240),
+                        "viewers_saw": _viewed_short(a.get("what_viewers_saw")),
                     }
                     for a in t["arms"]
                 ],
             }
             for t in ab
         ],
-        "segments": [{"ad_id": s["ad_id"], "delivery_id": s["delivery_id"], "segments": len(s["segments"])} for s in segs],
+        "segments": [
+            {
+                "ad_id": s["ad_id"],
+                "delivery_id": s["delivery_id"],
+                "segments": len(s["segments"]),
+                "played_window": _window_short(s.get("played_window")),
+                "video_duration": (s.get("video_duration") or {}).get("mmss"),
+            }
+            for s in segs
+        ],
         "creatives": creatives,
         "peer_ads": [
             {"ad_id": a["ad_id"], "brand": a["brand"], "copy": clip(a["ad_copy"], 160)}
@@ -163,6 +182,16 @@ def interpret_pack(ctx: ToolContext, pairs: list[dict], limits: list[dict], ab: 
             "steps": _step_lines(default_result),
         },
     }
+
+
+def _window_short(w: dict | None) -> str | None:
+    return f"{w['start']}-{w['end']}" if w else None
+
+
+def _viewed_short(v: dict | None) -> dict | None:
+    if not v:
+        return None
+    return {"played_window": _window_short(v.get("played_window")), "video_duration": (v.get("video_duration") or {}).get("mmss")}
 
 
 def _sec_short(s: dict) -> dict:
@@ -233,6 +262,7 @@ def compose_pack(
     interpret_out: dict,
     required: dict | None = None,
     figures: dict | None = None,
+    played_windows: dict | None = None,
 ) -> dict:
     store, req = ctx.store, ctx.req
     funded = {(a["ad_id"], a["scope_id"]): a["amount"] for a in result.allocations}
@@ -262,6 +292,7 @@ def compose_pack(
         "ab_tests": ab,
         "arm_deltas": _arm_deltas(ab),
         "segments": segments,
+        "played_windows": played_windows or {},
         "creatives": creatives,
         "peers": peers,
         "test_cost": test_cost,
@@ -304,44 +335,124 @@ def _num(x) -> float | None:
     return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0 else None
 
 
+def _int(x) -> int | None:
+    return x if isinstance(x, int) and not isinstance(x, bool) and x >= 0 else None
+
+
 def _price_in_question(question: str, value: float) -> bool:
     forms = {f"{value:g}", f"{value:.2f}"}
     return any(re.search(rf"(?<![\d.]){re.escape(f)}(?!\d|\.\d)", question) for f in forms)
 
 
+_EXTRA_WORDS = {1: ("once", "one-time", "single"), 2: ("twice", "both", "pair")}
+
+
 def _count_in_question(question: str, n: int) -> bool:
-    """An integer (arms, days) must be stated as a digit or a number word in the question."""
-    words = [w for w, v in WORD_NUMBERS.items() if v == n]
+    """An integer (arms, days, sample) must be stated as a digit or a number word in the text."""
+    words = [w for w, v in WORD_NUMBERS.items() if v == n] + list(_EXTRA_WORDS.get(n, ()))
     return bool(re.search(rf"(?<![\d.]){n}(?!\d)", question)) or any(re.search(rf"\b{w}\b", question, re.I) for w in words)
 
 
-def _ground_pricing(question: str, pricing) -> dict | None:
-    """Validated pricing dict, or None. Every number must appear in the question."""
+def _date_in_text(text: str, iso: str) -> bool:
+    """The month and day of an ISO date appear in the text (as 2026-01-28, 'January 28' or 'Jan 28th')."""
+    if iso in text:
+        return True
+    try:
+        d = date.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return False
+    month = d.strftime("%B")
+    return bool(re.search(rf"\b(?:{month}|{month[:3]})\.?\s+0?{d.day}(?!\d)", text, re.I))
+
+
+def record_text(store: DataStore, req: Request, source_id) -> str | None:
+    """Text of a visible record in this case (a limit reason, comparison text, ad copy, or the question)."""
+    if check_source(store, req, source_id) is not None:
+        return None
+    kind = (store.resolve_source(source_id) or ("", None))[0]
+    if kind == "ad-limit":
+        return store.ad_limit_rows[source_id]["reason"]
+    if kind == "ab-test":
+        return " ".join(f"{r['assignment_method']} {r['changed_element']} {r['held_fixed']}" for r in store.ab_comparison(source_id))
+    if kind == "ad":
+        ad = store.ad(source_id)
+        return f"{ad['ad_copy']} {ad['cta']}"
+    if kind == "case":
+        return req.question
+    return None
+
+
+def quote_records(store: DataStore, req: Request) -> list[tuple[str, str]]:
+    """(limit id, reason) of visible ad-limit records that quote test prices per arm, newest first."""
+    scopes = {s["scope_id"] for s in store.scopes_for_case(req.case_id)}
+    rows = [
+        r
+        for r in store.ad_limit_rows.values()
+        if r["scope_id"] in scopes
+        and r["reported_on"] <= req.as_of
+        and re.search(r"\barm\b", r["reason"], re.I)
+        and not re.search(r"\bprovisional\b|too late|not a per-arm", r["reason"], re.I)
+    ]
+    rows.sort(key=lambda r: (r["reported_on"], r["limit_id"]), reverse=True)
+    return [(r["limit_id"], r["reason"]) for r in rows]
+
+
+def _ground_pricing(question: str, pricing, record: str | None = None, source_id: str | None = None) -> dict | None:
+    """Validated pricing dict, or None. Every number must appear in the question or in the cited record."""
     if not isinstance(pricing, dict):
         return None
+    text = f"{question}\n{record}" if record else question
     per_arm, fees = _num(pricing.get("per_arm_usd")), _num(pricing.get("fees_usd")) or 0.0
-    if per_arm is None or not _price_in_question(question, per_arm) or (fees and not _price_in_question(question, fees)):
+    if per_arm is None or (per_arm and not _price_in_question(text, per_arm)) or (fees and not _price_in_question(text, fees)):
+        return None
+    if per_arm == 0 and not fees:
         return None
     arms = pricing.get("arms")
-    arms = arms if isinstance(arms, int) and not isinstance(arms, bool) and 1 <= arms <= 6 and _count_in_question(question, arms) else 2
-    days = {}
-    for key in ("delivery_days", "reporting_days"):
-        v = pricing.get(key)
-        days[key] = v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 and _count_in_question(question, v) else None
-    return {"per_arm_usd": per_arm, "fees_usd": fees, "arms": arms, **days, "result_needed_by": pricing.get("result_needed_by")}
+    arms = arms if isinstance(arms, int) and not isinstance(arms, bool) and 1 <= arms <= 6 and _count_in_question(text, arms) else 2
+
+    def counted(key: str, *aliases: str) -> int | None:
+        for k in (key, *aliases):
+            v = _int(pricing.get(k))
+            if v is not None and _count_in_question(text, v):
+                return v
+        return None
+
+    start = pricing.get("start_date")
+    start = start if isinstance(start, str) and _date_in_text(text, start) else None
+    return {
+        "per_arm_usd": per_arm,
+        "fees_usd": fees,
+        "arms": arms,
+        "delivery_days": counted("delivery_days"),
+        "reporting_days": counted("reporting_days", "review_days"),
+        "start_date": start,
+        "sample_per_arm": counted("sample_per_arm"),
+        "available_per_arm": counted("available_per_arm"),
+        "daily_per_arm": counted("daily_per_arm"),
+        "result_needed_by": pricing.get("result_needed_by"),
+        "source_id": source_id,
+    }
 
 
-def test_cost_from_pricing(req: Request, pricing, unallocated: float, trace: CaseTrace) -> dict | None:
-    """Parsed prices come from the LLM (or the regex backup); they must appear in the question. Arithmetic is code."""
-    grounded = _ground_pricing(req.question, pricing)
+def test_cost_from_pricing(req: Request, pricing, unallocated: float, trace: CaseTrace, store: DataStore | None = None) -> dict | None:
+    """Prices come from the LLM (or the regex backup). Each number must appear in the question or in the
+    record the pricing cites (``source_id``, e.g. a visible ad-limit quote). Arithmetic is code."""
+    source_id, record = None, None
+    if store is not None and isinstance(pricing, dict) and pricing.get("source_id"):
+        record = record_text(store, req, pricing["source_id"])
+        source_id = pricing["source_id"] if record else None
+    grounded = _ground_pricing(req.question, pricing, record, source_id)
     if grounded is None:
         if pricing:
-            trace.add("fallback", "test_pricing", output_summary=f"pricing ignored: not grounded in the question: {clip(pricing, 160)}")
-        backup = parse_test_pricing(req.question)
-        grounded = _ground_pricing(req.question, backup)
+            trace.add("fallback", "test_pricing", output_summary=f"pricing ignored: not grounded in the question or cited record: {clip(pricing, 160)}")
+        records = quote_records(store, req) if store is not None else []
+        backup = parse_test_pricing(req.question, records, req.as_of)
+        b_source = (backup or {}).get("source_id")
+        b_record = dict(records).get(b_source) if b_source else None
+        grounded = _ground_pricing(req.question, backup, b_record, b_source)
         if grounded is None:
             return None
-        trace.add("fallback", "test_pricing", output_summary=f"pricing parsed from the question text: {clip(grounded, 200)}")
+        trace.add("fallback", "test_pricing", output_summary=f"pricing parsed from the request text/records: {clip(grounded, 240)}", source_ids=[b_source] if b_source else [])
     needed_by = grounded["result_needed_by"]
     try:
         if needed_by:
@@ -349,10 +460,35 @@ def test_cost_from_pricing(req: Request, pricing, unallocated: float, trace: Cas
     except (TypeError, ValueError):
         needed_by = None
     dd, rd = grounded["delivery_days"], grounded["reporting_days"]
-    return estimate_test_cost(
+    sample, daily = grounded["sample_per_arm"], grounded["daily_per_arm"]
+    has_timing = dd is not None or rd is not None or (sample is not None and daily)
+    cost = estimate_test_cost(
         grounded["per_arm_usd"], grounded["arms"], grounded["fees_usd"], unallocated, dd, rd, req.as_of,
-        needed_by if (dd is not None or rd is not None) else None,
+        needed_by if has_timing else None,
+        start_date=grounded["start_date"], sample_per_arm=sample,
+        available_per_arm=grounded["available_per_arm"], daily_per_arm=daily,
     )
+    if grounded["source_id"]:
+        cost["source_id"] = grounded["source_id"]
+    return cost
+
+
+def quote_ref(test_cost: dict | None) -> dict | None:
+    """Evidence reference (code-built detail) for the record a test quote came from."""
+    if not test_cost or not test_cost.get("source_id"):
+        return None
+    bits = [f"${test_cost['per_arm_cost_usd']:g} per arm for {test_cost['arms']} arms (estimated ${test_cost['estimated_cost_usd']:g} with fees)"]
+    if test_cost.get("sample_per_arm") is not None:
+        bits.append(f"{test_cost['sample_per_arm']} per arm needed" + (f", {test_cost['available_per_arm']} available" if test_cost.get("available_per_arm") is not None else ""))
+    if test_cost.get("result_date"):
+        bits.append(f"result date {test_cost['result_date']}")
+    return {"source_id": test_cost["source_id"], "detail": "Test quote: " + "; ".join(bits) + "."}
+
+
+def _ensure_quote_ref(row: dict, test_cost: dict | None) -> None:
+    ref = quote_ref(test_cost)
+    if ref and all(r["source_id"] != ref["source_id"] for r in row["evidence_refs"]):
+        row["evidence_refs"].append(ref)
 
 
 # ---- the case plan -----------------------------------------------------------------------
@@ -443,23 +579,31 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
     if peer_ids:
         for pid in peer_ids:
             peers.extend(ctx.call("get_peer_benchmarks", ad_id=pid))
-    test_cost = test_cost_from_pricing(req, out.get("test_pricing"), result.unallocated, trace)
+    test_cost = test_cost_from_pricing(req, out.get("test_pricing"), result.unallocated, trace, store)
+    if test_cost and test_cost.get("source_id") and not required["proposed_test"]:
+        required["proposed_test"] = True  # a signed test quote in the records means a test is being priced
+        stats["required_outputs"] = required
     if test_cost:
         trace.add("tool", "estimate_test_cost", input_summary=clip(out.get("test_pricing"), 200), output_summary=clip(test_cost, 300))
 
     # 5. compose
     base_row = row
+    _ensure_quote_ref(base_row, test_cost)
+    playback = ad_playback(store, req, ctx.catalog_path)
+    shown_ads = case_ads | set(creative_ads) | {a["ad_id"] for t in ab for a in t["arms"]}
+    played_windows = {a: pack_playback(playback[a]) for a in sorted(shown_ads) if a in playback}
     compose = load_prompt("compose")
     figures = derived_figures(store, req, result.allocations, result.unallocated, limits, test_cost)
     cpack = compose_pack(
-        ctx, pairs, result, base_row, ab, [_trim_creative(c) for c in creatives], segments, peers, test_cost, applied, out, required, figures
+        ctx, pairs, result, base_row, ab, [_trim_creative(c) for c in creatives], segments, peers, test_cost, applied, out, required, figures,
+        played_windows,
     )
     cpack_json = dumps(cpack)
     allowed = numbers(cpack_json) | numbers(req.question)
     raw = _llm_stage(trace, llm, "compose", compose, cpack_json, COMPOSE_SCHEMA, 4500)
     issues: list[str] = []
     if raw is not None:
-        row, issues, drops = merge_compose(store, req, base_row, raw, allowed, test_cost, required)
+        row, issues, drops = merge_compose(store, req, base_row, raw, allowed, test_cost, required, playback)
         if drops:
             trace.add("validator", "compose_sanitize", output_summary=clip(drops, 400))
     else:
@@ -472,7 +616,7 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
         user = dumps({**cpack, "issues_to_fix": problems[:8], "previous_output": previous})
         raw2 = _llm_stage(trace, llm, "compose_repair", compose, user, COMPOSE_SCHEMA, 4500)
         if raw2 is not None:
-            row2, issues, drops2 = merge_compose(store, req, base_row, raw2, allowed, test_cost, required)
+            row2, issues, drops2 = merge_compose(store, req, base_row, raw2, allowed, test_cost, required, playback)
             if drops2:
                 trace.add("validator", "compose_sanitize", output_summary=clip(drops2, 400))
             if keep_first:
@@ -500,7 +644,7 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
             note = [f"required output missing: {m}; return only that item" for m in miss]
             raw3 = _llm_stage(trace, llm, "compose_missing", compose, dumps({**cpack, "only_return": miss, "issues_to_fix": note}), COMPOSE_SCHEMA, 3000)
             if raw3 is not None:
-                row3, _, drops3 = merge_compose(store, req, base_row, raw3, allowed, test_cost, required)
+                row3, _, drops3 = merge_compose(store, req, base_row, raw3, allowed, test_cost, required, playback)
                 if drops3:
                     trace.add("validator", "compose_sanitize", output_summary=clip(drops3, 400))
                 if "proposed_test" in miss:
@@ -530,6 +674,7 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
             trace.add("fallback", "required_outputs_unmet", output_summary=f"could not build: {still}")
 
     fill_required(allow_llm=True)
+    _ensure_quote_ref(row, test_cost)
 
     # 6. validate (+ one repair, then offline fallback for the failing fields)
     final_issues = validate_row(store, req, row)
@@ -552,6 +697,8 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
             trace.add("fallback", "drop_overrides", output_summary=clip(final_issues, 300))
             row = build_row(store, req)[0]
             final_issues = validate_row(store, req, row)
+    _ensure_quote_ref(row, test_cost)
+    final_issues = validate_row(store, req, row)
     stats["required_outputs_missing"] = missing_outputs(row, required)
     stats["validator_issues"] = final_issues
     return row

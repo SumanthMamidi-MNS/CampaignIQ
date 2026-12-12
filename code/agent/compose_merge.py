@@ -12,6 +12,8 @@ import re
 
 from .data import DataStore, Request
 from .overrides import check_source
+from .pipeline_offline import is_instruction
+from .playback import ads_in, timestamp_problems
 from .required_outputs import default_decision_rule, proposed_entry
 from .tools import case_ad_ids, fmt_ms
 
@@ -61,6 +63,12 @@ def _str_list(x) -> list[str] | None:
     return None
 
 
+def comparison_ads(store: DataStore, comparison_id) -> list[str]:
+    """Ad ids delivered in the arms of a recorded comparison."""
+    rows = store.ab_comparison(comparison_id) if isinstance(comparison_id, str) else []
+    return list(dict.fromkeys(store.deliveries[r["delivery_id"]]["ad_id"] for r in rows if r["delivery_id"] in store.deliveries))
+
+
 def default_detail(store: DataStore, req: Request, source_id: str) -> str | None:
     kind = (store.resolve_source(source_id) or ("", None))[0]
     if kind == "video-segment":
@@ -86,6 +94,7 @@ def merge_compose(
     allowed_numbers: set[float],
     test_cost: dict | None,
     required: dict | None = None,
+    playback: dict | None = None,
 ) -> tuple[dict, list[str], list[dict]]:
     """Return (merged row, issues worth a repair re-prompt, dropped items for the trace)."""
     row = copy.deepcopy(base_row)
@@ -116,6 +125,29 @@ def merge_compose(
         drop(where, label, f"numbers not in the evidence pack: {bad[:4]}", issue=issue)
         return None
 
+    playback = playback or {}
+
+    def ts_problems(text: str, ad_ids: list[str]) -> list[str]:
+        """Timestamps in ``text`` outside the window the named ads played (or beyond their duration)."""
+        ids = [a for a in ad_ids if a in playback]
+        return timestamp_problems(text, [(a, playback[a]) for a in ids]) if ids else []
+
+    def ts_sentences(where: str, text: str | None, fallback_ads: list[str], label) -> str | None:
+        """Drop sentences whose timestamps fall outside what viewers saw; flag one issue for the repair re-prompt."""
+        if not text:
+            return text
+        kept = []
+        for sent in re.split(r"(?<=[.!?])\s+", text):
+            problems = ts_problems(sent, ads_in(sent) or fallback_ads)
+            if problems:
+                drop(where, label, problems[0])
+            else:
+                kept.append(sent)
+        return " ".join(kept) or None
+
+    def no_instructions(items: list[str]) -> list[str]:
+        return [i for i in items if not is_instruction(i)]
+
     cited: dict[str, None] = {}
 
     # ---- creative recommendations
@@ -132,6 +164,12 @@ def merge_compose(
         if ad is not None and ad not in case_ads:
             drop("creative_recommendations", r, f"unknown ad_variant_id {ad}")
             continue
+        if ad is not None:
+            cited_text = " ".join(str(x) for x in (r.get("reference"), change, r.get("reason")) if x)
+            problems = ts_problems(cited_text, [ad])
+            if problems:
+                drop("creative_recommendations", r, f"{ad}: {problems[0]}; cite original-video timestamps inside the played window")
+                continue
         sid = r.get("source_id")
         if sid:
             problem = check_source(store, req, sid)
@@ -166,16 +204,29 @@ def merge_compose(
                 drop("comparisons", c, f"unknown comparison_id {c.get('comparison_id')}")
                 continue
             finding = clean_text("comparisons.finding", c.get("finding"), c.get("comparison_id"))
+            arm_ads = comparison_ads(store, c.get("comparison_id"))
+            finding = ts_sentences("comparisons.finding", finding, arm_ads, c.get("comparison_id"))
             if finding:
                 base["finding"] = finding
             for key in ("varied", "held_fixed"):
-                items = [i for i in (_str_list(c.get(key)) or []) if not ungrounded(i, allowed_numbers)]
+                items = no_instructions([i for i in (_str_list(c.get(key)) or []) if not ungrounded(i, allowed_numbers)])
+                items = [i for i in items if not ts_problems(i, ads_in(i) or arm_ads)]
                 if items:
                     base[key] = items
         elif c.get("status") == "proposed":
-            arms = [i for i in (_str_list(c.get("arms")) or []) if not ungrounded(i, allowed_numbers)]
-            varied = [i for i in (_str_list(c.get("varied")) or []) if not ungrounded(i, allowed_numbers)]
-            held = [i for i in (_str_list(c.get("held_fixed")) or []) if not ungrounded(i, allowed_numbers)]
+            def in_window(items: list[str]) -> list[str]:
+                out = []
+                for i in items:
+                    problems = ts_problems(i, ads_in(i))
+                    if problems:
+                        drop("comparisons.proposed", i, problems[0])
+                    else:
+                        out.append(i)
+                return out
+
+            arms = in_window([i for i in (_str_list(c.get("arms")) or []) if not ungrounded(i, allowed_numbers)])
+            varied = in_window(no_instructions([i for i in (_str_list(c.get("varied")) or []) if not ungrounded(i, allowed_numbers)]))
+            held = in_window([i for i in (_str_list(c.get("held_fixed")) or []) if not ungrounded(i, allowed_numbers)])
             if not (len(arms) >= 2 and varied and held):
                 drop("comparisons", c, "proposed comparison is missing arms, varied or held_fixed", issue=False)
                 continue

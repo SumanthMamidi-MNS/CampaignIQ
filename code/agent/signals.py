@@ -7,6 +7,7 @@ test or a creative recommendation expect empty lists, and extra items count agai
 
 from __future__ import annotations
 
+import datetime
 import re
 
 _VERB = r"(?:price|assess|propos\w*|design\w*|sketch\w*|draft\w*|specif\w*|recommend\w*|outline\w*|plan\w*|set up|setup|write|suggest\w*|define\w*|give|describe|name|state|run|reserve\w*)"
@@ -97,29 +98,143 @@ def _to_int(tok: str) -> int | None:
     return int(tok) if tok.isdigit() else None
 
 
-def parse_test_pricing(question: str) -> dict | None:
-    """Regex backup for the interpret stage: per-arm price, one-time fee, arms and settle/delivery days.
+_MONTHS = {
+    m: i
+    for i, m in enumerate(
+        "january february march april may june july august september october november december".split(), start=1
+    )
+}
+_MONTH_RE = "|".join(list(_MONTHS) + [m[:3] for m in _MONTHS if m != "may"] + ["sept"])
+_DATE = rf"(\d{{4}}-\d{{2}}-\d{{2}}|(?:{_MONTH_RE})\.?\s+\d{{1,2}}(?:st|nd|rd|th)?)"
+_RECORD_FEE = [
+    re.compile(rf"\bset-?up\b[^.$]{{0,40}}?\$\s?{_NUM}", re.I),
+    re.compile(rf"\$\s?{_NUM}\s+once\b", re.I),
+]
+_NO_FEE = re.compile(r"\bno\s+(?:set-?up|onboarding|platform|booking|production|review)\s+(?:fee|charge|cost)s?\b", re.I)
+_SAMPLE = [
+    re.compile(r"\b(\w+)\s+(?:distinct|unique)\s+eligible\s+\w+", re.I),
+    re.compile(r"\b(?:needs?|requires?|must\s+book|takes)\s+(\d[\d,]*)\s+(?:assigned\s+)?(?:users|people|recipients|households|participants)\s+per\s+arm", re.I),
+]
+_AVAILABLE = [
+    re.compile(r"\b(\w+)\s+available\s+per\s+arm\b", re.I),
+    re.compile(r"\b(\w+)\s+per\s+arm\s+(?:are\s+)?available\b", re.I),
+]
+_DAILY = [
+    re.compile(r"\b(\w+)\s+assigned\s+per\s+arm\s+(?:per|each)\s+day\b", re.I),
+    re.compile(r"\bassign\s+(\w+)\s+per\s+arm\s+(?:per|each)\s+day\b", re.I),
+    re.compile(r"\b(\w+)\s+per\s+arm\s+(?:per|each)\s+day\b", re.I),
+]
+_REVIEW = [
+    re.compile(r"\ballow\s+(\w+)\s+(?:more\s+)?days?\s+after\s+delivery", re.I),
+    re.compile(r"\b(\w+)\s+(?:more\s+)?days?\s+after\s+delivery", re.I),
+]
+_START = [
+    re.compile(rf"\btest\s+slot\s+(?:is|starts?|begins)\s+(?:on\s+)?{_DATE}", re.I),
+    re.compile(rf"\b(?:start\s+date\s+is|starts?|begins)\s+(?:on\s+)?{_DATE}", re.I),
+]
+_NEEDED_BY = [
+    re.compile(rf"\b(?:report|reports|settle|settles|settled|ready|finish|finished|read\s*out|result|results)\b[^.?!]{{0,50}}?\bby\s+{_DATE}", re.I),
+    re.compile(rf"{_DATE}\s+(?:result\s+)?deadline", re.I),
+]
 
+
+def parse_date(text: str, year: int | None) -> str | None:
+    """ISO date from '2026-12-10', 'January 28' or 'Jan 28th' (the year comes from the as_of year)."""
+    text = (text or "").strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return text
+    m = re.fullmatch(r"([A-Za-z]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?", text)
+    if not m or year is None:
+        return None
+    key = m.group(1).lower()
+    month = _MONTHS.get(key) or next((v for k, v in _MONTHS.items() if k.startswith(key[:3])), None)
+    try:
+        return datetime.date(year, month, int(m.group(2))).isoformat() if month else None
+    except ValueError:
+        return None
+
+
+def _first_int(patterns, text: str) -> int | None:
+    for p in patterns:
+        for m in p.finditer(text):
+            n = _to_int(m.group(1).replace(",", ""))
+            if n is not None:
+                return n
+    return None
+
+
+def _first_date(patterns, text: str, year: int | None) -> str | None:
+    for p in patterns:
+        for m in p.finditer(text):
+            d = parse_date(m.group(1), year)
+            if d:
+                return d
+    return None
+
+
+def parse_quote_text(text: str, year: int | None = None) -> dict:
+    """Test-quote fields stated in one passage (a request question or a limit record)."""
+    q = text or ""
+    fee = next((_to_float(m.group(1)) for p in _FEE + _RECORD_FEE if (m := p.search(q))), None)
+    if fee is None and _NO_FEE.search(q):
+        fee = 0.0
+    return {
+        "per_arm_usd": next((_to_float(m.group(1)) for p in _PER_ARM if (m := p.search(q))), None),
+        "fees_usd": fee,
+        "sample_per_arm": _first_int(_SAMPLE, q),
+        "available_per_arm": _first_int(_AVAILABLE, q),
+        "daily_per_arm": _first_int(_DAILY, q),
+        "reporting_days": _first_int(_REVIEW + _SETTLE_DAYS, q),
+        "delivery_days": _first_int(_DELIVERY_DAYS, q),
+        "start_date": _first_date(_START, q, year),
+        "result_needed_by": _first_date(_NEEDED_BY, q, year),
+    }
+
+
+def parse_test_pricing(question: str, records=None, as_of: str | None = None) -> dict | None:
+    """Regex backup for the interpret stage: per-arm price, fees, sample, timing and the deadline.
+
+    ``records`` is a list of (source_id, text) for visible limit records that may hold a signed quote
+    (media floor per arm, setup once, N distinct eligible recipients, N available per arm, N assigned per
+    arm per day, N days after delivery, the test slot date). Question text wins; a record fills the rest.
     Returns the same shape as the interpret `test_pricing` object, or None when no per-arm price is stated.
     """
-    q = question or ""
-    per_arm = next((_to_float(m.group(1)) for p in _PER_ARM if (m := p.search(q))), None)
-    if per_arm is None:
+    year = int(as_of[:4]) if as_of else None
+    q = parse_quote_text(question or "", year)
+    source = None
+    rec: dict = {}
+    for sid, text in records or []:
+        r = parse_quote_text(text, year)
+        if r["per_arm_usd"] is not None:
+            rec, source = r, sid
+            break
+    if q["per_arm_usd"] is None and not rec:
         return None
-    fees = next((_to_float(m.group(1)) for p in _FEE if (m := p.search(q))), None)
+    merged = dict(q)
+    used_record = False
+    for k, v in rec.items():
+        if merged[k] is None and v is not None and (q["per_arm_usd"] is None or k not in ("per_arm_usd", "fees_usd")):
+            merged[k] = v
+            used_record = True
+    if q["per_arm_usd"] is not None and not used_record:
+        source = None
     arms = 2
-    m = re.search(r"\b(two|three|four|2|3|4)[- ]arms?\b", q, re.I)
+    m = re.search(r"\b(two|three|four|2|3|4)[- ]arms?\b", question or "", re.I)
     if m:
         arms = _to_int(m.group(1)) or 2
-    reporting = next((_to_int(m.group(1)) for p in _SETTLE_DAYS if (m := p.search(q))), None)
-    delivery = next((_to_int(m.group(1)) for p in _DELIVERY_DAYS if (m := p.search(q))), None)
     return {
-        "per_arm_usd": per_arm,
-        "fees_usd": fees or 0.0,
+        "per_arm_usd": merged["per_arm_usd"],
+        "fees_usd": merged["fees_usd"] or 0.0,
         "arms": arms,
-        "delivery_days": delivery,
-        "reporting_days": reporting,
-        "result_needed_by": None,
+        "start_date": merged["start_date"],
+        "sample_per_arm": merged["sample_per_arm"],
+        "available_per_arm": merged["available_per_arm"],
+        "daily_per_arm": merged["daily_per_arm"],
+        "delivery_days": merged["delivery_days"],
+        "review_days": merged["reporting_days"],
+        "reporting_days": merged["reporting_days"],
+        "result_needed_by": merged["result_needed_by"],
+        "source_id": source,
     }
 
 

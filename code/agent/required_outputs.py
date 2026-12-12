@@ -73,6 +73,9 @@ def proposed_entry(arms: list[str], varied: list[str], held: list[str], rule: st
         entry["fits_budget"] = test_cost["fits_budget"]
         if test_cost.get("fits_deadline") is not None:
             entry["fits_deadline"] = test_cost["fits_deadline"]
+        for key in ("sample_per_arm", "fits_sample", "delivery_days", "review_days", "result_date"):
+            if test_cost.get(key) is not None:
+                entry[key] = test_cost[key]
     entry["decision_rule"] = rule
     return entry
 

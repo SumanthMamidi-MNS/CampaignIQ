@@ -11,11 +11,13 @@ import re
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
+from math import ceil
 from pathlib import Path
 
 from .creative import describe_ad
 from .data import DataStore, Request
 from .metrics import PairMetrics, all_pair_metrics, pool_deliveries, round2
+from .playback import arm_viewed, fmt_ms, playback_info, viewers_saw_note
 from .trace import CaseTrace, clip
 
 _ID_RE = re.compile(
@@ -25,13 +27,6 @@ _ID_RE = re.compile(
 
 
 # ---- shared helpers ---------------------------------------------------------------------
-def fmt_ms(ms: int) -> str:
-    """Milliseconds from the video start as mm:ss (with one decimal when not a whole second)."""
-    sec = ms / 1000
-    m, s = int(sec // 60), sec - 60 * int(sec // 60)
-    return f"{m:02d}:{int(s):02d}" if ms % 1000 == 0 else f"{m:02d}:{s:04.1f}"
-
-
 def scope_region(store: DataStore, scope_id: str) -> str:
     s = store.scope(scope_id) or {}
     return s.get("region") or s.get("country") or scope_id
@@ -174,7 +169,7 @@ def get_ad_limits(ctx: ToolContext, scope_id: str | None = None, ad_id: str | No
                         "effective_on": lim.effective_on,
                         "reported_on": lim.reported_on,
                         "future_effective": lim.future_effective,
-                        "reason": clip(lim.reason, 200),
+                        "reason": clip(lim.reason, 900),
                     }
                     for lim in history
                 ],
@@ -213,12 +208,23 @@ def get_ab_tests(ctx: ToolContext, comparison_id: str | None = None) -> list[dic
                     "held_fixed": first["held_fixed"],
                 }
             )
-        out.append({"comparison_id": cid, "reported_on": max(r["reported_on"] for r in rows), "arms": arm_out})
+            viewed = arm_viewed(store, req, dels[0]["ad_id"], [d["delivery_id"] for d in dels], ctx.catalog_path)
+            if viewed:
+                arm_out[-1]["what_viewers_saw"] = viewed
+        test = {"comparison_id": cid, "reported_on": max(r["reported_on"] for r in rows), "arms": arm_out}
+        note = viewers_saw_note([a.get("what_viewers_saw") for a in arm_out])
+        if note:
+            test["viewers_saw_note"] = note
+        out.append(test)
     return out
 
 
 def get_video_segments(ctx: ToolContext, ad_id: str | None = None, delivery_id: str | None = None) -> list[dict]:
-    """Segments with timestamps measured from the start of the original video."""
+    """Segments with timestamps measured from the start of the original video, plus the played window.
+
+    Each delivery carries ``played_window`` (min start .. max end over its visible segments), the video's
+    full duration and the catalogued shots and on-screen text that overlap that window.
+    """
     store, req = ctx.store, ctx.req
     out = []
     for sc in store.scopes_for_case(req.case_id):
@@ -234,6 +240,7 @@ def get_video_segments(ctx: ToolContext, ad_id: str | None = None, delivery_id: 
                     "delivery_id": d["delivery_id"],
                     "scope_id": d["scope_id"],
                     "region": scope_region(store, d["scope_id"]),
+                    **{k: v for k, v in playback_info(store.ad(d["ad_id"]), segs, ctx.catalog_path).items() if v not in (None, [], {})},
                     "segments": [
                         {
                             "segment_report_id": s["segment_report_id"],
@@ -324,8 +331,16 @@ def estimate_test_cost(
     days_reporting: int | None,
     as_of: str,
     deadline: str | None,
+    start_date: str | None = None,
+    sample_per_arm: int | None = None,
+    available_per_arm: int | None = None,
+    daily_per_arm: int | None = None,
 ) -> dict:
-    """Deterministic test-feasibility arithmetic (cost against the budget left after rollout, and timing)."""
+    """Deterministic test-feasibility arithmetic: cost against the budget left after rollout, sample and timing.
+
+    The result date is the start date (day zero; ``as_of`` when none is given) plus the full delivery days
+    plus the full review days. Delivery days are ceil(sample_per_arm / daily_per_arm) when both are known.
+    """
     cost = round((per_arm_cost or 0.0) * arms + (fees or 0.0), 2)
     avail = round(budget_left, 2)
     out: dict = {
@@ -344,9 +359,23 @@ def estimate_test_cost(
         "fits_deadline": None,
         "ready_by": None,
     }
+    if sample_per_arm is not None:
+        out["sample_per_arm"] = sample_per_arm
+        if available_per_arm is not None:
+            out["available_per_arm"] = available_per_arm
+            out["fits_sample"] = sample_per_arm <= available_per_arm
+        if daily_per_arm:
+            out["daily_per_arm"] = daily_per_arm
+            days_delivery = ceil(sample_per_arm / daily_per_arm)
+    if days_delivery is not None:
+        out["delivery_days"] = days_delivery
+    if days_reporting is not None:
+        out["review_days"] = days_reporting
     if days_delivery is not None or days_reporting is not None:
-        ready = date.fromisoformat(as_of) + timedelta(days=(days_delivery or 0) + (days_reporting or 0))
-        out["ready_by"] = ready.isoformat()
+        start = date.fromisoformat(start_date or as_of)
+        ready = start + timedelta(days=(days_delivery or 0) + (days_reporting or 0))
+        out["start_date"] = start.isoformat()
+        out["ready_by"] = out["result_date"] = ready.isoformat()
         if deadline:
             out["fits_deadline"] = ready <= date.fromisoformat(deadline)
     return out
