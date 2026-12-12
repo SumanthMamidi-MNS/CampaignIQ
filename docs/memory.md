@@ -5,3 +5,6 @@ Read the PRD and the full challenge repo (cloned to a temporary scratchpad for r
 
 ## 2026-12-12 (later)
 Built the full pipeline on feature/campaign-agent via builder subagents: deterministic core (37/37 sample allocations), Gemini→Groq LLM layer with cache/retries/ledger, creative catalog builder, interpret→solve→compose→validate planner with traces, evaluator, and start.bat. 60 tests pass. The live LLM run is blocked on API keys; commits are held pending git identity confirmation.
+
+## 2026-12-13
+Full 500-case LLM run done (500 valid rows; evaluator 468 PASS/24 WARN/8 FAIL). Fixed the played-window citation trap and record-sourced test pricing (prompts v3). The redo of 112 quota-hit/affected cases is scheduled after the Gemini free-tier reset; packaging script ready.
