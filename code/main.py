@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 import threading
+from collections import Counter
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
@@ -92,7 +93,21 @@ def run_llm(args, store: DataStore, requests: list[Request], out: Path) -> tuple
         prev = json.loads(prev_manifest.read_text(encoding="utf-8"))
         if prev.get("n_requests") == len(requests) and prev.get("run_id"):
             run_id, started = prev["run_id"], prev.get("started_at", started)
+    elif args.resume:
+        # No manifest yet (the earlier run was interrupted): continue the run id found in its traces.
+        ids = Counter(
+            (load_trace(r.case_id, tdir) or {}).get("run_id") for r in requests if (tdir / f"{r.case_id}.json").is_file()
+        )
+        ids.pop(None, None)
+        if ids:
+            run_id = ids.most_common(1)[0][0]
     llm.run_id = run_id
+    # Write a preliminary manifest now so an interrupted run can be resumed under the same run id.
+    prev_manifest.write_text(
+        json.dumps({"run_id": run_id, "started_at": started, "finished_at": None, "n_requests": len(requests)}, indent=1)
+        + "\n",
+        encoding="utf-8",
+    )
     partial_path = REPO_ROOT / "code" / ".cache" / f"partial_rows_{'sample' if args.sample else 'scored'}.jsonl"
     partial_path.parent.mkdir(parents=True, exist_ok=True)
     partial: dict[str, dict] = {}
