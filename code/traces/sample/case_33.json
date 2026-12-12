@@ -1,0 +1,465 @@
+{
+ "case_id": "case_33",
+ "run_id": "run-20261212T163148Z",
+ "started_at": "2026-12-12T16:37:37+00:00",
+ "finished_at": "2026-12-12T16:37:37+00:00",
+ "request": {
+  "case_id": "case_33",
+  "campaign_id": "campaign_19",
+  "question": "Meesho's first-order ad mentions free delivery alongside several incentives. The Hyderabad Flipkart buyer wants to borrow that angle for the $50 decision. Read the actual peer creative, identify one bundled incentive and explain why the peer performance cannot set a fair benchmark. Propose an approved delivery-message test alongside the client-funded booking. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-18",
+  "decision_deadline": "2026-11-21",
+  "budget_usd": 50.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_33"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_85",
+    "scope_124",
+    "delivery_519",
+    "outcome-report_1038",
+    "secondary-report_580"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_124"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_124"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_85\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_85"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=30d3d1ff00b4f151 chars=7961",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
+   "prompt_sha256": "30d3d1ff00b4f151a345ab29bf7bf4a39112113175decf57104f679f78d15e28"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_124"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_85\", \"ad_88\", \"ad_91\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": true}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_85\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_85"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_88\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_88"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_91\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_91"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_85\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "input_summary": "{\"ad_id\": \"ad_88\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_88",
+    "scope_271",
+    "delivery_734",
+    "scope_272",
+    "delivery_735"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "input_summary": "{\"ad_id\": \"ad_91\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_91",
+    "scope_1096",
+    "delivery_1984",
+    "outcome-report_4170",
+    "scope_1242",
+    "delivery_2187",
+    "outcome-report_4595",
+    "scope_273",
+    "delivery_736",
+    "outcome-report_1074",
+    "scope_274",
+    "delivery_737",
+    "outcome-report_1076"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=a82e9aa4e9ff7d70 chars=16386",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
+   "prompt_sha256": "a82e9aa4e9ff7d707d592ad5ab3a2d6520070564c805a3966346a7443225bda6"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_33",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "allocation_usd": 50.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "spend_usd": 40.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 4.0,
+     "numerator": 2,
+     "denominator": 50,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_91",
+    "element": "ad copy",
+    "reference": "Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns",
+    "proposed_change": "Include free delivery alongside cash-on-delivery and easy returns in the Flipkart ad copy.",
+    "reason": "The peer creative bundles free delivery with cash-on-delivery and easy returns as incentives for first-time shoppers.",
+    "source_id": "ad_91"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "creative brief",
+    "reference": "media/meesho/first-order-offer-953573607005202.jpg",
+    "proposed_change": "Create an ad featuring a traditional outfit with text highlighting free delivery and cash-on-delivery.",
+    "reason": "The peer image displays a traditional Indian outfit catalog layout that can be adapted for the Flipkart delivery-message test.",
+    "source_id": "ad_91"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Standard Copy",
+     "Free Delivery Copy"
+    ],
+    "varied": [
+     "ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "spend"
+    ],
+    "decision_rule": "Switch if cost_per_outcome decreases and first_order_delivery_failure_rate <= 10.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_33",
+    "detail": "Budget $50, objective cost per outcome, cutoff 2026-11-18; first order delivery failure rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_124",
+    "detail": "Eligible placement in Hyderabad. Spend cap $50."
+   },
+   {
+    "source_id": "outcome-report_1038",
+    "detail": "Hyderabad qualifying outcome report for ad_85: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_580",
+    "detail": "First order delivery failure rate was 2 of 50 over 4 days (ad_85, Hyderabad)."
+   },
+   {
+    "source_id": "delivery_519",
+    "detail": "ad_85 ran in Hyderabad on 2026-11-06. $40 spent, 6,000 impressions, 150 clicks."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Meesho creative: Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns"
+   }
+  ],
+  "rationale": "Allocated $50.00 to ad_85 in scope_124, reaching a total allocated of $50.00 with $0.00 unallocated due to the scope cap. The peer performance cannot set a fair benchmark because its secondary metric is unavailable. The plan remains unchanged unless the budget limit is raised or placement caps are reopened."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_85",
+   "ad_88",
+   "ad_91"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": true
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": true
+ },
+ "required_outputs_missing": []
+}

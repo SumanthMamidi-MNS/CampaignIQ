@@ -12,17 +12,23 @@ import re
 
 from .data import DataStore, Request
 from .overrides import check_source
+from .required_outputs import default_decision_rule, proposed_entry
 from .tools import case_ad_ids, fmt_ms
 
 _NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 MAX_TEXT = 700
 
 
+def _norm(v: float) -> float:
+    """165, 165.0 and 165.00 (and "10%" / "10.0%") are the same value."""
+    return round(v, 4)
+
+
 def numbers(text: str) -> set[float]:
     out = set()
     for m in _NUM_RE.finditer(text):
         try:
-            out.add(float(m.group(0).rstrip(",.").replace(",", "")))
+            out.add(_norm(float(m.group(0).rstrip(",.").replace(",", ""))))
         except ValueError:
             continue
     return out
@@ -36,7 +42,7 @@ def ungrounded(text: str, allowed: set[float]) -> list[str]:
             v = float(tok.replace(",", ""))
         except ValueError:
             continue
-        if v in allowed:
+        if _norm(v) in allowed:
             continue
         around = text[max(0, m.start() - 1) : m.end() + 1]
         if v == int(v) and v <= 3 and "$" not in around and "%" not in around:
@@ -79,6 +85,7 @@ def merge_compose(
     raw,
     allowed_numbers: set[float],
     test_cost: dict | None,
+    required: dict | None = None,
 ) -> tuple[dict, list[str], list[dict]]:
     """Return (merged row, issues worth a repair re-prompt, dropped items for the trace)."""
     row = copy.deepcopy(base_row)
@@ -93,15 +100,21 @@ def merge_compose(
         if issue:
             issues.append(f"{where}: {why}")
 
-    def clean_text(where: str, value, item=None) -> str | None:
+    def clean_text(where: str, value, item=None, issue: bool = True) -> str | None:
+        """Keep grounded text; drop only the offending sentences (the whole field only if none survive)."""
         t = _text(value)
         if t is None:
             return None
         bad = ungrounded(t, allowed_numbers)
-        if bad:
-            drop(where, item if item is not None else t[:80], f"numbers not in the evidence pack: {bad[:4]}")
-            return None
-        return t
+        if not bad:
+            return t
+        label = item if item is not None else t[:80]
+        kept = [x for x in re.split(r"(?<=[.!?])\s+", t) if not ungrounded(x, allowed_numbers)]
+        if kept:
+            drop(where, label, f"sentence with numbers not in the evidence pack removed: {bad[:4]}", issue=False)
+            return " ".join(kept)
+        drop(where, label, f"numbers not in the evidence pack: {bad[:4]}", issue=issue)
+        return None
 
     cited: dict[str, None] = {}
 
@@ -156,31 +169,23 @@ def merge_compose(
             if finding:
                 base["finding"] = finding
             for key in ("varied", "held_fixed"):
-                items = _str_list(c.get(key))
-                if items and not any(ungrounded(i, allowed_numbers) for i in items):
+                items = [i for i in (_str_list(c.get(key)) or []) if not ungrounded(i, allowed_numbers)]
+                if items:
                     base[key] = items
         elif c.get("status") == "proposed":
-            arms, varied, held = _str_list(c.get("arms")), _str_list(c.get("varied")), _str_list(c.get("held_fixed"))
-            rule = clean_text("comparisons.decision_rule", c.get("decision_rule"), c)
-            if not (arms and len(arms) >= 2 and varied and held and rule):
-                drop("comparisons", c, "proposed comparison is incomplete or has ungrounded numbers", issue=False)
+            arms = [i for i in (_str_list(c.get("arms")) or []) if not ungrounded(i, allowed_numbers)]
+            varied = [i for i in (_str_list(c.get("varied")) or []) if not ungrounded(i, allowed_numbers)]
+            held = [i for i in (_str_list(c.get("held_fixed")) or []) if not ungrounded(i, allowed_numbers)]
+            if not (len(arms) >= 2 and varied and held):
+                drop("comparisons", c, "proposed comparison is missing arms, varied or held_fixed", issue=False)
                 continue
-            entry = {
-                "status": "proposed",
-                "comparison_id": None,
-                "arms": arms,
-                "varied": varied,
-                "held_fixed": held,
-            }
-            if test_cost:
-                entry["estimated_cost_usd"] = test_cost["estimated_cost_usd"]
-                entry["available_for_test_usd"] = test_cost["available_for_test_usd"]
-                entry["fits_budget"] = test_cost["fits_budget"]
-                if test_cost.get("fits_deadline") is not None:
-                    entry["fits_deadline"] = test_cost["fits_deadline"]
-            entry["decision_rule"] = rule
-            proposed.append(entry)
-    row["comparisons"] = [c for c in row["comparisons"] if c.get("status") == "analyzed"] + proposed[:2]
+            rule = clean_text("comparisons.decision_rule", c.get("decision_rule"), c, issue=False)
+            if not rule:
+                rule = default_decision_rule(req)
+                drop("comparisons.decision_rule", c.get("comparison_id"), "replaced by the code-built decision rule", issue=False)
+            proposed.append(proposed_entry(arms, varied, held, rule, test_cost))
+    keep = 1 if (required or {}).get("proposed_test") else 2
+    row["comparisons"] = [c for c in row["comparisons"] if c.get("status") == "analyzed"] + proposed[:keep]
 
     # ---- rationale
     rationale = clean_text("rationale", raw.get("rationale"))
@@ -212,3 +217,54 @@ def merge_compose(
                 by_id[sid] = {"source_id": sid, "detail": d}
                 refs.append(by_id[sid])
     return row, issues, dropped
+
+
+def _rec_key(r: dict) -> tuple:
+    return (r.get("ad_variant_id"), (r.get("element") or "").lower(), r.get("reference"))
+
+
+def _proposed_key(c: dict) -> tuple:
+    return tuple(c.get("arms") or [])
+
+
+def keep_valid(first: dict, second: dict, base: dict) -> tuple[dict, list[str]]:
+    """Merge a repair output (second) over the first compose output without losing valid first-output items.
+
+    Both rows come from merge_compose, so every item in them already passed sanitizing. Anything the
+    first row had that the repair dropped is restored; text the repair left at the deterministic
+    default is replaced by the first row's LLM text.
+    """
+    out = copy.deepcopy(second)
+    kept: list[str] = []
+    have = {_rec_key(r) for r in out["creative_recommendations"]}
+    for r in first["creative_recommendations"]:
+        if _rec_key(r) not in have and len(out["creative_recommendations"]) < 6:
+            out["creative_recommendations"].append(copy.deepcopy(r))
+            kept.append(f"creative_recommendation {r.get('element')}")
+    base_by_id = {c["comparison_id"]: c for c in base["comparisons"] if c.get("status") == "analyzed"}
+    first_by_id = {c["comparison_id"]: c for c in first["comparisons"] if c.get("status") == "analyzed"}
+    for i, c in enumerate(out["comparisons"]):
+        cid = c.get("comparison_id")
+        if c.get("status") == "analyzed" and cid in first_by_id and c == base_by_id.get(cid) and first_by_id[cid] != c:
+            out["comparisons"][i] = copy.deepcopy(first_by_id[cid])
+            kept.append(f"analyzed comparison {cid}")
+    have_p = {_proposed_key(c) for c in out["comparisons"] if c.get("status") == "proposed"}
+    for c in first["comparisons"]:
+        if c.get("status") == "proposed" and _proposed_key(c) not in have_p and not have_p:
+            out["comparisons"].append(copy.deepcopy(c))
+            kept.append("proposed comparison")
+    if out["rationale"] == base["rationale"] and first["rationale"] != base["rationale"]:
+        out["rationale"] = first["rationale"]
+        kept.append("rationale")
+    base_refs = {r["source_id"]: r for r in base["evidence_refs"]}
+    first_refs = {r["source_id"]: r for r in first["evidence_refs"]}
+    seen = set()
+    for r in out["evidence_refs"]:
+        seen.add(r["source_id"])
+        b, f = base_refs.get(r["source_id"]), first_refs.get(r["source_id"])
+        if f and b and r == b and f != b:
+            r["detail"] = f["detail"]
+    for sid, r in first_refs.items():
+        if sid not in seen:
+            out["evidence_refs"].append(copy.deepcopy(r))
+    return out, kept

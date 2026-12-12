@@ -31,6 +31,8 @@
     │   ├── prompts/          versioned prompt templates (interpret, compose)
     │   ├── planner.py        per-case orchestration: evidence → interpret → solve → compose → validate
     │   ├── overrides.py      validates LLM overrides (cited, visible, in-case, claim present in the question)
+    │   ├── signals.py        deterministic request-signal detection (test, creative, brief) and a regex test-pricing parser
+    │   ├── required_outputs.py required-output logic, derived figures and deterministic fallback test/creative builders
     │   ├── compose_merge.py  sanitizes LLM text (number grounding, known IDs) and merges it into the deterministic row
     │   ├── trace.py          CaseTrace: per-case step log, timezone-aware, atomic writes
     │   ├── pipeline_offline.py deterministic composition (offline mode and per-stage fallback)
@@ -52,7 +54,8 @@
 2. **Evidence pack (deterministic tools)**: for each scope × ad, pool the visible deliveries. Compute spend, outcomes, cost per outcome, outcomes per $, net value, and the secondary rate with its numerator and denominator. Each value gets a status (`confirmed`, `pending`, `unavailable`, `partial_window`) and a `meets_limit` value. Also collect ad limits (effective vs reported dates), A/B tests and their arms, video segment metrics, peer benchmarks, and the creative catalog entries.
 3. **Interpret (LLM)**: Gemini reads the question, the brief and a compact evidence pack. It returns structured JSON: constraint overrides, each with a reason and a source ID. Examples: exclude scopes or ads named as closed or unapproved, the value per unit given in the question text, a minimum confirmed-outcome threshold, which limit applies by date, a creative requirement, language checks. It also returns which creatives or comparisons need inspection and whether a test proposal is requested, along with its prices and deadline.
 4. **Solve (deterministic)**: the greedy allocator ranks every eligible, limit-passing (ad, scope) pair by the objective. It fills each pair up to min(ad cap, remaining scope room, remaining budget). Unsupported money stays unallocated. Test costs are kept separate from rollout.
-5. **Compose (LLM)**: Gemini, given the computed numbers (it never invents numbers), writes `creative_recommendations`, `comparisons` (analyzed arms and proposed designs with a decision rule and cost/feasibility), the evidence-ref details and the rationale.
+5. **Required outputs**: `required_outputs = interpret needs OR request signals` goes into the compose pack. After compose and repair, a missing proposed test or creative recommendation gets one targeted re-prompt, then a deterministic fallback (traced). Repairs merge over the first output (`keep_valid`), and number grounding also accepts code-derived figures (totals, caps, per-arm affordability).
+5b. **Compose (LLM)**: Gemini, given the computed numbers (it never invents numbers), writes `creative_recommendations`, `comparisons` (analyzed arms and proposed designs with a decision rule and cost/feasibility), the evidence-ref details and the rationale.
 6. **Validate and repair (deterministic)**: schema, budget reconciliation, eligible scopes only, caps, the secondary limit for funded pairs, every `source_id` existing and visible by `as_of`, and test feasibility arithmetic. If something fails, re-prompt once and then fall back to a deterministic composition.
 7. **Trace and write**: a per-case trace (tool calls, LLM calls with token usage, overrides, validator results) goes to `code/traces/`, and the row goes to `output.csv`.
 

@@ -76,7 +76,7 @@ def test_bad_override_and_bad_source_dropped(store, tmp_path):
     trace = json.loads((tmp_path / "case_01.json").read_text(encoding="utf-8"))
     assert trace["overrides_applied"] == {}
     assert trace["overrides_dropped"][0]["reason"].startswith("unknown scope")
-    assert row["creative_recommendations"] == []
+    assert all(r.get("source_id") != "video-segment_99999" for r in row["creative_recommendations"])
     assert all(r["source_id"] != "outcome-report_99999" for r in row["evidence_refs"])
     assert "video-segment_99999" not in json.dumps(row)
 

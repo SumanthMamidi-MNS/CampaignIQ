@@ -1,8 +1,8 @@
 {
  "case_id": "case_01",
- "run_id": "run-20261212T160246Z",
- "started_at": "2026-12-12T16:02:46+00:00",
- "finished_at": "2026-12-12T16:02:46+00:00",
+ "run_id": "run-20261212T163148Z",
+ "started_at": "2026-12-12T16:31:48+00:00",
+ "finished_at": "2026-12-12T16:31:48+00:00",
  "request": {
   "case_id": "case_01",
   "campaign_id": "campaign_03",
@@ -204,16 +204,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v1 sha256=fb08bb331529f2f0 chars=9868",
+   "input_summary": "prompt interpret-v2 sha256=c0aaf380fc98b0a2 chars=10647",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
-   "model": "gemini-3.5-flash",
+   "model": "gemini-3.5-flash-lite",
    "input_tokens": 0,
    "output_tokens": 0,
    "cache_hit": true,
    "latency_ms": 0,
-   "prompt_sha256": "fb08bb331529f2f075b0c1d148df7885ba70225f1108d0d722e7d5d5c5134bcf"
+   "prompt_sha256": "c0aaf380fc98b0a2a634b98195e2137ece1d5171437fbc94534ef5f527ba913f"
   },
   {
    "type": "optimizer",
@@ -224,6 +224,19 @@
     "scope_29",
     "scope_110"
    ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_12\", \"ad_13\"], \"comparisons_to_analyze\": [\"ab-test_01\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
    "provider": null,
    "model": null,
    "input_tokens": null,
@@ -298,16 +311,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v1 sha256=49f95aa625ffc7f7 chars=13893",
+   "input_summary": "prompt compose-v2 sha256=e6325d15e6bb1729 chars=17648",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
-   "model": "gemini-3.5-flash",
+   "model": "gemini-3.5-flash-lite",
    "input_tokens": 0,
    "output_tokens": 0,
    "cache_hit": true,
    "latency_ms": 0,
-   "prompt_sha256": "49f95aa625ffc7f7f968b83b7f2ace5a45fc0d7a97429db3cbe02db07fb62a5f"
+   "prompt_sha256": "e6325d15e6bb172962644d596af154bdf5a466fb7ae9d8ee998cccbb1a6ffad8"
   },
   {
    "type": "validator",
@@ -464,8 +477,8 @@
     "ad_variant_id": "ad_13",
     "element": "opening shot",
     "reference": "00:00-00:03",
-    "proposed_change": "Replace the opening shot to reduce drop-off during the first three seconds.",
-    "reason": "The 00:00-00:03 segment experienced a 41.53% drop-off, whereas segment 00:03-00:04 generated 5.22 CTA clicks per 100 starting playbacks.",
+    "proposed_change": "Refine the opening visual or pacing to reduce early drop-off.",
+    "reason": "Segment data shows a 41.53% drop-off from 00:00 to 00:03.",
     "source_id": "video-segment_01"
    }
   ],
@@ -495,20 +508,21 @@
     "status": "proposed",
     "comparison_id": null,
     "arms": [
-     "ad_13 video control",
-     "ad_13 new opening shot"
+     "Opening Shot A",
+     "Opening Shot B"
     ],
     "varied": [
      "opening shot"
     ],
     "held_fixed": [
-     "ad copy",
+     "copy",
      "CTA label",
      "offer",
      "audience",
-     "placement"
+     "placement",
+     "total arm spend"
     ],
-    "decision_rule": "Switch if Treatment achieves lower cost_per_outcome and meets seven_day_uninstall_rate <= 10.0% after both arms settle."
+    "decision_rule": "Switch if cost per outcome is lower and seven day uninstall rate <= 10% after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -554,7 +568,7 @@
    },
    {
     "source_id": "secondary-report_04",
-    "detail": "Seven day uninstall rate for ad_12 in Seattle is pending with expected date 2026-06-08."
+    "detail": "Seven day uninstall rate for ad_12 in Seattle is pending. Expected 2026-06-08."
    },
    {
     "source_id": "outcome-report_02",
@@ -574,9 +588,26 @@
    },
    {
     "source_id": "video-segment_01",
-    "detail": "00:00-00:03 segment report showing 41.53% drop-off."
+    "detail": "ad_13 segment 00:00–00:03: 1180 playbacks at start, 690 at end, 14 CTA clicks."
    }
   ],
-  "rationale": "We allocated $110 to ad_13 in Seattle and $55 to ad_12 in Boston, leaving $15 unallocated due to placement scope and ad cap limits. Pending secondary metrics for ad_12 in Seattle (secondary-report_04) cannot be verified before the 2026-06-05 cutoff, so that placement cannot be funded today. Confirming ad_12's secondary metric meets the <= 10.0% limit or raising placement caps would release the unallocated $15."
- }
+  "rationale": "Allocated $165.00 of the $180.00 budget, leaving $15.00 unallocated due to placement caps and secondary metric limits. The pending Seattle text result cannot change today's booking because its secondary metric is still pending. Clearing the pending secondary result or raising the caps would release the remaining funds."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_12",
+   "ad_13"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_01"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
 }

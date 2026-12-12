@@ -14,13 +14,23 @@ from datetime import date
 from fractions import Fraction
 from pathlib import Path
 
-from .compose_merge import merge_compose, numbers
+from .compose_merge import default_detail, keep_valid, merge_compose, numbers
 from .data import DataStore, Request
 from .llm import LLMConfigError, LLMError
 from .metrics import PairMetrics, all_pair_metrics, meets
 from .optimizer import AllocationResult
 from .overrides import validate_overrides
 from .pipeline_offline import build_row
+from .required_outputs import (
+    derived_figures,
+    fallback_creative,
+    fallback_test,
+    missing_outputs,
+    pick_element,
+    required_outputs,
+    target_ad,
+)
+from .signals import WORD_NUMBERS, detect_required_outputs, parse_test_pricing
 from .tools import ToolContext, case_ad_ids, estimate_test_cost, pair_dict, scope_region
 from .trace import TRACES_DIR, CaseTrace, clip
 from .validator import validate_row
@@ -221,6 +231,8 @@ def compose_pack(
     test_cost: dict | None,
     applied: dict,
     interpret_out: dict,
+    required: dict | None = None,
+    figures: dict | None = None,
 ) -> dict:
     store, req = ctx.store, ctx.req
     funded = {(a["ad_id"], a["scope_id"]): a["amount"] for a in result.allocations}
@@ -241,6 +253,8 @@ def compose_pack(
         "request": {k: v for k, v in asdict(req).items() if v is not None},
         "question_intent": interpret_out.get("question_intent"),
         "needs": interpret_out.get("needs"),
+        "required_outputs": required,
+        "derived_figures": figures,
         "allocation": _alloc_lines(store, result),
         "unallocated": result.unallocated,
         "step_log": _step_lines(result),
@@ -295,25 +309,50 @@ def _price_in_question(question: str, value: float) -> bool:
     return any(re.search(rf"(?<![\d.]){re.escape(f)}(?!\d|\.\d)", question) for f in forms)
 
 
-def test_cost_from_pricing(req: Request, pricing, unallocated: float, trace: CaseTrace) -> dict | None:
-    """Parsed prices come from the LLM; they must appear in the question. Arithmetic is code."""
+def _count_in_question(question: str, n: int) -> bool:
+    """An integer (arms, days) must be stated as a digit or a number word in the question."""
+    words = [w for w, v in WORD_NUMBERS.items() if v == n]
+    return bool(re.search(rf"(?<![\d.]){n}(?!\d)", question)) or any(re.search(rf"\b{w}\b", question, re.I) for w in words)
+
+
+def _ground_pricing(question: str, pricing) -> dict | None:
+    """Validated pricing dict, or None. Every number must appear in the question."""
     if not isinstance(pricing, dict):
         return None
     per_arm, fees = _num(pricing.get("per_arm_usd")), _num(pricing.get("fees_usd")) or 0.0
-    arms = pricing.get("arms") if isinstance(pricing.get("arms"), int) and pricing.get("arms") >= 1 else 2
-    if per_arm is None or not _price_in_question(req.question, per_arm) or (fees and not _price_in_question(req.question, fees)):
-        trace.add("fallback", "test_pricing", output_summary=f"pricing ignored: not grounded in the question: {clip(pricing, 160)}")
+    if per_arm is None or not _price_in_question(question, per_arm) or (fees and not _price_in_question(question, fees)):
         return None
-    needed_by = pricing.get("result_needed_by")
+    arms = pricing.get("arms")
+    arms = arms if isinstance(arms, int) and not isinstance(arms, bool) and 1 <= arms <= 6 and _count_in_question(question, arms) else 2
+    days = {}
+    for key in ("delivery_days", "reporting_days"):
+        v = pricing.get(key)
+        days[key] = v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 and _count_in_question(question, v) else None
+    return {"per_arm_usd": per_arm, "fees_usd": fees, "arms": arms, **days, "result_needed_by": pricing.get("result_needed_by")}
+
+
+def test_cost_from_pricing(req: Request, pricing, unallocated: float, trace: CaseTrace) -> dict | None:
+    """Parsed prices come from the LLM (or the regex backup); they must appear in the question. Arithmetic is code."""
+    grounded = _ground_pricing(req.question, pricing)
+    if grounded is None:
+        if pricing:
+            trace.add("fallback", "test_pricing", output_summary=f"pricing ignored: not grounded in the question: {clip(pricing, 160)}")
+        backup = parse_test_pricing(req.question)
+        grounded = _ground_pricing(req.question, backup)
+        if grounded is None:
+            return None
+        trace.add("fallback", "test_pricing", output_summary=f"pricing parsed from the question text: {clip(grounded, 200)}")
+    needed_by = grounded["result_needed_by"]
     try:
         if needed_by:
             date.fromisoformat(needed_by)
     except (TypeError, ValueError):
         needed_by = None
-    dd, rd = pricing.get("delivery_days"), pricing.get("reporting_days")
-    dd = dd if isinstance(dd, int) and dd >= 0 else None
-    rd = rd if isinstance(rd, int) and rd >= 0 else None
-    return estimate_test_cost(per_arm, arms, fees, unallocated, dd, rd, req.as_of, needed_by if (dd is not None or rd is not None) else None)
+    dd, rd = grounded["delivery_days"], grounded["reporting_days"]
+    return estimate_test_cost(
+        grounded["per_arm_usd"], grounded["arms"], grounded["fees_usd"], unallocated, dd, rd, req.as_of,
+        needed_by if (dd is not None or rd is not None) else None,
+    )
 
 
 # ---- the case plan -----------------------------------------------------------------------
@@ -380,13 +419,22 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
 
     # 4. evidence the write-up needs
     needs = out.get("needs") if isinstance(out.get("needs"), dict) else {}
+    required = required_outputs(req.question, needs)
+    stats["interpret_needs"], stats["required_outputs"] = needs, required
+    trace.add(
+        "validator",
+        "required_outputs",
+        input_summary=f"interpret needs: {clip(needs, 200)}",
+        output_summary=f"required: {clip(required, 200)}; signals from the question: {clip(detect_required_outputs(req.question), 200)}",
+    )
     case_ads = set(case_ad_ids(store, req))
     campaign_ads = {a["ad_id"]: a for a in store.ads_for_campaign(req.campaign_id)}
     want = [a for a in (needs.get("creative_inspection") or []) if isinstance(a, str) and (a in campaign_ads)]
     funded_ads = list(dict.fromkeys(a["ad_id"] for a in result.allocations))
     creative_ads = list(dict.fromkeys(want + funded_ads))[:MAX_CREATIVE_ADS]
     creatives = [ctx.call("get_creative", ad_id=a) for a in creative_ads]
-    seg_ads = [a for a in want if a in case_ads] + (funded_ads if (needs.get("propose_test") or needs.get("new_creative_brief")) else [])
+    need_segments = needs.get("propose_test") or needs.get("new_creative_brief") or required["proposed_test"] or required["creative_recommendation"]
+    seg_ads = [a for a in want if a in case_ads] + (funded_ads if need_segments else [])
     segments = []
     for a in dict.fromkeys(seg_ads):
         segments.extend(ctx.call("get_video_segments", ad_id=a))
@@ -402,37 +450,93 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
     # 5. compose
     base_row = row
     compose = load_prompt("compose")
-    cpack = compose_pack(ctx, pairs, result, base_row, ab, [_trim_creative(c) for c in creatives], segments, peers, test_cost, applied, out)
-    allowed = numbers(dumps(cpack)) | numbers(req.question)
+    figures = derived_figures(store, req, result.allocations, result.unallocated, limits, test_cost)
+    cpack = compose_pack(
+        ctx, pairs, result, base_row, ab, [_trim_creative(c) for c in creatives], segments, peers, test_cost, applied, out, required, figures
+    )
     cpack_json = dumps(cpack)
+    allowed = numbers(cpack_json) | numbers(req.question)
     raw = _llm_stage(trace, llm, "compose", compose, cpack_json, COMPOSE_SCHEMA, 4500)
     issues: list[str] = []
     if raw is not None:
-        row, issues, drops = merge_compose(store, req, base_row, raw, allowed, test_cost)
+        row, issues, drops = merge_compose(store, req, base_row, raw, allowed, test_cost, required)
         if drops:
             trace.add("validator", "compose_sanitize", output_summary=clip(drops, 400))
     else:
         row = base_row
     repaired = False
 
-    def repair(problems: list[str]) -> None:
+    def repair(problems: list[str], previous, keep_first: bool) -> None:
         nonlocal row, issues, repaired
         repaired = True
-        user = dumps({**cpack, "issues_to_fix": problems[:8]})
+        user = dumps({**cpack, "issues_to_fix": problems[:8], "previous_output": previous})
         raw2 = _llm_stage(trace, llm, "compose_repair", compose, user, COMPOSE_SCHEMA, 4500)
         if raw2 is not None:
-            row, issues, drops2 = merge_compose(store, req, base_row, raw2, allowed, test_cost)
+            row2, issues, drops2 = merge_compose(store, req, base_row, raw2, allowed, test_cost, required)
             if drops2:
                 trace.add("validator", "compose_sanitize", output_summary=clip(drops2, 400))
+            if keep_first:
+                row, kept = keep_valid(row, row2, base_row)
+                if kept:
+                    trace.add("validator", "keep_valid_items", output_summary=f"repair dropped valid items; kept from the first output: {clip(kept, 300)}")
+            else:
+                row = row2
 
     if issues and raw is not None:
-        repair(issues)
+        repair(issues, raw, keep_first=True)
+
+    funded_by_amount = list(dict.fromkeys(a["ad_id"] for a in sorted(result.allocations, key=lambda x: -x["amount"])))
+    order = funded_by_amount + [a for a in sorted(case_ads) if a not in funded_by_amount]
+    ads = {a: store.ad(a) for a in order}
+
+    def fill_required(allow_llm: bool) -> None:
+        """One targeted re-prompt for missing required items, then deterministic fallbacks. All recorded."""
+        nonlocal row
+        miss = missing_outputs(row, required)
+        if not miss:
+            return
+        trace.add("validator", "required_outputs_missing", output_summary=f"missing after compose: {miss}")
+        if allow_llm and raw is not None:
+            note = [f"required output missing: {m}; return only that item" for m in miss]
+            raw3 = _llm_stage(trace, llm, "compose_missing", compose, dumps({**cpack, "only_return": miss, "issues_to_fix": note}), COMPOSE_SCHEMA, 3000)
+            if raw3 is not None:
+                row3, _, drops3 = merge_compose(store, req, base_row, raw3, allowed, test_cost, required)
+                if drops3:
+                    trace.add("validator", "compose_sanitize", output_summary=clip(drops3, 400))
+                if "proposed_test" in miss:
+                    row["comparisons"] = row["comparisons"] + [c for c in row3["comparisons"] if c.get("status") == "proposed"][:1]
+                if "creative_recommendation" in miss:
+                    row["creative_recommendations"] = row3["creative_recommendations"]
+                have = {r["source_id"] for r in row["evidence_refs"]}
+                row["evidence_refs"] += [r for r in row3["evidence_refs"] if r["source_id"] not in have]
+            miss = missing_outputs(row, required)
+            trace.add("validator", "required_outputs_after_reprompt", output_summary=f"still missing: {miss}")
+        target, _ = target_ad(order, segments, pick_element(req.question))
+        if "proposed_test" in miss:
+            entry, target = fallback_test(req, req.question, order, segments, ads, test_cost)
+            if entry:
+                row["comparisons"].append(entry)
+                trace.add("fallback", "required_proposed_test", output_summary=clip(entry, 400))
+        if "creative_recommendation" in miss:
+            rec = fallback_creative(target, req.question, segments, ads, required["new_creative_brief"], required["proposed_test"])
+            if rec:
+                row["creative_recommendations"].append(rec)
+                have = {r["source_id"] for r in row["evidence_refs"]}
+                if rec["source_id"] not in have and (detail := default_detail(store, req, rec["source_id"])):
+                    row["evidence_refs"].append({"source_id": rec["source_id"], "detail": detail})
+                trace.add("fallback", "required_creative_recommendation", output_summary=clip(rec, 400), source_ids=[rec["source_id"]])
+        still = missing_outputs(row, required)
+        if still:
+            trace.add("fallback", "required_outputs_unmet", output_summary=f"could not build: {still}")
+
+    fill_required(allow_llm=True)
 
     # 6. validate (+ one repair, then offline fallback for the failing fields)
     final_issues = validate_row(store, req, row)
     trace.add("validator", "validate_row", output_summary=f"{len(final_issues)} issues: {clip(final_issues, 300)}")
     if final_issues and raw is not None and not repaired:
-        repair(final_issues)
+        repair(final_issues, raw, keep_first=False)
+        fill_required(allow_llm=False)
         final_issues = validate_row(store, req, row)
         trace.add("validator", "validate_row", output_summary=f"after repair: {len(final_issues)} issues: {clip(final_issues, 300)}")
     if final_issues:
@@ -442,10 +546,13 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
             row[field] = base_row[field]
             trace.add("fallback", f"offline_{field}", output_summary="restored offline composition after validator issues")
             final_issues = validate_row(store, req, row)
+        fill_required(allow_llm=False)
+        final_issues = validate_row(store, req, row)
         if final_issues and applied:
             trace.add("fallback", "drop_overrides", output_summary=clip(final_issues, 300))
             row = build_row(store, req)[0]
             final_issues = validate_row(store, req, row)
+    stats["required_outputs_missing"] = missing_outputs(row, required)
     stats["validator_issues"] = final_issues
     return row
 

@@ -334,7 +334,13 @@ def estimate_test_cost(
         "fits_budget": cost <= avail + 1e-9,
         "shortfall_usd": round(max(0.0, cost - avail), 2),
         "room_after_test_usd": round(max(0.0, avail - cost), 2),
+        "arms": arms,
+        "per_arm_cost_usd": round(per_arm_cost or 0.0, 2),
+        "per_arm_available_usd": round(max(0.0, avail) / arms, 2) if arms else None,
         "per_arm_affordable_usd": round(max(0.0, avail - (fees or 0.0)) / arms, 2) if arms else None,
+        "per_arm_shortfall_usd": (
+            round(max(0.0, (per_arm_cost or 0.0) - max(0.0, avail - (fees or 0.0)) / arms), 2) if arms else None
+        ),
         "fits_deadline": None,
         "ready_by": None,
     }

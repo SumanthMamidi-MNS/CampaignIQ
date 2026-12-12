@@ -1,30 +1,30 @@
 {
- "run_id": "run-20261212T160246Z",
- "started_at": "2026-12-12T16:02:46.920769+00:00",
- "finished_at": "2026-12-12T16:02:46.928789+00:00",
- "n_requests": 1,
+ "run_id": "run-20261212T163148Z",
+ "started_at": "2026-12-12T16:31:48.282771+00:00",
+ "finished_at": "2026-12-12T16:38:30.085068+00:00",
+ "n_requests": 37,
  "resumed": 0,
- "git_commit": "f622edccaca7467a524114dfdbb17ce28b263cda",
+ "git_commit": "d4b1827cab4821587194d11df7446b6a0b103f49",
  "models": {
   "gemini": "gemini-3.5-flash",
-  "groq": "llama-3.3-70b-versatile"
+  "groq": "openai/gpt-oss-120b,qwen/qwen3.8-27b"
  },
  "prompts": {
   "interpret": {
-   "version": "1",
-   "sha256": "84c9ccba54b095bc"
+   "version": "2",
+   "sha256": "b6b7bbf39871fc3c"
   },
   "compose": {
-   "version": "1",
-   "sha256": "8112c2596c4a7b83"
+   "version": "2",
+   "sha256": "95b204e958db3664"
   }
  },
  "counts": {
-  "llm_calls": 0,
-  "cache_hits": 2,
+  "llm_calls": 60,
+  "cache_hits": 14,
   "fallbacks": 0,
-  "overrides_applied": 0,
-  "overrides_dropped": 0,
+  "overrides_applied": 2,
+  "overrides_dropped": 4,
   "validator_issues": 0
  },
  "output": "C:\\Users\\mamid\\OneDrive\\Documents\\Claude\\HackerRank\\code\\artifacts\\sample_run_llm.csv"
