@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from agent.data import DataStore, Request
 from agent.metrics import PairMetrics, all_pair_metrics, pair_metrics
 from agent.optimizer import Overrides, _ad_cap, _skip_reason, score_pair
+from agent.playback import catalog_video
 from agent.validator import validate_row
 
 PASS, WARN, FAIL, SKIP = "pass", "warn", "fail", "skip"
@@ -417,19 +418,30 @@ def check_timestamps(store: DataStore, req: Request, row: dict, catalog: dict | 
         ad = c.get("ad_variant_id")
         if not ad:
             continue
-        segs = [s for d in store.deliveries.values() if d["ad_id"] == ad for s in store.video_segments(d["delivery_id"])]
+        # Only this case's deliveries of the ad count: they are what this client's viewers saw.
+        case_dels = [
+            d
+            for sc in store.scopes_for_case(req.case_id)
+            for d in store.deliveries_for_scope(sc["scope_id"], req.as_of)
+            if d["ad_id"] == ad
+        ]
+        segs = [s for d in case_dels for s in store.video_segments(d["delivery_id"])]
         segs = [s for s in segs if s["reported_on"] <= req.as_of]
-        ok = False
         if segs:
             lo = min(s["segment_start_ms"] for s in segs)
             hi = max(s["segment_end_ms"] for s in segs)
-            ok = all(lo <= t <= hi for t in stamps)
-            if not ok:
-                fails.append(f"{ad}: {ref} is outside the recorded segments ({lo // 1000}s-{hi // 1000}s)")
-        elif catalog and ad in str(catalog.get("ads", catalog)).replace("'", '"') and ref[:5] in str(catalog):
-            ok = True
+            # A whole-second mm:ss citation may round the window outward (floor start, ceil end).
+            lo_ok, hi_ok = (lo // 1000) * 1000, -(-hi // 1000) * 1000
+            if not all(lo_ok <= t <= hi_ok for t in stamps):
+                fails.append(f"{ad}: {ref} is outside the played window ({lo / 1000:g}s-{hi / 1000:g}s)")
         else:
-            warns.append(f"{ad}: timestamp {ref} cannot be verified (no segment data or catalog entry)")
+            video = catalog_video(store.ad(ad))
+            dur = (video or {}).get("duration_s")
+            if dur:
+                if not all(0 <= t <= -(-int(dur * 1000) // 1000) * 1000 for t in stamps):
+                    fails.append(f"{ad}: {ref} is beyond the video duration ({dur:g}s)")
+            else:
+                warns.append(f"{ad}: timestamp {ref} cannot be verified (no segment data or catalog video)")
         sid = c.get("source_id")
         if sid and sid in store.video_segments_by_id:
             seg = store.video_segments_by_id[sid]
