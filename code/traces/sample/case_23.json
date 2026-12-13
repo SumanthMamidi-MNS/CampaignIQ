@@ -1,8 +1,8 @@
 {
  "case_id": "case_23",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:35:30+00:00",
- "finished_at": "2026-12-12T16:37:22+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:22:03+00:00",
+ "finished_at": "2026-12-13T08:24:02+00:00",
  "request": {
   "case_id": "case_23",
   "campaign_id": "campaign_22",
@@ -251,16 +251,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=1ca173fc90cf41ca chars=15151",
+   "input_summary": "prompt interpret-v3 sha256=829c217d4cc9084c chars=17213",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4513,
-   "output_tokens": 294,
+   "input_tokens": 5076,
+   "output_tokens": 302,
    "cache_hit": false,
-   "latency_ms": 104733,
-   "prompt_sha256": "1ca173fc90cf41ca745a1d52c9caf954d4d5043114d191d4aa15337faf867b7e"
+   "latency_ms": 59092,
+   "prompt_sha256": "829c217d4cc9084cbd0ad3ce2c84e50077ce769c5f00492e74979ddbefa8dba7"
   },
   {
    "type": "optimizer",
@@ -308,16 +308,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=1071b472ee5e4e89 chars=18735",
+   "input_summary": "prompt compose-v3 sha256=a8f240d35ee3f9ab chars=20536",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5540,
-   "output_tokens": 388,
+   "input_tokens": 5984,
+   "output_tokens": 404,
    "cache_hit": false,
-   "latency_ms": 7937,
-   "prompt_sha256": "1071b472ee5e4e895ddd2bda2383bac822c527c158475d325b45afa7b28354be"
+   "latency_ms": 59766,
+   "prompt_sha256": "a8f240d35ee3f9ab1b14edddf428a1fa11ac954cc378592a14838763949f6003"
   },
   {
    "type": "validator",
@@ -710,7 +710,7 @@
     "detail": "Paid pickup cancellation rate for ad_106 in Los Angeles is pending. Expected 2026-07-20."
    }
   ],
-  "rationale": "Ad_102 achieved 25 outcomes but failed the secondary limit with a paid pickup cancellation rate of 19.35% (6 of 31), whereas the buyable ad_103 met the limit with a 4.55% cancellation rate (1 of 22) and was funded $77.0. Total allocated spend is $77.0 out of the $137.0 budget, leaving $60.0 unallocated due to scope spend room limits in scope_59 and scope_79 ($0 cap). Raising scope caps or reopening placements would release the remaining budget."
+  "rationale": "Ad_102 was the apparent winner on fulfilled volume in Orange County with 25 outcomes, but it missed the secondary limit with a paid pickup cancellation rate of 19.35% (6 cancellations out of 31 total orders). Ad_103 is the qualifying ad to buy, achieving 21 outcomes with a paid pickup cancellation rate of 4.55% (1 cancellation out of 22 total orders), which meets the <= 9.0% limit. Out of the $137.0 budget, $77.0 is allocated to ad_103 in Orange County up to the scope cap, leaving $60.0 unallocated due to placement caps."
  },
  "interpret_needs": {
   "creative_inspection": [],

@@ -1,8 +1,8 @@
 {
  "case_id": "case_03",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:31:48+00:00",
- "finished_at": "2026-12-12T16:31:54+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:08+00:00",
+ "finished_at": "2026-12-13T08:20:28+00:00",
  "request": {
   "case_id": "case_03",
   "campaign_id": "campaign_02",
@@ -251,16 +251,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=9c1c891b636db1f9 chars=15103",
+   "input_summary": "prompt interpret-v3 sha256=9c5caa27fb36899f chars=17165",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4429,
-   "output_tokens": 299,
+   "input_tokens": 4992,
+   "output_tokens": 318,
    "cache_hit": false,
-   "latency_ms": 4235,
-   "prompt_sha256": "9c1c891b636db1f9f61bb7f52b32aa4036e70856ebf9a5414d0fc310de5d21a2"
+   "latency_ms": 18093,
+   "prompt_sha256": "9c5caa27fb36899fb5695a41a14c1a83b3beb33d04b73735672df288d8884e9c"
   },
   {
    "type": "optimizer",
@@ -280,7 +280,7 @@
   {
    "type": "validator",
    "name": "required_outputs",
-   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_06\", \"ad_08\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_06\", \"ad_07\", \"ad_08\", \"ad_09\", \"ad_11\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
    "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
    "source_ids": [],
    "provider": null,
@@ -308,10 +308,55 @@
   {
    "type": "tool",
    "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_07\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_07"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
    "input_summary": "{\"ad_id\": \"ad_08\"}",
    "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
    "source_ids": [
     "ad_08"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_09\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_09"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_11\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_11"
    ],
    "provider": null,
    "model": null,
@@ -336,7 +381,46 @@
   {
    "type": "tool",
    "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_07\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
    "input_summary": "{\"ad_id\": \"ad_08\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_09\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_11\"}",
    "output_summary": "0 items",
    "source_ids": [],
    "provider": null,
@@ -349,16 +433,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=b429e9a547f32954 chars=17792",
+   "input_summary": "prompt compose-v3 sha256=ded857c949e90c0e chars=22364",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5179,
-   "output_tokens": 189,
+   "input_tokens": 6363,
+   "output_tokens": 220,
    "cache_hit": false,
-   "latency_ms": 1686,
-   "prompt_sha256": "b429e9a547f32954f9268b92c0e98b8ede0af09c879c610721b7190047e04fb4"
+   "latency_ms": 1391,
+   "prompt_sha256": "ded857c949e90c0eafc46958425eb2ef72e6a3efe83ce82eacd6154963774f7f"
   },
   {
    "type": "validator",
@@ -751,12 +835,15 @@
     "detail": "Late gift fulfillment rate for ad_11 in Twin Cities is pending. Expected 2026-12-12."
    }
   ],
-  "rationale": "Ad_06 is funded in Chicago with $73.00, achieving 15 confirmed outcomes while meeting the secondary late gift fulfillment limit. The Twin Cities scope cap is $0.00, leaving $112.00 unallocated due to placement caps. Pending results clearing the limit would release additional funds."
+  "rationale": "Booked the Chicago holiday slot with ad_06 for $73.00, achieving 15 confirmed outcomes while maintaining a late gift fulfillment rate of 4.17% (1 of 24), which meets the <= 6.0% limit and tolerates a maximum count threshold of 1 late order under the limit. Twin Cities has a spend cap of $0.00 ($112.00 remaining unallocated due to scope caps)."
  },
  "interpret_needs": {
   "creative_inspection": [
    "ad_06",
-   "ad_08"
+   "ad_07",
+   "ad_08",
+   "ad_09",
+   "ad_11"
   ],
   "comparisons_to_analyze": [],
   "propose_test": false,

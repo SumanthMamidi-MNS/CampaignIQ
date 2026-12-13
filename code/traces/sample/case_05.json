@@ -1,8 +1,8 @@
 {
  "case_id": "case_05",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:31:48+00:00",
- "finished_at": "2026-12-12T16:31:53+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:09+00:00",
+ "finished_at": "2026-12-13T08:22:03+00:00",
  "request": {
   "case_id": "case_05",
   "campaign_id": "campaign_04",
@@ -293,16 +293,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=4f8c1d05ae256abf chars=16614",
+   "input_summary": "prompt interpret-v3 sha256=67b52b2e269cd33f chars=19856",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4972,
-   "output_tokens": 273,
+   "input_tokens": 6135,
+   "output_tokens": 307,
    "cache_hit": false,
-   "latency_ms": 4062,
-   "prompt_sha256": "4f8c1d05ae256abff5b1c1826b6222301bd10cd90bd1c04aa07f64c5b225ca5e"
+   "latency_ms": 112891,
+   "prompt_sha256": "67b52b2e269cd33f5eb3b8d916c55cc46d24ccddae5338e74d997f4d5967dfae"
   },
   {
    "type": "optimizer",
@@ -366,16 +366,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=5e5c82dba39f8fd6 chars=18749",
+   "input_summary": "prompt compose-v3 sha256=c8846eac05f5ee17 chars=23947",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5606,
-   "output_tokens": 210,
+   "input_tokens": 7276,
+   "output_tokens": 378,
    "cache_hit": false,
-   "latency_ms": 1592,
-   "prompt_sha256": "5e5c82dba39f8fd6a1939942cda344b87ada315f64b3e493f4f3839daf1175c4"
+   "latency_ms": 1781,
+   "prompt_sha256": "c8846eac05f5ee17a478291eddd2c4a5d92036f6e05bf23cde11b80b93d328b9"
   },
   {
    "type": "validator",
@@ -779,7 +779,7 @@
     "detail": "Gift claim rejection rate was 6 of 32 over 3 days (ad_23, West Midlands)."
    }
   ],
-  "rationale": "Under budget of $182.0 with total allocated $161.0 and $21.0 unallocated, ad_21 in West Midlands and ad_23 in Greater London are selected based on scope caps of $87.0 and $74.0 respectively. Unallocated funds would be released if booking caps are raised or pending results clear. No new numbers or derivations were added."
+  "rationale": "Ad_21 in West Midlands achieved 41.51 outcomes per $100 of observed ad spend with an 8.70% rejection rate, and ad_23 in Greater London achieved 28.57 outcomes per $100 of observed ad spend with a 4.35% rejection rate, making them the selected placements under the scope caps. Total allocated spend is $161.0 out of $182.0, leaving $21.0 unallocated due to binding placement caps. Raising the caps or clearing pending results would release the remaining budget."
  },
  "interpret_needs": {
   "creative_inspection": [],

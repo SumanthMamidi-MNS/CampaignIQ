@@ -1,8 +1,8 @@
 {
  "case_id": "case_04",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:31:48+00:00",
- "finished_at": "2026-12-12T16:31:54+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:08+00:00",
+ "finished_at": "2026-12-13T08:20:29+00:00",
  "request": {
   "case_id": "case_04",
   "campaign_id": "campaign_03",
@@ -292,22 +292,22 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=b6e0ee730d92fb96 chars=15814",
+   "input_summary": "prompt interpret-v3 sha256=0662df7c61787eea chars=18820",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4768,
-   "output_tokens": 399,
+   "input_tokens": 5811,
+   "output_tokens": 390,
    "cache_hit": false,
-   "latency_ms": 4218,
-   "prompt_sha256": "b6e0ee730d92fb9675bfac07060cca8634a94548898724277f81e6b63c0948f0"
+   "latency_ms": 18500,
+   "prompt_sha256": "0662df7c61787eeab6269a76ed7e8113149309ec8bb236f3719e5607c6dd328d"
   },
   {
    "type": "validator",
    "name": "overrides",
    "input_summary": "",
-   "output_summary": "dropped 1: [{\"field\": \"excluded_scopes\", \"item\": {\"id\": \"scope_04\", \"reason\": \"Boston is closed for this buy.\", \"source_id\": \"case_04\"}, \"reason\": \"scope is already ineligible (no effect)\"}]",
+   "output_summary": "dropped 1: [{\"field\": \"excluded_scopes\", \"item\": {\"id\": \"scope_04\", \"reason\": \"Boston is closed for this buy\", \"source_id\": \"case_04\"}, \"reason\": \"scope is already ineligible (no effect)\"}]",
    "source_ids": [],
    "provider": null,
    "model": null,
@@ -319,7 +319,7 @@
   {
    "type": "optimizer",
    "name": "allocate",
-   "input_summary": "{\"excluded_scopes\": [{\"id\": \"scope_103\", \"reason\": \"Boston is closed for this buy.\", \"source_id\": \"case_04\"}]}",
+   "input_summary": "{\"excluded_scopes\": [{\"id\": \"scope_103\", \"reason\": \"Boston is closed for this buy\", \"source_id\": \"case_04\"}]}",
    "output_summary": "1 funded, unallocated 84.0",
    "source_ids": [
     "scope_69"
@@ -439,16 +439,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=203a0020c58718fd chars=23395",
+   "input_summary": "prompt compose-v3 sha256=a9d516f1af295c98 chars=36627",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 7611,
-   "output_tokens": 161,
+   "input_tokens": 12085,
+   "output_tokens": 179,
    "cache_hit": false,
-   "latency_ms": 1608,
-   "prompt_sha256": "203a0020c58718fd7e30ac30773f76b64787ff0d1a6e31db25610fc66848015b"
+   "latency_ms": 1500,
+   "prompt_sha256": "a9d516f1af295c985f9b272cc82b2b1589c3da9a170298d8c3e65325a3a2f2c5"
   },
   {
    "type": "validator",
@@ -468,12 +468,12 @@
   "excluded_scopes": [
    {
     "id": "scope_04",
-    "reason": "Boston is closed for this buy.",
+    "reason": "Boston is closed for this buy",
     "source_id": "case_04"
    },
    {
     "id": "scope_103",
-    "reason": "Boston is closed for this buy.",
+    "reason": "Boston is closed for this buy",
     "source_id": "case_04"
    }
   ],
@@ -493,7 +493,7 @@
   "excluded_scopes": [
    {
     "id": "scope_103",
-    "reason": "Boston is closed for this buy.",
+    "reason": "Boston is closed for this buy",
     "source_id": "case_04"
    }
   ]
@@ -503,7 +503,7 @@
    "field": "excluded_scopes",
    "item": {
     "id": "scope_04",
-    "reason": "Boston is closed for this buy.",
+    "reason": "Boston is closed for this buy",
     "source_id": "case_04"
    },
    "reason": "scope is already ineligible (no effect)"
@@ -870,7 +870,7 @@
     "detail": "Seven day uninstall rate was 1 of 47 over 7 days (ad_16, Boston)."
    }
   ],
-  "rationale": "Ad 16 is funded for Seattle at $81.00 because its secondary metric meets the limit, while ad 15's secondary metric is pending and ad 14 misses the limit. Boston is closed for this buy, leaving $84.00 unallocated due to scope spend room limits. Tomorrow's uninstall report will clear ad 15's limit check."
+  "rationale": "Ad 16 is chosen for the Seattle pickup buy with $81.00 allocated ($84.00 unallocated), meeting the primary objective and the secondary limit of <= 14.0% with a rate of 3.33%. Tomorrow's pending variant (ad 15) has its uninstall rate pending until 2026-05-27, so its cost per fulfilled order cannot be evaluated today. Boston is closed per override."
  },
  "interpret_needs": {
   "creative_inspection": [

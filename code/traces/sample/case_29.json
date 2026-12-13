@@ -1,8 +1,8 @@
 {
  "case_id": "case_29",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:37:00+00:00",
- "finished_at": "2026-12-12T16:38:14+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:23:04+00:00",
+ "finished_at": "2026-12-13T08:24:05+00:00",
  "request": {
   "case_id": "case_29",
   "campaign_id": "campaign_28",
@@ -236,16 +236,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=e6493a3f51707531 chars=13470",
+   "input_summary": "prompt interpret-v3 sha256=a9e4dd36d654ae3c chars=15532",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3972,
-   "output_tokens": 256,
+   "input_tokens": 4535,
+   "output_tokens": 324,
    "cache_hit": false,
-   "latency_ms": 51421,
-   "prompt_sha256": "e6493a3f51707531158c72614b6ed39c8c70b05088d49cec1867520064c326f4"
+   "latency_ms": 58437,
+   "prompt_sha256": "a9e4dd36d654ae3c7b3fa0f771e726126a427f50797baab117102063a9145484"
   },
   {
    "type": "optimizer",
@@ -293,16 +293,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=99ad27363934a1fb chars=15424",
+   "input_summary": "prompt compose-v3 sha256=3ba8bc10d2168525 chars=17329",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4489,
-   "output_tokens": 268,
+   "input_tokens": 4952,
+   "output_tokens": 799,
    "cache_hit": false,
-   "latency_ms": 22641,
-   "prompt_sha256": "99ad27363934a1fba431fb4f93f01ce0752d96b54e551f0e23ef27c2358b219b"
+   "latency_ms": 2468,
+   "prompt_sha256": "3ba8bc10d2168525460cf6bda6af695f7120eb58c076503ef9a5a8bb9e30d4d8"
   },
   {
    "type": "validator",
@@ -578,7 +578,7 @@
    },
    {
     "source_id": "secondary-report_537",
-    "detail": "Sandbox publish verification rate was 8 of 9 over 3 days (ad_131, New York)."
+    "detail": "Sandbox publish verification rate was 8 of 9 over 3D (ad_131, New York)."
    },
    {
     "source_id": "outcome-report_956",
@@ -586,7 +586,7 @@
    },
    {
     "source_id": "secondary-report_534",
-    "detail": "Sandbox publish verification rate was 15 of 16 over 3 days (ad_132, New York)."
+    "detail": "Sandbox publish verification rate was 15 of 16 over 3D (ad_132, New York)."
    },
    {
     "source_id": "outcome-report_958",
@@ -602,7 +602,7 @@
    },
    {
     "source_id": "secondary-report_533",
-    "detail": "Sandbox publish verification rate was 16 of 20 over 3 days (ad_134, New York)."
+    "detail": "Sandbox publish verification rate was 16 of 20 over 3D (ad_134, New York)."
    },
    {
     "source_id": "outcome-report_942",
@@ -618,7 +618,7 @@
    },
    {
     "source_id": "secondary-report_524",
-    "detail": "Sandbox publish verification rate was 17 of 21 over 3 days (ad_133, Texas)."
+    "detail": "Sandbox publish verification rate was 17 of 21 over 3D (ad_133, Texas)."
    },
    {
     "source_id": "outcome-report_944",
@@ -626,10 +626,10 @@
    },
    {
     "source_id": "secondary-report_528",
-    "detail": "Sandbox publish verification rate was 7 of 8 over 3 days (ad_134, Texas)."
+    "detail": "Sandbox publish verification rate was 7 of 8 over 3D (ad_134, Texas)."
    }
   ],
-  "rationale": "Ad ad_132 in scope_55 (Texas) is funded $96.00 up to its scope cap, achieving a confirmed secondary rate of 93.75% which meets the 90.0% limit. Overseas or other scopes cannot fund Texas due to placement and spend caps. Unallocated funds of $49.00 remain constrained by scope caps."
+  "rationale": "Ad 132 in scope_55 (Texas) was funded for $96.00 based on its confirmed secondary rate meeting the limit and scope caps. An overseas signup report cannot justify the Texas sandbox buy because allocation is bound by specific regional placement scopes (scope_55 for Texas with a cap of $96.00). The remaining budget of $49.00 stays unallocated due to scope cap limits and pending secondary metrics."
  },
  "interpret_needs": {
   "creative_inspection": [],

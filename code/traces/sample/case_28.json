@@ -1,8 +1,8 @@
 {
  "case_id": "case_28",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:36:45+00:00",
- "finished_at": "2026-12-12T16:37:00+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:23:02+00:00",
+ "finished_at": "2026-12-13T08:24:02+00:00",
  "request": {
   "case_id": "case_28",
   "campaign_id": "campaign_27",
@@ -278,16 +278,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=d25a6358e4cf4870 chars=14044",
+   "input_summary": "prompt interpret-v3 sha256=d72f12c7bedf0bf3 chars=17050",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4354,
-   "output_tokens": 259,
+   "input_tokens": 5397,
+   "output_tokens": 256,
    "cache_hit": false,
-   "latency_ms": 6922,
-   "prompt_sha256": "d25a6358e4cf4870b75568ef18e451f306f304955945e2ec3e16ff67ba3558c6"
+   "latency_ms": 1312,
+   "prompt_sha256": "d72f12c7bedf0bf3d376be6e846a024a171dc797dfeef9a9241bcbeb704c1cff"
   },
   {
    "type": "optimizer",
@@ -351,16 +351,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=04b38569af117706 chars=16959",
+   "input_summary": "prompt compose-v3 sha256=09c1dba8074b1513 chars=21493",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5110,
-   "output_tokens": 851,
+   "input_tokens": 6576,
+   "output_tokens": 187,
    "cache_hit": false,
-   "latency_ms": 8610,
-   "prompt_sha256": "04b38569af117706b8996bd055dec49a345cc4ca0a78bab27b62533d77d570d3"
+   "latency_ms": 58547,
+   "prompt_sha256": "09c1dba8074b1513f9e670212c5731663fb5440655223ef15537f81dcc2eb6e7"
   },
   {
    "type": "validator",
@@ -698,7 +698,7 @@
     "detail": "Featured bar substitution rate for ad_130 in Northeast is pending. Expected 2026-05-19."
    }
   ],
-  "rationale": "Allocated $154.00 across scope_81 ($76.00) and scope_22 ($78.00) to fund eligible placements ad_127 and ad_128 that meet the 9.0% secondary limit. $23.00 remains unallocated due to scope spend caps and secondary limit failures on other placements. Pending results for ad_130 will not change today's allocation."
+  "rationale": "Allocated $154.0 out of the $177.0 budget across scope_81 ($76.0) and scope_22 ($78.0), funding ad_127 in the Northeast and ad_128 in the Midwest as they met the secondary substitution rate limit of <= 9%. Remaining funds of $23.0 stay unallocated due to scope spend caps and secondary metrics missing the limit or remaining pending. Clearing pending results or raising scope caps would release additional funds."
  },
  "interpret_needs": {
   "creative_inspection": [],

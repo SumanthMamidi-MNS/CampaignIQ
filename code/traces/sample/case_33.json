@@ -1,8 +1,8 @@
 {
  "case_id": "case_33",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:37:37+00:00",
- "finished_at": "2026-12-12T16:37:37+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:24:02+00:00",
+ "finished_at": "2026-12-13T08:25:02+00:00",
  "request": {
   "case_id": "case_33",
   "campaign_id": "campaign_19",
@@ -153,16 +153,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=30d3d1ff00b4f151 chars=7961",
+   "input_summary": "prompt interpret-v3 sha256=2232072830ceb0b1 chars=10023",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "30d3d1ff00b4f151a345ab29bf7bf4a39112113175decf57104f679f78d15e28"
+   "input_tokens": 2830,
+   "output_tokens": 316,
+   "cache_hit": false,
+   "latency_ms": 1687,
+   "prompt_sha256": "2232072830ceb0b1ea3d8112248eb46a5d3b85bfee348c737eb07a68f458eb4f"
   },
   {
    "type": "optimizer",
@@ -182,8 +182,8 @@
   {
    "type": "validator",
    "name": "required_outputs",
-   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_85\", \"ad_88\", \"ad_91\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": true}",
-   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_85\", \"ad_88\", \"ad_91\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
    "source_ids": [],
    "provider": null,
    "model": null,
@@ -299,16 +299,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=a82e9aa4e9ff7d70 chars=16386",
+   "input_summary": "prompt compose-v3 sha256=b63e32f32691d5f5 chars=18211",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "a82e9aa4e9ff7d707d592ad5ab3a2d6520070564c805a3966346a7443225bda6"
+   "input_tokens": 4951,
+   "output_tokens": 585,
+   "cache_hit": false,
+   "latency_ms": 58187,
+   "prompt_sha256": "b63e32f32691d5f52d9d7431140658e1ecd5e0ff58ff4f2980d3aa59daad2613"
   },
   {
    "type": "validator",
@@ -383,19 +383,11 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_91",
-    "element": "ad copy",
+    "element": "bundled incentive",
     "reference": "Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns",
-    "proposed_change": "Include free delivery alongside cash-on-delivery and easy returns in the Flipkart ad copy.",
-    "reason": "The peer creative bundles free delivery with cash-on-delivery and easy returns as incentives for first-time shoppers.",
-    "source_id": "ad_91"
-   },
-   {
-    "ad_variant_id": null,
-    "element": "creative brief",
-    "reference": "media/meesho/first-order-offer-953573607005202.jpg",
-    "proposed_change": "Create an ad featuring a traditional outfit with text highlighting free delivery and cash-on-delivery.",
-    "reason": "The peer image displays a traditional Indian outfit catalog layout that can be adapted for the Flipkart delivery-message test.",
-    "source_id": "ad_91"
+    "proposed_change": "Include 'Get up to 35% off on your first order!' alongside free delivery.",
+    "reason": "Ad_91 bundles a percentage discount with free delivery and other incentives, which can be tested against the current delivery message.",
+    "source_id": "case_33"
    }
   ],
   "comparisons": [
@@ -403,11 +395,11 @@
     "status": "proposed",
     "comparison_id": null,
     "arms": [
-     "Standard Copy",
-     "Free Delivery Copy"
+     "Free Delivery Only",
+     "Free Delivery + 35% Off"
     ],
     "varied": [
-     "ad copy"
+     "bundled incentive copy"
     ],
     "held_fixed": [
      "audience",
@@ -415,7 +407,7 @@
      "offer",
      "spend"
     ],
-    "decision_rule": "Switch if cost_per_outcome decreases and first_order_delivery_failure_rate <= 10.0% after both arms settle."
+    "decision_rule": "Switch if cost per outcome improves and first order delivery failure rate <= 10.0% after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -438,13 +430,9 @@
    {
     "source_id": "delivery_519",
     "detail": "ad_85 ran in Hyderabad on 2026-11-06. $40 spent, 6,000 impressions, 150 clicks."
-   },
-   {
-    "source_id": "ad_91",
-    "detail": "Meesho creative: Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns"
    }
   ],
-  "rationale": "Allocated $50.00 to ad_85 in scope_124, reaching a total allocated of $50.00 with $0.00 unallocated due to the scope cap. The peer performance cannot set a fair benchmark because its secondary metric is unavailable. The plan remains unchanged unless the budget limit is raised or placement caps are reopened."
+  "rationale": "Ad_85 is fully funded with $50.0 allocated in scope_124, achieving 10 outcomes at a cost per outcome of $4.0 and a secondary failure rate of 4.0% (meets_limit: true). Peer performance from ad_91 cannot set a fair benchmark because its secondary metric is unavailable. The plan remains as allocated, and a delivery-message test is proposed."
  },
  "interpret_needs": {
   "creative_inspection": [
@@ -454,12 +442,12 @@
   ],
   "comparisons_to_analyze": [],
   "propose_test": true,
-  "new_creative_brief": true
+  "new_creative_brief": false
  },
  "required_outputs": {
   "proposed_test": true,
   "creative_recommendation": true,
-  "new_creative_brief": true
+  "new_creative_brief": false
  },
  "required_outputs_missing": []
 }

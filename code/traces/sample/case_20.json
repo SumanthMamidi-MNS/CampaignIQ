@@ -1,8 +1,8 @@
 {
  "case_id": "case_20",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:34:59+00:00",
- "finished_at": "2026-12-12T16:35:22+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:22:03+00:00",
+ "finished_at": "2026-12-13T08:23:02+00:00",
  "request": {
   "case_id": "case_20",
   "campaign_id": "campaign_19",
@@ -252,16 +252,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=d0e1453f3df5db5f chars=14701",
+   "input_summary": "prompt interpret-v3 sha256=0a7571c87955c08c chars=16763",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4430,
-   "output_tokens": 302,
+   "input_tokens": 4993,
+   "output_tokens": 293,
    "cache_hit": false,
-   "latency_ms": 8093,
-   "prompt_sha256": "d0e1453f3df5db5feef919f1e7f951fe51361a1a6812fac3e0b8e7868ec0fd1e"
+   "latency_ms": 1344,
+   "prompt_sha256": "0a7571c87955c08cd632b952c6ea0f28bc8f471fbb4f1e310ca7fef6f2ba8752"
   },
   {
    "type": "optimizer",
@@ -379,16 +379,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=002276757fcd9e4a chars=18692",
+   "input_summary": "prompt compose-v3 sha256=41282ecf19f53632 chars=20477",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5544,
-   "output_tokens": 355,
+   "input_tokens": 5986,
+   "output_tokens": 348,
    "cache_hit": false,
-   "latency_ms": 15110,
-   "prompt_sha256": "002276757fcd9e4aa8cf1e5fea9357aa4719902c4a3164f26b313c3c52787243"
+   "latency_ms": 57797,
+   "prompt_sha256": "41282ecf19f53632ee219313197d980754250369d30cd14194e637af46c522a6"
   },
   {
    "type": "validator",
@@ -792,7 +792,7 @@
     "detail": "First delivery failure rate was 5 of 28 over 3 days (ad_90, Hyderabad)."
    }
   ],
-  "rationale": "Ad ad_87 was selected for funding in both Hyderabad ($94.0) and Pune ($74.0) because it met the secondary metric limit with a confirmed first delivery failure rate below 11.0% while other ads either missed the limit or had pending secondary metrics. Total allocated spend is $168.0 out of the $191.0 budget, leaving $23.0 unallocated due to scope spend caps. Raising the scope caps or clearing pending results would release the remaining budget."
+  "rationale": "ad_87 was funded in scope_34 (Hyderabad) for $94.0 and scope_09 (Pune) for $74.0, totaling $168.0 allocated out of the $191.0 budget, leaving $23.0 unallocated due to scope spend limits. The pick meets the primary outcome objective while keeping the first delivery failure rate within the 11.0% secondary limit. Raising scope caps would release the remaining budget."
  },
  "interpret_needs": {
   "creative_inspection": [

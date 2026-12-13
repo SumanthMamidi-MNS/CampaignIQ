@@ -1,8 +1,8 @@
 {
  "case_id": "case_636",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:38:00+00:00",
- "finished_at": "2026-12-12T16:38:00+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:24:03+00:00",
+ "finished_at": "2026-12-13T08:25:02+00:00",
  "request": {
   "case_id": "case_636",
   "campaign_id": "campaign_30",
@@ -176,16 +176,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=c0ef062bf197d0f2 chars=8606",
+   "input_summary": "prompt interpret-v3 sha256=87088668f11a877e chars=10668",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "c0ef062bf197d0f2c7bc6b98b68c53aca4fb3b470cfdbaf1093c88238118cd1d"
+   "input_tokens": 3027,
+   "output_tokens": 425,
+   "cache_hit": false,
+   "latency_ms": 1906,
+   "prompt_sha256": "87088668f11a877e074975c7214918c3498dfc98360d0f95ba2daba38c90ba1b"
   },
   {
    "type": "optimizer",
@@ -205,8 +205,8 @@
   {
    "type": "validator",
    "name": "required_outputs",
-   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_139\", \"ad_142\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": true}",
-   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_139\", \"ad_142\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
    "source_ids": [],
    "provider": null,
    "model": null,
@@ -274,7 +274,7 @@
   {
    "type": "tool",
    "name": "estimate_test_cost",
-   "input_summary": "{\"per_arm_usd\": 25.0, \"fees_usd\": 0.0, \"arms\": 2, \"delivery_days\": null, \"reporting_days\": null, \"result_needed_by\": null}",
+   "input_summary": "{\"per_arm_usd\": 25.0, \"fees_usd\": 0.0, \"arms\": 2, \"start_date\": null, \"sample_per_arm\": null, \"available_per_arm\": null, \"daily_per_arm\": null, \"delivery_days\": null, \"review_days\": null, \"result_nee…",
    "output_summary": "{\"estimated_cost_usd\": 50.0, \"available_for_test_usd\": 60.0, \"fits_budget\": true, \"shortfall_usd\": 0.0, \"room_after_test_usd\": 10.0, \"arms\": 2, \"per_arm_cost_usd\": 25.0, \"per_arm_available_usd\": 30.0, \"per_arm_affordable_usd\": 30.0, \"per_a…",
    "source_ids": [],
    "provider": null,
@@ -287,16 +287,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=60cb5a5cc39adffe chars=14159",
+   "input_summary": "prompt compose-v3 sha256=129eba2ac9d9e746 chars=16257",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "60cb5a5cc39adffe7d91c48dbea4981b5d823cedd0b3cbb6fc1c6e50d8210ae4"
+   "input_tokens": 4592,
+   "output_tokens": 569,
+   "cache_hit": false,
+   "latency_ms": 57796,
+   "prompt_sha256": "129eba2ac9d9e7467c08ee778289d1be17a0b48fd8559ac8511e034d426aeefc"
   },
   {
    "type": "validator",
@@ -396,11 +396,11 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_139",
-    "element": "ad copy verification sentence",
+    "element": "ad copy",
     "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
-    "proposed_change": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and verify the result in your practice organization.",
-    "reason": "Test a clearer verification prompt based on the existing copy line to check if it improves workflow verification success.",
-    "source_id": "ad_139"
+    "proposed_change": "Refine the sentence about verification to emphasize workflow verification checks and test its impact on failure rates.",
+    "reason": "ad_139 met the secondary limit of 5.0% while ad_142 missed it at 8.33%, indicating copy adjustments around verification can influence failure rates.",
+    "source_id": "case_636"
    }
   ],
   "comparisons": [
@@ -408,28 +408,28 @@
     "status": "proposed",
     "comparison_id": null,
     "arms": [
-     "Original Verification Sentence",
-     "Revised Verification Sentence"
+     "Control Copy",
+     "Test Verification Copy"
     ],
     "varied": [
-     "verification sentence"
+     "verification sentence in ad copy"
     ],
     "held_fixed": [
      "audience",
      "placement",
      "offer",
-     "spend"
+     "spend per arm"
     ],
     "estimated_cost_usd": 50.0,
     "available_for_test_usd": 60.0,
     "fits_budget": true,
-    "decision_rule": "Switch if cost_per_outcome decreases and workflow_verification_failure_rate is <= 6.0% after both arms settle."
+    "decision_rule": "Switch if cost per outcome is lower and workflow verification failure rate is <= 6.0% after both arms settle."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "case_636",
-    "detail": "Establishes the $150 budget and 6.0% secondary limit."
+    "detail": "Budget $150, objective cost per outcome, cutoff 2026-11-22; workflow verification failure rate must be <= 6%."
    },
    {
     "source_id": "scope_327",
@@ -457,14 +457,10 @@
    },
    {
     "source_id": "ad-limit_69",
-    "detail": "Caps ad_139 in the Northeast at $90."
-   },
-   {
-    "source_id": "ad_139",
-    "detail": "GitHub creative: Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization."
+    "detail": "ad_139 in Northeast is capped at $90."
    }
   ],
-  "rationale": "We funded ad_139 in scope_327 up to the Northeast cap of $90, leaving $60 unallocated. The proposed test costs $50 ($25 per arm), fitting within the available budget of $60 and leaving $10 room after the test. Raising caps or clearing pending results would release additional funds."
+  "rationale": "Funded ad_139 in the Northeast scope for $90.00 up to its ad cap, as its secondary metric met the limit. An experiment can be reserved at $50.00 total ($25.00 per arm), which fits within the $60.00 unallocated budget and leaves $10.00 of room. A raised scope cap or reopened placement would release remaining unallocated funds."
  },
  "interpret_needs": {
   "creative_inspection": [
@@ -473,12 +469,12 @@
   ],
   "comparisons_to_analyze": [],
   "propose_test": true,
-  "new_creative_brief": true
+  "new_creative_brief": false
  },
  "required_outputs": {
   "proposed_test": true,
   "creative_recommendation": true,
-  "new_creative_brief": true
+  "new_creative_brief": false
  },
  "required_outputs_missing": []
 }

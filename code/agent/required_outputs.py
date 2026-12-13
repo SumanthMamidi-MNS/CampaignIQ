@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 
 from .data import Request
-from .signals import detect_required_outputs
+from .signals import detect_required_outputs, parse_zero_count_condition
 
 _ELEMENT_WORDS = [
     ("opening", re.compile(r"\bopening\b|\bfirst[- ]shot\b|\btimestamp\b|\bfirst (?:few )?seconds\b", re.I)),
@@ -35,6 +35,68 @@ def required_outputs(question: str, needs: dict | None) -> dict[str, bool]:
         "creative_recommendation": sig["creative_recommendation"] or brief,
         "new_creative_brief": brief,
     }
+
+
+def _idnum(value: str) -> int:
+    m = re.search(r"(\d+)$", value or "")
+    return int(m.group(1)) if m else 0
+
+
+def zero_count_condition(store, req: Request) -> dict | None:
+    """Evaluate "follow-up test for ad_X only if the current cohort has a settled count of zero".
+
+    The cohort is the ad's deliveries in this case's scopes (eligible scopes first); the deciding report is
+    the latest outcome report for the request's success event visible at as_of. Met only when that report
+    is a settled count of 0. Returns None when the question has no such condition.
+    """
+    ad_id = parse_zero_count_condition(req.question)
+    if not ad_id:
+        return None
+    scopes = store.scopes_for_case(req.case_id)
+    found: list[tuple] = []
+    for group in ([s for s in scopes if s["eligible"] == 1], scopes):
+        for s in group:
+            for d in store.deliveries_for_pair(s["scope_id"], ad_id, req.as_of):
+                rv = store.outcome(d["delivery_id"], req.success_event, req.as_of)
+                if rv.report_id:
+                    found.append((rv, d["delivery_id"], s["scope_id"]))
+        if found:
+            break
+    out = {"applies": True, "ad_id": ad_id, "met": False, "status": "missing", "count": None, "report_id": None,
+           "delivery_id": None, "scope_id": None, "reported_on": None, "settles_on": None}
+    event = req.success_event.replace("_", " ")
+    if not found:
+        out["note"] = f"Condition not met: no outcome report for {ad_id} is visible by {req.as_of}, so a settled count of zero cannot be confirmed; do not propose a test."
+        return out
+    rv, delivery_id, scope_id = max(found, key=lambda t: (t[0].reported_on, _idnum(t[0].report_id)))
+    out.update(report_id=rv.report_id, delivery_id=delivery_id, scope_id=scope_id, reported_on=rv.reported_on, settles_on=rv.settles_on, count=rv.count)
+    if rv.status == "pending":
+        out["status"] = "pending"
+        out["note"] = (
+            f"Condition not met: the latest visible report {rv.report_id} for {event} on {ad_id} is pending"
+            f" (settles {rv.settles_on}), so a settled count of zero cannot be confirmed by {req.as_of}; do not propose a test."
+        )
+    elif rv.count == 0:
+        out.update(status="settled", met=True)
+        out["note"] = (
+            f"Condition met: the latest visible report {rv.report_id} for {event} on {ad_id} (delivery {delivery_id}, {scope_id})"
+            f" is a settled count of 0 as of {req.as_of}; include one follow-up creative test for {ad_id} that varies a single creative element."
+        )
+    else:
+        out["status"] = "settled"
+        out["note"] = (
+            f"Condition not met: the latest visible report {rv.report_id} for {event} on {ad_id} is a settled count of {rv.count}, not zero;"
+            " do not propose a test."
+        )
+    return out
+
+
+def drop_proposed_tests(row: dict) -> int:
+    """Remove proposed comparisons from a row; returns how many were removed."""
+    kept = [c for c in row["comparisons"] if c.get("status") != "proposed"]
+    n = len(row["comparisons"]) - len(kept)
+    row["comparisons"] = kept
+    return n
 
 
 def missing_outputs(row: dict, required: dict) -> list[str]:

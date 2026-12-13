@@ -1,8 +1,8 @@
 {
  "case_id": "case_21",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:35:14+00:00",
- "finished_at": "2026-12-12T16:38:30+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:22:03+00:00",
+ "finished_at": "2026-12-13T08:24:02+00:00",
  "request": {
   "case_id": "case_21",
   "campaign_id": "campaign_20",
@@ -237,16 +237,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=717d0302c9b116a8 chars=13009",
+   "input_summary": "prompt interpret-v3 sha256=8828011c4658a873 chars=15071",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3897,
-   "output_tokens": 339,
+   "input_tokens": 8960,
+   "output_tokens": 420,
    "cache_hit": false,
-   "latency_ms": 187671,
-   "prompt_sha256": "717d0302c9b116a8d8907f3ccd622f57b5b8631515580809741d65ac1304adbb"
+   "latency_ms": 59922,
+   "prompt_sha256": "8828011c4658a8736bd6464ea7366c90974affa3e0ad9badccac5229c8718028"
   },
   {
    "type": "optimizer",
@@ -310,16 +310,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=6929ac24c9364f41 chars=15638",
+   "input_summary": "prompt compose-v3 sha256=c4721df4c4d48c59 chars=17430",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4634,
-   "output_tokens": 372,
+   "input_tokens": 5074,
+   "output_tokens": 253,
    "cache_hit": false,
-   "latency_ms": 7812,
-   "prompt_sha256": "6929ac24c9364f410762b6222c7fcfe5644ec409d8053a89c173ced5d7a5687f"
+   "latency_ms": 59250,
+   "prompt_sha256": "c4721df4c4d48c59a759200eee2b8d9d71ab5c935d6e9e43f9e26f46e5234334"
   },
   {
    "type": "validator",
@@ -343,9 +343,7 @@
   "allowed_ads_reason": null,
   "allowed_ads_source_id": null,
   "value_per_unit": {},
-  "value_per_unit_source_id": null,
   "min_confirmed_outcomes": null,
-  "min_confirmed_outcomes_source_id": null,
   "extra_caps": [],
   "apply_future_limits": false
  },
@@ -657,7 +655,7 @@
     "detail": "Air monarch return rate was 4 of 22 over 7 days (ad_96, California)."
    }
   ],
-  "rationale": "Fund ad_92 in California ($99.0 funded) and ad_94 in New York ($55.0 funded), exhausting the $154.0 budget with $0.0 unallocated. Ad_92 achieves a return rate of 5.88% in California, giving a 4.12 percentage-point cushion below the 10% ceiling, while ad_94 achieves 5.56% in New York, giving a 4.44 percentage-point cushion. Raising regional caps or clearing pending results would release further funds."
+  "rationale": "Ad_92 is funded in California with $99.0 funded and ad_94 is funded in New York with $55.0 funded, totaling $154.0 allocated with $0.0 unallocated. In California, ad_92 achieved an air monarch return rate of 5.88%, leaving a percentage-point cushion of 4.12pp relative to the 10.0% secondary limit. In New York, ad_94 achieved a return rate of 5.56%, leaving a percentage-point cushion of 4.44pp relative to the limit."
  },
  "interpret_needs": {
   "creative_inspection": [],

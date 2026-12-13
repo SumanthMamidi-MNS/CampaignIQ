@@ -1,8 +1,8 @@
 {
  "case_id": "case_27",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:36:29+00:00",
- "finished_at": "2026-12-12T16:36:45+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:23:02+00:00",
+ "finished_at": "2026-12-13T08:24:02+00:00",
  "request": {
   "case_id": "case_27",
   "campaign_id": "campaign_26",
@@ -268,16 +268,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=ede2765ad2ebcc4c chars=14069",
+   "input_summary": "prompt interpret-v3 sha256=a0092fcc2565be2d chars=16603",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4179,
-   "output_tokens": 283,
+   "input_tokens": 4982,
+   "output_tokens": 296,
    "cache_hit": false,
-   "latency_ms": 7437,
-   "prompt_sha256": "ede2765ad2ebcc4c4357546a456dd19638f3548465b21c31007fc45f1d87ce2d"
+   "latency_ms": 1312,
+   "prompt_sha256": "a0092fcc2565be2d785d7a4511952e644fa2ca60e6e8a3791c733717787660f8"
   },
   {
    "type": "optimizer",
@@ -298,9 +298,24 @@
   {
    "type": "validator",
    "name": "required_outputs",
-   "input_summary": "interpret needs: {\"creative_inspection\": [], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_123\", \"ad_124\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
    "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
    "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_123\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_123"
+   ],
    "provider": null,
    "model": null,
    "input_tokens": null,
@@ -325,11 +340,40 @@
   },
   {
    "type": "tool",
-   "name": "get_creative",
+   "name": "get_video_segments",
    "input_summary": "{\"ad_id\": \"ad_123\"}",
-   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_124\"}",
+   "output_summary": "4 items",
    "source_ids": [
-    "ad_123"
+    "ad_124",
+    "delivery_445",
+    "scope_07",
+    "video-segment_339",
+    "video-segment_340",
+    "delivery_438",
+    "scope_26",
+    "video-segment_333",
+    "video-segment_334",
+    "delivery_452",
+    "scope_49",
+    "video-segment_345",
+    "video-segment_346",
+    "delivery_441",
+    "scope_120",
+    "video-segment_335",
+    "video-segment_336"
    ],
    "provider": null,
    "model": null,
@@ -341,16 +385,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=e7848276a0394992 chars=17536",
+   "input_summary": "prompt compose-v3 sha256=8deb4bd70c81b38f chars=26138",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5185,
-   "output_tokens": 412,
+   "input_tokens": 8216,
+   "output_tokens": 317,
    "cache_hit": false,
-   "latency_ms": 7921,
-   "prompt_sha256": "e7848276a03949926b7717a2163479674806ce12a591f47fe977f38e1d3878a2"
+   "latency_ms": 58562,
+   "prompt_sha256": "8deb4bd70c81b38fcd780851450f60143829d5bec338b7b60231a768f7b4833a"
   },
   {
    "type": "validator",
@@ -688,10 +732,13 @@
     "detail": "Coastal collection return rate was 4 of 23 over 3 days (ad_126, New York)."
    }
   ],
-  "rationale": "Total allocated is $170.0 out of the $197.0 budget, leaving $27.0 unallocated due to scope caps and secondary limit failures or pending results. The funded New York variant is ad_124 ($84.0) with net value $620.0 and a return rate of 5.88%, and the Massachusetts variant is ad_123 ($86.0) with net value $536.0 and a return rate of 6.67%. Unallocated money remains because other variants missed the return rate limit of <= 7% or had pending returns. Reversing one credited order in each historical cohort would impact the net contribution by the stated unit value of $42.0."
+  "rationale": "Ad 124 in New York and Ad 123 in Massachusetts were funded because they met the return rate limit of <= 7.0% while maximizing net value under scope spend caps of $84.0 and $86.0 respectively, leaving $27.0 unallocated out of the $197.0 budget. At the $42.0 unit value, ad_124 in New York (16 outcomes, 5.88% return rate) achieved a net value of $620.0, and reversing one credited order reduces net contribution by $42.0. Ad 123 in Massachusetts (14 outcomes, 6.67% return rate) achieved a net value of $536.0, and reversing one credited order reduces net contribution by $42.0. Pending return reports clearing or raised placement caps would be required to allocate the remaining funds."
  },
  "interpret_needs": {
-  "creative_inspection": [],
+  "creative_inspection": [
+   "ad_123",
+   "ad_124"
+  ],
   "comparisons_to_analyze": [],
   "propose_test": false,
   "new_creative_brief": false

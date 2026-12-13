@@ -1,8 +1,8 @@
 {
  "case_id": "case_02",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:31:48+00:00",
- "finished_at": "2026-12-12T16:31:54+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:08+00:00",
+ "finished_at": "2026-12-13T08:20:28+00:00",
  "request": {
   "case_id": "case_02",
   "campaign_id": "campaign_01",
@@ -252,29 +252,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=c6237a4383967d6b chars=14686",
+   "input_summary": "prompt interpret-v3 sha256=8b3ee1e2755d804a chars=16748",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4365,
-   "output_tokens": 312,
+   "input_tokens": 4928,
+   "output_tokens": 295,
    "cache_hit": false,
-   "latency_ms": 4735,
-   "prompt_sha256": "c6237a4383967d6b113667138be9177cd8cab12fba9b2c6270d87623b00ba7e3"
-  },
-  {
-   "type": "validator",
-   "name": "overrides",
-   "input_summary": "",
-   "output_summary": "dropped 1: [{\"field\": \"excluded_scopes\", \"item\": {\"id\": \"scope_35\", \"reason\": \"Chicago scope_35 is marked as not eligible for booking\", \"source_id\": \"scope_35\"}, \"reason\": \"scope is already ineligible (no effect)\"}]",
-   "source_ids": [],
-   "provider": null,
-   "model": null,
-   "input_tokens": null,
-   "output_tokens": null,
-   "cache_hit": null,
-   "latency_ms": null
+   "latency_ms": 18187,
+   "prompt_sha256": "8b3ee1e2755d804a55c4d0d563dead78c9a7bc2db3e509145d7394f40ea7a5c5"
   },
   {
    "type": "optimizer",
@@ -338,16 +325,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=38b1fcef894134cd chars=18161",
+   "input_summary": "prompt compose-v3 sha256=cfacc8aeb6132c12 chars=20049",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5343,
-   "output_tokens": 172,
+   "input_tokens": 5816,
+   "output_tokens": 218,
    "cache_hit": false,
-   "latency_ms": 1235,
-   "prompt_sha256": "38b1fcef894134cd99f356435088372fc959d17a22c38db898689feac75a5caa"
+   "latency_ms": 1296,
+   "prompt_sha256": "cfacc8aeb6132c1231e49c5912d576be76dc1bed80b4c94b622a103f417cc40d"
   },
   {
    "type": "validator",
@@ -364,13 +351,7 @@
   }
  ],
  "overrides_proposed": {
-  "excluded_scopes": [
-   {
-    "id": "scope_35",
-    "reason": "Chicago scope_35 is marked as not eligible for booking",
-    "source_id": "scope_35"
-   }
-  ],
+  "excluded_scopes": [],
   "excluded_ads": [],
   "excluded_pairs": [],
   "allowed_ads": null,
@@ -384,17 +365,7 @@
   "apply_future_limits": false
  },
  "overrides_applied": {},
- "overrides_dropped": [
-  {
-   "field": "excluded_scopes",
-   "item": {
-    "id": "scope_35",
-    "reason": "Chicago scope_35 is marked as not eligible for booking",
-    "source_id": "scope_35"
-   },
-   "reason": "scope is already ineligible (no effect)"
-  }
- ],
+ "overrides_dropped": [],
  "validator_issues": [],
  "final_row": {
   "case_id": "case_02",
@@ -767,7 +738,7 @@
     "detail": "Kit request rejection rate for ad_04 in New York City is pending. Expected 2026-01-18."
    }
   ],
-  "rationale": "Allocated $154.0 out of the $171.0 budget, leaving $17.0 unallocated due to scope spend limits of $77.0 for scope_40 and scope_54. Ad ad_04 in Chicago and ad_05 in New York City were funded with $77.0 each because they met secondary limits within scope caps. Unallocated funds would be released by raising scope caps."
+  "rationale": "Allocated a total of $154.00 across New York City (scope_54) and Chicago (scope_40), leaving $17.00 unallocated due to spend caps. Ad_05 in New York City and ad_04 in Chicago were funded because they met the primary objective and the secondary limit. City name alone gives the wrong answer because request origin must be traced to specific eligible scopes rather than city-wide aggregates."
  },
  "interpret_needs": {
   "creative_inspection": [],

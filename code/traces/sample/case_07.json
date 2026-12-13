@@ -1,8 +1,8 @@
 {
  "case_id": "case_07",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:31:54+00:00",
- "finished_at": "2026-12-12T16:32:29+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:09+00:00",
+ "finished_at": "2026-12-13T08:20:28+00:00",
  "request": {
   "case_id": "case_07",
   "campaign_id": "campaign_06",
@@ -268,29 +268,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=c2f0dbaa38ec57f4 chars=14464",
+   "input_summary": "prompt interpret-v3 sha256=00e40f25e5e45d52 chars=16998",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4298,
-   "output_tokens": 407,
+   "input_tokens": 5101,
+   "output_tokens": 246,
    "cache_hit": false,
-   "latency_ms": 21031,
-   "prompt_sha256": "c2f0dbaa38ec57f43bbc6a3c4305ed12e1ea50137c2cc1cdb4901678aabd0f71"
-  },
-  {
-   "type": "validator",
-   "name": "overrides",
-   "input_summary": "",
-   "output_summary": "dropped 2: [{\"field\": \"excluded_scopes\", \"item\": {\"id\": \"scope_31\", \"reason\": \"Dallas-Fort Worth scopes that are not eligible in the default configuration are excluded by instruction to focus on eligible bookings, or scope_31 is ineligible…",
-   "source_ids": [],
-   "provider": null,
-   "model": null,
-   "input_tokens": null,
-   "output_tokens": null,
-   "cache_hit": null,
-   "latency_ms": null
+   "latency_ms": 18219,
+   "prompt_sha256": "00e40f25e5e45d5247571ce7dfe7e15f9807cc1c917c82cebb35873349f1445c"
   },
   {
    "type": "optimizer",
@@ -354,16 +341,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=712d536e88ca1ef7 chars=17010",
+   "input_summary": "prompt compose-v3 sha256=fb58828a7e90f84c chars=20022",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4927,
-   "output_tokens": 249,
+   "input_tokens": 5813,
+   "output_tokens": 160,
    "cache_hit": false,
-   "latency_ms": 14733,
-   "prompt_sha256": "712d536e88ca1ef76ed3aa2a6fb02fe27c616065a9b85d7c2e4f75f1e0266e95"
+   "latency_ms": 1610,
+   "prompt_sha256": "fb58828a7e90f84c25b95aa0f7dac54f91af8d3a03fc3774e26f45467e1e9810"
   },
   {
    "type": "validator",
@@ -380,51 +367,19 @@
   }
  ],
  "overrides_proposed": {
-  "excluded_scopes": [
-   {
-    "id": "scope_31",
-    "reason": "Dallas-Fort Worth scopes that are not eligible in the default configuration are excluded by instruction to focus on eligible bookings, or scope_31 is ineligible.",
-    "source_id": "scope_31"
-   },
-   {
-    "id": "scope_52",
-    "reason": "Houston scopes that are not eligible in the default configuration are excluded.",
-    "source_id": "scope_52"
-   }
-  ],
+  "excluded_scopes": [],
   "excluded_ads": [],
   "excluded_pairs": [],
   "allowed_ads": null,
   "allowed_ads_reason": null,
   "allowed_ads_source_id": null,
   "value_per_unit": {},
-  "value_per_unit_source_id": null,
   "min_confirmed_outcomes": null,
-  "min_confirmed_outcomes_source_id": null,
   "extra_caps": [],
   "apply_future_limits": false
  },
  "overrides_applied": {},
- "overrides_dropped": [
-  {
-   "field": "excluded_scopes",
-   "item": {
-    "id": "scope_31",
-    "reason": "Dallas-Fort Worth scopes that are not eligible in the default configuration are excluded by instruction to focus on eligible bookings, or scope_31 is ineligible.",
-    "source_id": "scope_31"
-   },
-   "reason": "scope is already ineligible (no effect)"
-  },
-  {
-   "field": "excluded_scopes",
-   "item": {
-    "id": "scope_52",
-    "reason": "Houston scopes that are not eligible in the default configuration are excluded.",
-    "source_id": "scope_52"
-   },
-   "reason": "scope is already ineligible (no effect)"
-  }
- ],
+ "overrides_dropped": [],
  "validator_issues": [],
  "final_row": {
   "case_id": "case_07",
@@ -731,7 +686,7 @@
     "detail": "Port completion failure rate was 1 of 8 over 3 days (ad_30, Dallas–Fort Worth)."
    }
   ],
-  "rationale": "Approved Dallas–Fort Worth (ad_31) and Houston (ad_28) bookings from the $200 available, with a total allocated amount of $143.00 and $57.00 remaining unallocated due to scope spend room limits. The historical household counts for the booked ads are 13 outcomes for ad_31 in Dallas–Fort Worth and 13 outcomes for ad_28 in Houston, with respective port completion failure rates of 7.14% and 7.14%. Unallocated funds would be released by raising placement caps."
+  "rationale": "Approved Dallas–Fort Worth booking ad_31 ($65.0) and Houston booking ad_28 ($78.0) from the $200.0 budget, totaling $143.0 allocated with $57.0 unallocated. Unallocated funds remain due to scope and budget caps. Raising scope caps or clearing pending secondary results would release the remaining funds."
  },
  "interpret_needs": {
   "creative_inspection": [],

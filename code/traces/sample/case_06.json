@@ -1,8 +1,8 @@
 {
  "case_id": "case_06",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:31:53+00:00",
- "finished_at": "2026-12-12T16:33:29+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:09+00:00",
+ "finished_at": "2026-12-13T08:20:29+00:00",
  "request": {
   "case_id": "case_06",
   "campaign_id": "campaign_05",
@@ -237,16 +237,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=a66d9c349dc421de chars=14033",
+   "input_summary": "prompt interpret-v3 sha256=7dabe5451f76ca7d chars=16095",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4042,
-   "output_tokens": 283,
+   "input_tokens": 4605,
+   "output_tokens": 302,
    "cache_hit": false,
-   "latency_ms": 13312,
-   "prompt_sha256": "a66d9c349dc421de2d7e1b118ad33d2886834f65251afb0bbde01d8caad2f7d8"
+   "latency_ms": 18514,
+   "prompt_sha256": "7dabe5451f76ca7df301a12d43fc6c68bcf5af1c031cb638aaac0f6c371e603e"
   },
   {
    "type": "optimizer",
@@ -308,16 +308,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=c7e582d969bcb4f6 chars=15664",
+   "input_summary": "prompt compose-v3 sha256=a0ef89f787f85926 chars=17443",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4552,
-   "output_tokens": 213,
+   "input_tokens": 4994,
+   "output_tokens": 207,
    "cache_hit": false,
-   "latency_ms": 82437,
-   "prompt_sha256": "c7e582d969bcb4f6218367c62537d9ccde79e16732db33e22d78541723a460f5"
+   "latency_ms": 1578,
+   "prompt_sha256": "a0ef89f787f85926ef236c7f8c066869a84d67202d230c898df891343bd15f64"
   },
   {
    "type": "validator",
@@ -340,7 +340,7 @@
   "allowed_ads": null,
   "allowed_ads_reason": null,
   "allowed_ads_source_id": null,
-  "value_per_unit": null,
+  "value_per_unit": {},
   "value_per_unit_source_id": null,
   "min_confirmed_outcomes": null,
   "min_confirmed_outcomes_source_id": null,
@@ -655,7 +655,7 @@
     "detail": "Guide delivery failure rate was 5 of 25 over 3 days (ad_26, Canada)."
    }
   ],
-  "rationale": "Renew ad_27 across the United States and Canada, funding $74 in the United States and $86 in Canada for a total allocation of $160.00 (with $0.00 unallocated), bound by the scope caps and total budget. Ad_27 met the guide delivery failure rate limit of <= 7.0% in both regions, unlike competing ads that missed the limit or had pending results."
+  "rationale": "Ad_27 is funded across the United States ($74.0) and Canada ($86.0) because it meets the guide delivery failure rate limit of <= 7% in both markets. The total allocated budget is $160.0 with $0.0 unallocated, respecting the respective market scope caps. Unallocated funds would be released only if caps were raised or additional compliant deliveries cleared."
  },
  "interpret_needs": {
   "creative_inspection": [

@@ -1,8 +1,8 @@
 {
  "case_id": "case_10",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:32:22+00:00",
- "finished_at": "2026-12-12T16:34:59+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:28+00:00",
+ "finished_at": "2026-12-13T08:22:02+00:00",
  "request": {
   "case_id": "case_10",
   "campaign_id": "campaign_09",
@@ -278,16 +278,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=0922a4cadb27133e chars=14432",
+   "input_summary": "prompt interpret-v3 sha256=711a5cf31c1d1d94 chars=17438",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 8696,
-   "output_tokens": 511,
+   "input_tokens": 5369,
+   "output_tokens": 337,
    "cache_hit": false,
-   "latency_ms": 149907,
-   "prompt_sha256": "0922a4cadb27133e4b7b0387d54c06cd5e0b5fbb8cdd9c4a6b715001eb0e5abc"
+   "latency_ms": 1875,
+   "prompt_sha256": "711a5cf31c1d1d9470a15afc8b5662ae9a83367728396fa98961c6e88719b0eb"
   },
   {
    "type": "optimizer",
@@ -308,7 +308,7 @@
   {
    "type": "validator",
    "name": "required_outputs",
-   "input_summary": "interpret needs: {\"creative_inspection\": [], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_41\", \"ad_42\", \"ad_43\", \"ad_45\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
    "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
    "source_ids": [],
    "provider": null,
@@ -334,18 +334,187 @@
    "latency_ms": null
   },
   {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_42\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_42"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_43\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_43"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_45\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_45"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_41\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_41",
+    "delivery_159",
+    "scope_01",
+    "video-segment_119",
+    "video-segment_120",
+    "delivery_162",
+    "scope_36",
+    "video-segment_125",
+    "video-segment_126",
+    "delivery_154",
+    "scope_42",
+    "video-segment_109",
+    "video-segment_110",
+    "delivery_165",
+    "scope_45",
+    "video-segment_131",
+    "video-segment_132"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_42\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_42",
+    "delivery_160",
+    "scope_01",
+    "video-segment_121",
+    "video-segment_122",
+    "delivery_164",
+    "scope_36",
+    "video-segment_129",
+    "video-segment_130",
+    "delivery_153",
+    "scope_42",
+    "video-segment_107",
+    "video-segment_108",
+    "delivery_168",
+    "scope_45",
+    "video-segment_137",
+    "video-segment_138"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_43\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_43",
+    "delivery_158",
+    "scope_01",
+    "video-segment_117",
+    "video-segment_118",
+    "delivery_161",
+    "scope_36",
+    "video-segment_123",
+    "video-segment_124",
+    "delivery_155",
+    "scope_42",
+    "video-segment_111",
+    "video-segment_112",
+    "delivery_167",
+    "scope_45",
+    "video-segment_135",
+    "video-segment_136"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_45\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_45",
+    "delivery_157",
+    "scope_01",
+    "video-segment_115",
+    "video-segment_116",
+    "delivery_163",
+    "scope_36",
+    "video-segment_127",
+    "video-segment_128",
+    "delivery_156",
+    "scope_42",
+    "video-segment_113",
+    "video-segment_114",
+    "delivery_166",
+    "scope_45",
+    "video-segment_133",
+    "video-segment_134"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=c557144f7ff1e40d chars=16759",
+   "input_summary": "prompt compose-v3 sha256=0f2b1489e61060e5 chars=49243",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4907,
-   "output_tokens": 171,
+   "input_tokens": 16341,
+   "output_tokens": 179,
    "cache_hit": false,
-   "latency_ms": 7218,
-   "prompt_sha256": "c557144f7ff1e40dfe35e0c583ecc255d97e4d52a3c04f70f589003ad98ce79c"
+   "latency_ms": 91890,
+   "prompt_sha256": "0f2b1489e61060e5d0a979183519c7759039f114b99aaac6fc1868bdbb7c7f6f"
   },
   {
    "type": "validator",
@@ -368,7 +537,7 @@
   "allowed_ads": null,
   "allowed_ads_reason": null,
   "allowed_ads_source_id": null,
-  "value_per_unit": null,
+  "value_per_unit": {},
   "value_per_unit_source_id": null,
   "min_confirmed_outcomes": null,
   "min_confirmed_outcomes_source_id": null,
@@ -600,15 +769,15 @@
   "evidence_refs": [
    {
     "source_id": "case_10",
-    "detail": "Budget $177, objective cost per outcome, cutoff 2026-03-21; fold8 switcher return rate must be <= 8%."
+    "detail": "Budget allocation details under return cohort constraints for case 10."
    },
    {
     "source_id": "scope_36",
-    "detail": "Eligible placement in Texas. Spend cap $77."
+    "detail": "Texas placement details with a spend cap of $77."
    },
    {
     "source_id": "scope_42",
-    "detail": "Eligible placement in California. Spend cap $103."
+    "detail": "California placement details with a spend cap of $103."
    },
    {
     "source_id": "outcome-report_324",
@@ -683,10 +852,15 @@
     "detail": "Fold8 switcher return rate was 1 of 7 over 7 days (ad_45, California)."
    }
   ],
-  "rationale": "Committed the $177.0 budget across markets by funding ad_41 with $103.0 in California (scope_42) and $74.0 in Texas (scope_36). If finance released another dollar, scope_42 would still have room since its cap is $103.0 and it was limited by scope room. The plan cannot change today because pending results have not cleared limits."
+  "rationale": "Ad 41 meets the return rate limit across both markets, allocating $74 in Texas and $103 in California for a total of $177. Texas (scope_36) would still have room if finance released another dollar, as its funded amount reached the $77 cap while the budget was fully committed. Pending or unavailable results cannot change today's allocation."
  },
  "interpret_needs": {
-  "creative_inspection": [],
+  "creative_inspection": [
+   "ad_41",
+   "ad_42",
+   "ad_43",
+   "ad_45"
+  ],
   "comparisons_to_analyze": [],
   "propose_test": false,
   "new_creative_brief": false

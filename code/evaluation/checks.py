@@ -15,6 +15,7 @@ from agent.data import DataStore, Request
 from agent.metrics import PairMetrics, all_pair_metrics, pair_metrics
 from agent.optimizer import Overrides, _ad_cap, _skip_reason, score_pair
 from agent.playback import catalog_video
+from agent.required_outputs import zero_count_condition
 from agent.validator import validate_row
 
 PASS, WARN, FAIL, SKIP = "pass", "warn", "fail", "skip"
@@ -367,14 +368,42 @@ def check_comparisons(store: DataStore, req: Request, row: dict) -> list[Check]:
     return checks
 
 
-def check_proposed_tests(req: Request, row: dict) -> list[Check]:
+_DEADLINE_KEY = re.compile(r"\bby\b|deadline|\breport|review|settle|result", re.I)
+_CONCRETE_DATE = re.compile(
+    r"\d{4}-\d{2}-\d{2}|\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+\d{1,2}(?:st|nd|rd|th)?\b",
+    re.I,
+)
+_TIMING_RECORD = re.compile(r"test slot|result date|results? (?:by|on)|days? after delivery|review (?:date|days?|window)|settles?\b", re.I)
+
+
+def states_deadline(store: DataStore | None, req: Request) -> bool:
+    """A concrete date (month-name or ISO) near a by/deadline/report/review/settle word in the question,
+    or a visible ad-limit record of this case whose reason gives a test slot, result date or review timing."""
+    q = req.question
+    for m in _CONCRETE_DATE.finditer(q):
+        if _DEADLINE_KEY.search(q[max(0, m.start() - 60) : m.end() + 30]):
+            return True
+    if store is not None:
+        scopes = {sc["scope_id"] for sc in store.scopes_for_case(req.case_id)}
+        for r in store.ad_limit_rows.values():
+            if r["scope_id"] in scopes and r["reported_on"] <= req.as_of and _TIMING_RECORD.search(r["reason"] or ""):
+                return True
+    return False
+
+
+def check_proposed_tests(req: Request, row: dict, store: DataStore | None = None) -> list[Check]:
     g = "reasoning"
     q = req.question
     priced = bool(re.search(r"per arm|setup fee|one-time|\bquote\b|test price|per (?:delivery|click|day)", q, re.I))
-    deadline = bool(re.search(r"deadline|review date|result.{0,25}\bby\b|must settle", q, re.I))
+    deadline = states_deadline(store, req)
     proposed = [c for c in row.get("comparisons") or [] if c.get("status") == "proposed"]
     fails, warns = [], []
     wants_test = bool(re.search(r"(propose|recommend|follow-up|next|assess).{0,50}(\btest\b|a/b)", q, re.I))
+    cond = zero_count_condition(store, req) if store is not None else None
+    if cond:  # "only if ... settled count of zero": the evidence at as_of decides
+        wants_test = cond["met"]
+        if not cond["met"] and proposed:
+            fails.append(f"a test is proposed although the condition is not met (latest report {cond['report_id']} is {cond['status']})")
     if wants_test and not proposed:
         warns.append("the request asks about a test but none is proposed")
     for i, c in enumerate(proposed, 1):
@@ -399,7 +428,7 @@ def check_proposed_tests(req: Request, row: dict) -> list[Check]:
         if deadline and "fits_deadline" not in c:
             warns.append(f"{tag}: request states a deadline but fits_deadline is missing")
     checks: list[Check] = []
-    if not proposed and not wants_test:
+    if not proposed and not wants_test and not fails:
         checks.append(Check(g, "proposed_tests_complete", SKIP, "no proposed test expected"))
     else:
         _agg(checks, g, "proposed_tests_complete", fails, warns, f"{len(proposed)} proposed test(s) complete")
@@ -566,7 +595,7 @@ def evaluate_case(
         ("evidence", lambda: check_evidence(store, req, row, trace, have_traces)),
         ("reasoning", lambda: check_metrics(store, req, row, trace)),
         ("reasoning", lambda: check_comparisons(store, req, row)),
-        ("reasoning", lambda: check_proposed_tests(req, row)),
+        ("reasoning", lambda: check_proposed_tests(req, row, store)),
         ("reasoning", lambda: check_timestamps(store, req, row, catalog)),
         ("decision", lambda: check_decision(store, req, row, trace)),
     )

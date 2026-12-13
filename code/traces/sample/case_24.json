@@ -1,8 +1,8 @@
 {
  "case_id": "case_24",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:35:52+00:00",
- "finished_at": "2026-12-12T16:36:15+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:22:04+00:00",
+ "finished_at": "2026-12-13T08:24:02+00:00",
  "request": {
   "case_id": "case_24",
   "campaign_id": "campaign_23",
@@ -278,16 +278,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=039a660271bd00a6 chars=14568",
+   "input_summary": "prompt interpret-v3 sha256=771654158590af4f chars=17574",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4410,
-   "output_tokens": 307,
+   "input_tokens": 5453,
+   "output_tokens": 323,
    "cache_hit": false,
-   "latency_ms": 7843,
-   "prompt_sha256": "039a660271bd00a6247bd68389e6bb63caa55daf1cbfd8df2c73a754ae2e5231"
+   "latency_ms": 57812,
+   "prompt_sha256": "771654158590af4f35ca6fbc3349ca6aeec1e79fb58ccfdb1b52636ae7af82a7"
   },
   {
    "type": "optimizer",
@@ -351,16 +351,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=6f1a0c07a6f78a68 chars=18253",
+   "input_summary": "prompt compose-v3 sha256=17c28bcf3ad7953e chars=22689",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5438,
-   "output_tokens": 326,
+   "input_tokens": 6847,
+   "output_tokens": 306,
    "cache_hit": false,
-   "latency_ms": 15625,
-   "prompt_sha256": "6f1a0c07a6f78a686f9fd6e5760e09690757a874f4475e9e2affcea85cd5449f"
+   "latency_ms": 60155,
+   "prompt_sha256": "17c28bcf3ad7953e0d266c88af496988856b814935be464a0e37dfa729648030"
   },
   {
    "type": "validator",
@@ -698,7 +698,7 @@
     "detail": "Test checkout misrouting rate was 1 of 12 over 3 days (ad_112, US Pacific)."
    }
   ],
-  "rationale": "Allocated $84.0 to ad_107 in US Eastern (scope_38) and $93.0 to ad_108 in US Pacific (scope_66) totaling $177.0 with $0.0 unallocated, respecting all scope caps. ad_107 in US Eastern demonstrates a confirmed zero misrouting rate (0 of 30), while pending states (such as ad_107 in US Pacific) have unconfirmed metrics that cannot be checked against the limit and are skipped. Pending results clearing the limit would release additional budget room."
+  "rationale": "Allocated $177.0 across US Eastern ($84.0 for ad_107) and US Pacific ($93.0 for ad_108) based on confirmed secondary metrics meeting the <= 4% limit. Zero misroutes are reported for ad_107 in US Eastern (0 of 30), whereas pending states (such as ad_107 in US Pacific) block approval until data clears. Releasing unallocated funds requires raising caps or clearing pending results."
  },
  "interpret_needs": {
   "creative_inspection": [],

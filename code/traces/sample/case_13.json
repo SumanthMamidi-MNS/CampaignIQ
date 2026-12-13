@@ -1,8 +1,8 @@
 {
  "case_id": "case_13",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:32:59+00:00",
- "finished_at": "2026-12-12T16:33:15+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:29+00:00",
+ "finished_at": "2026-12-13T08:22:03+00:00",
  "request": {
   "case_id": "case_13",
   "campaign_id": "campaign_12",
@@ -234,16 +234,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=1daac23439c3c89a chars=13615",
+   "input_summary": "prompt interpret-v3 sha256=84c5e14137df191e chars=15677",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3933,
-   "output_tokens": 296,
+   "input_tokens": 4496,
+   "output_tokens": 336,
    "cache_hit": false,
-   "latency_ms": 7610,
-   "prompt_sha256": "1daac23439c3c89a3662ee1d6277332ce65a0b1751995beae4a697be4e3bdfd0"
+   "latency_ms": 93016,
+   "prompt_sha256": "84c5e14137df191e776736f77d04adf381404946ceb8704891034321031bc8f5"
   },
   {
    "type": "optimizer",
@@ -261,8 +261,36 @@
   {
    "type": "validator",
    "name": "required_outputs",
-   "input_summary": "interpret needs: {\"creative_inspection\": [], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_56\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
    "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_56\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_56"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_56\"}",
+   "output_summary": "0 items",
    "source_ids": [],
    "provider": null,
    "model": null,
@@ -274,16 +302,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=e82202dc99834110 chars=13376",
+   "input_summary": "prompt compose-v3 sha256=5308271caf7695fe chars=16511",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3819,
-   "output_tokens": 727,
+   "input_tokens": 4600,
+   "output_tokens": 181,
    "cache_hit": false,
-   "latency_ms": 8077,
-   "prompt_sha256": "e82202dc99834110735d83962ffcee911459899b5814356dce1a52eb2893b808"
+   "latency_ms": 1171,
+   "prompt_sha256": "5308271caf7695feb7a550bccff65506da5e20e214fcf6bb541939ed31b508e5"
   },
   {
    "type": "validator",
@@ -592,10 +620,12 @@
     "detail": "Qualified demo no show rate was 5 of 20 over 3 days (ad_57, Northeast)."
    }
   ],
-  "rationale": "The West Coast is blocked because secondary metrics are pending, and the Northeast is blocked because confirmed secondary metrics miss the limit of <= 15.0%. Candidate ad_56 in the Northeast is pending and could be revisited if its secondary result clears the limit. Total allocated today is $0, leaving $200.0 unallocated."
+  "rationale": "The West Coast is blocked because all secondary metrics are pending, and the Northeast is blocked because confirmed candidates miss the secondary limit. Ad_56 is the pending Northeast candidate that could be revisited if its pending secondary metric clears the limit. The committable budget today is $0."
  },
  "interpret_needs": {
-  "creative_inspection": [],
+  "creative_inspection": [
+   "ad_56"
+  ],
   "comparisons_to_analyze": [],
   "propose_test": false,
   "new_creative_brief": false

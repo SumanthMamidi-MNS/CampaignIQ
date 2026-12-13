@@ -1,8 +1,8 @@
 {
  "case_id": "case_14",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:33:15+00:00",
- "finished_at": "2026-12-12T16:35:30+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:29+00:00",
+ "finished_at": "2026-12-13T08:22:01+00:00",
  "request": {
   "case_id": "case_14",
   "campaign_id": "campaign_13",
@@ -252,16 +252,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=e94fecfaaff4430d chars=13961",
+   "input_summary": "prompt interpret-v3 sha256=4009711251f548d2 chars=16023",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4225,
-   "output_tokens": 263,
+   "input_tokens": 4788,
+   "output_tokens": 382,
    "cache_hit": false,
-   "latency_ms": 21578,
-   "prompt_sha256": "e94fecfaaff4430d408786cdf5f2e7bb4bccd9c2b8edb4f9906bebeeb7ecb804"
+   "latency_ms": 32750,
+   "prompt_sha256": "4009711251f548d249c1364bef140ac0e395e807d33897074dd4bd9d2290bb7a"
   },
   {
    "type": "optimizer",
@@ -282,9 +282,24 @@
   {
    "type": "validator",
    "name": "required_outputs",
-   "input_summary": "interpret needs: {\"creative_inspection\": [], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_58\", \"ad_59\", \"ad_60\", \"ad_61\", \"ad_62\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
    "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
    "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_58\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_58"
+   ],
    "provider": null,
    "model": null,
    "input_tokens": null,
@@ -323,18 +338,113 @@
    "latency_ms": null
   },
   {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_61\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_61"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_62\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_62"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_58\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_59\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_60\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_61\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_62\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=ab1de3778ae41e8b chars=16512",
+   "input_summary": "prompt compose-v3 sha256=88dc60b16eb32088 chars=19128",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4973,
-   "output_tokens": 156,
+   "input_tokens": 5640,
+   "output_tokens": 212,
    "cache_hit": false,
-   "latency_ms": 112860,
-   "prompt_sha256": "ab1de3778ae41e8bbcebbeb0a1ff4002e4950fab8f564191e028c86bb9fbfe1b"
+   "latency_ms": 59907,
+   "prompt_sha256": "88dc60b16eb3208833d76dd6ad78a34a1fe5229592d814c5cbaab6ab72da5cf2"
   },
   {
    "type": "validator",
@@ -738,10 +848,16 @@
     "detail": "Two channel publish success rate for ad_62 in US Pacific is pending. Expected 2026-04-02."
    }
   ],
-  "rationale": "Ad_59 was identified as the top performing promo in the Pacific region with 17 outcomes and a confirmed two-channel publish success rate of 94.44%, thereby qualifying under the secondary constraint. Total allocated is $157.0 with $3.0 unallocated due to scope caps. Unallocated funds would be released if caps were raised."
+  "rationale": "Ad_59 was picked as the Pacific promo with the most confirmed two-channel publishes (17 outcomes, meeting the 89.0% secondary limit at 94.44%), and ad_60 cleared the publication floor in Eastern. Total allocated is $157.0 with $3.0 unallocated due to scope limits. Raising the scope caps or clearing pending results would release the remaining budget."
  },
  "interpret_needs": {
-  "creative_inspection": [],
+  "creative_inspection": [
+   "ad_58",
+   "ad_59",
+   "ad_60",
+   "ad_61",
+   "ad_62"
+  ],
   "comparisons_to_analyze": [],
   "propose_test": false,
   "new_creative_brief": false

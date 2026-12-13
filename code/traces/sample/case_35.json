@@ -1,8 +1,8 @@
 {
  "case_id": "case_35",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:37:37+00:00",
- "finished_at": "2026-12-12T16:38:00+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:24:02+00:00",
+ "finished_at": "2026-12-13T08:25:02+00:00",
  "request": {
   "case_id": "case_35",
   "campaign_id": "campaign_17",
@@ -178,21 +178,21 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=c4a3f0fbc68dfd2e chars=8924",
-   "output_summary": "overrios, overrides, needs, test_pricing, question_intent, notes",
+   "input_summary": "prompt interpret-v3 sha256=8ff4a79e56efb768 chars=10986",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 2616,
-   "output_tokens": 391,
+   "input_tokens": 3179,
+   "output_tokens": 347,
    "cache_hit": false,
-   "latency_ms": 7641,
-   "prompt_sha256": "c4a3f0fbc68dfd2e84cdf06819b42d0df8064baea17f3260f6b5538bf00571ad"
+   "latency_ms": 1608,
+   "prompt_sha256": "8ff4a79e56efb768e6a2e3bc656691440213c7d09b0833eaed3979c0a20304ff"
   },
   {
    "type": "optimizer",
    "name": "allocate",
-   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_75\", \"reason\": \"The cheaper West Midlands Renault dealer (ad_75, $3.00 cost per outcome) has stopped taking appointments.\", \"source_id\": \"case_35\"}]}",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_75\", \"reason\": \"The cheaper West Midlands Renault dealer has stopped taking appointments and its cap is $0\", \"source_id\": \"case_35\"}]}",
    "output_summary": "1 funded, unallocated 20.0",
    "source_ids": [
     "scope_126"
@@ -276,16 +276,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=c11fe18ae75d81cc chars=11753",
+   "input_summary": "prompt compose-v3 sha256=3f095e0ff138b048 chars=13530",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3169,
-   "output_tokens": 419,
+   "input_tokens": 3602,
+   "output_tokens": 416,
    "cache_hit": false,
-   "latency_ms": 14922,
-   "prompt_sha256": "c11fe18ae75d81ccc321f01033342b7105aa3789860c529312133cceb86c4823"
+   "latency_ms": 58110,
+   "prompt_sha256": "3f095e0ff138b0481fcfd7b7b710573161317df706c5f8b2a838a566040a058b"
   },
   {
    "type": "validator",
@@ -306,7 +306,7 @@
   "excluded_ads": [
    {
     "id": "ad_75",
-    "reason": "The cheaper West Midlands Renault dealer (ad_75, $3.00 cost per outcome) has stopped taking appointments.",
+    "reason": "The cheaper West Midlands Renault dealer has stopped taking appointments and its cap is $0",
     "source_id": "case_35"
    }
   ],
@@ -325,7 +325,7 @@
   "excluded_ads": [
    {
     "id": "ad_75",
-    "reason": "The cheaper West Midlands Renault dealer (ad_75, $3.00 cost per outcome) has stopped taking appointments.",
+    "reason": "The cheaper West Midlands Renault dealer has stopped taking appointments and its cap is $0",
     "source_id": "case_35"
    }
   ]
@@ -432,7 +432,7 @@
     "detail": "ad_76 in West Midlands is capped at $50."
    }
   ],
-  "rationale": "Allocated $50.00 to ad_76 in scope_126, leaving $20.00 unallocated due to the $50.00 ad cap on ad_76 and the exclusion of ad_75. Ad_75 achieved a historical cost per outcome of $3.00, while ad_76 achieved $5.00. Reopening the route for ad_75 would absorb the $20.00 unallocated money once the dealer resumes taking appointments."
+  "rationale": "Placed $50 into ad_76 under scope_126, leaving $20 unallocated due to ad_76's $50 cap and ad_75 being excluded by an override. To absorb the unused money, ask the dealer for ad_75's route to reopen, supported by historical costs per attended drive of $3.00 for ad_75 versus $5.00 for ad_76. Reopening the route requires lifting the override and adjusting the cap."
  },
  "interpret_needs": {
   "creative_inspection": [

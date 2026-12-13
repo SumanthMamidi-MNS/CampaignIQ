@@ -1,8 +1,8 @@
 {
  "case_id": "case_18",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:34:22+00:00",
- "finished_at": "2026-12-12T16:36:07+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:22:02+00:00",
+ "finished_at": "2026-12-13T08:23:02+00:00",
  "request": {
   "case_id": "case_18",
   "campaign_id": "campaign_17",
@@ -237,16 +237,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=9eb7edd4e546ff59 chars=13637",
+   "input_summary": "prompt interpret-v3 sha256=24777bc67145161f chars=15699",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4045,
-   "output_tokens": 328,
+   "input_tokens": 4608,
+   "output_tokens": 331,
    "cache_hit": false,
-   "latency_ms": 75547,
-   "prompt_sha256": "9eb7edd4e546ff59fedac5422af032f2b68e78093badfa84cd975537c8566fd6"
+   "latency_ms": 1625,
+   "prompt_sha256": "24777bc67145161f3aee2731569d6513f8cd46891cb0321798328f120e2fd472"
   },
   {
    "type": "optimizer",
@@ -392,16 +392,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=bd20ee2109b404b9 chars=18441",
+   "input_summary": "prompt compose-v3 sha256=7d95657222d15f4f chars=20306",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5297,
-   "output_tokens": 264,
+   "input_tokens": 5755,
+   "output_tokens": 444,
    "cache_hit": false,
-   "latency_ms": 29139,
-   "prompt_sha256": "bd20ee2109b404b96feeb4a4b0efa3b541a345e482ab6ca86148443337ea9199"
+   "latency_ms": 58453,
+   "prompt_sha256": "7d95657222d15f4f44595f90ac155b874f7a4c696ad7116691db4f498502d1e4"
   },
   {
    "type": "validator",
@@ -424,7 +424,7 @@
   "allowed_ads": null,
   "allowed_ads_reason": null,
   "allowed_ads_source_id": null,
-  "value_per_unit": {},
+  "value_per_unit": null,
   "value_per_unit_source_id": null,
   "min_confirmed_outcomes": null,
   "min_confirmed_outcomes_source_id": null,
@@ -739,7 +739,7 @@
     "detail": "Dealer no show rate was 4 of 20 over 3 days (ad_80, Greater London)."
    }
   ],
-  "rationale": "Allocated a total of $146.00 across scope_12 ($78.00) and scope_122 ($68.00) to fund eligible dealer appointments for Kangoo E-Tech drives while leaving $54.00 unallocated due to spend caps and pending secondary metrics. Ad 76 in West Midlands achieved a dealer no-show rate of 7.14% (1 of 14) and Ad 75 in Greater London achieved 7.69% (1 of 13), both meeting the <= 18% limit. Clearing pending secondary reports for skipped placements would release additional funds."
+  "rationale": "Funded ad_76 in West Midlands with $78.0 and ad_75 in Greater London with $68.0, totaling $146.0 allocated against the $200.0 budget with $54.0 unallocated. Both funded ads met the secondary limit of a dealer no-show rate <= 18.0%. Raising scope caps or clearing pending secondary reports would release unallocated funds."
  },
  "interpret_needs": {
   "creative_inspection": [

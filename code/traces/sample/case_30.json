@@ -1,8 +1,8 @@
 {
  "case_id": "case_30",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:37:22+00:00",
- "finished_at": "2026-12-12T16:37:22+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:24:02+00:00",
+ "finished_at": "2026-12-13T08:24:05+00:00",
  "request": {
   "case_id": "case_30",
   "campaign_id": "campaign_29",
@@ -278,16 +278,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=0c0317acbbb232cc chars=14277",
+   "input_summary": "prompt interpret-v3 sha256=e6f36243b947db72 chars=17283",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "0c0317acbbb232cc5313db3916eb5c9b94b6960314527a905a3673eddd9f0a43"
+   "input_tokens": 5374,
+   "output_tokens": 296,
+   "cache_hit": false,
+   "latency_ms": 1421,
+   "prompt_sha256": "e6f36243b947db7202db19bb2e45ea63950281959a2a521bbec9492a059a2246"
   },
   {
    "type": "optimizer",
@@ -308,7 +308,7 @@
   {
    "type": "validator",
    "name": "required_outputs",
-   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_135\", \"ad_136\", \"ad_137\", \"ad_138\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_135\", \"ad_137\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
    "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
    "source_ids": [],
    "provider": null,
@@ -336,40 +336,10 @@
   {
    "type": "tool",
    "name": "get_creative",
-   "input_summary": "{\"ad_id\": \"ad_136\"}",
-   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
-   "source_ids": [
-    "ad_136"
-   ],
-   "provider": null,
-   "model": null,
-   "input_tokens": null,
-   "output_tokens": null,
-   "cache_hit": null,
-   "latency_ms": null
-  },
-  {
-   "type": "tool",
-   "name": "get_creative",
    "input_summary": "{\"ad_id\": \"ad_137\"}",
    "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
    "source_ids": [
     "ad_137"
-   ],
-   "provider": null,
-   "model": null,
-   "input_tokens": null,
-   "output_tokens": null,
-   "cache_hit": null,
-   "latency_ms": null
-  },
-  {
-   "type": "tool",
-   "name": "get_creative",
-   "input_summary": "{\"ad_id\": \"ad_138\"}",
-   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
-   "source_ids": [
-    "ad_138"
    ],
    "provider": null,
    "model": null,
@@ -412,37 +382,6 @@
   {
    "type": "tool",
    "name": "get_video_segments",
-   "input_summary": "{\"ad_id\": \"ad_136\"}",
-   "output_summary": "4 items",
-   "source_ids": [
-    "ad_136",
-    "delivery_499",
-    "scope_03",
-    "video-segment_407",
-    "video-segment_408",
-    "delivery_487",
-    "scope_27",
-    "video-segment_383",
-    "video-segment_384",
-    "delivery_493",
-    "scope_71",
-    "video-segment_395",
-    "video-segment_396",
-    "delivery_492",
-    "scope_116",
-    "video-segment_393",
-    "video-segment_394"
-   ],
-   "provider": null,
-   "model": null,
-   "input_tokens": null,
-   "output_tokens": null,
-   "cache_hit": null,
-   "latency_ms": null
-  },
-  {
-   "type": "tool",
-   "name": "get_video_segments",
    "input_summary": "{\"ad_id\": \"ad_137\"}",
    "output_summary": "4 items",
    "source_ids": [
@@ -472,49 +411,18 @@
    "latency_ms": null
   },
   {
-   "type": "tool",
-   "name": "get_video_segments",
-   "input_summary": "{\"ad_id\": \"ad_138\"}",
-   "output_summary": "4 items",
-   "source_ids": [
-    "ad_138",
-    "delivery_500",
-    "scope_03",
-    "video-segment_409",
-    "video-segment_410",
-    "delivery_488",
-    "scope_27",
-    "video-segment_385",
-    "video-segment_386",
-    "delivery_495",
-    "scope_71",
-    "video-segment_399",
-    "video-segment_400",
-    "delivery_490",
-    "scope_116",
-    "video-segment_389",
-    "video-segment_390"
-   ],
-   "provider": null,
-   "model": null,
-   "input_tokens": null,
-   "output_tokens": null,
-   "cache_hit": null,
-   "latency_ms": null
-  },
-  {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=7a01a34260a0a82e chars=28076",
+   "input_summary": "prompt compose-v3 sha256=b9d293bc2c5fbffb chars=29320",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "7a01a34260a0a82e6edc22a3bc27daef1e553664224cb4dfbee04c1350e197be"
+   "input_tokens": 9713,
+   "output_tokens": 390,
+   "cache_hit": false,
+   "latency_ms": 2031,
+   "prompt_sha256": "b9d293bc2c5fbffbd365eb770281e20076d62a504adc29cdab5706794639e473"
   },
   {
    "type": "validator",
@@ -766,12 +674,12 @@
   ],
   "creative_recommendations": [
    {
-    "ad_variant_id": "ad_137",
-    "element": "ad copy",
-    "reference": "Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.",
-    "proposed_change": "Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.",
-    "reason": "ad_137 met the starter review test failure rate limit in the Northeast scope.",
-    "source_id": "scope_27"
+    "ad_variant_id": "ad_135",
+    "element": "Call to action",
+    "reference": "Open the starter exercise",
+    "proposed_change": "Use 'Open the starter exercise' as featured in ad_135 to drive first submitted reviews.",
+    "reason": "ad_135 successfully clears the secondary limit on the West Coast with this CTA.",
+    "source_id": "case_30"
    }
   ],
   "comparisons": [
@@ -783,12 +691,12 @@
      "ad_137"
     ],
     "varied": [
-     "ad copy and CTA"
+     "CTA and opening scene"
     ],
     "held_fixed": [
-     "region and audience"
+     "Region allocations and budget caps"
     ],
-    "decision_rule": "Switch if cost_per_outcome is minimized and starter_review_test_failure_rate <= 16.0% after both arms settle."
+    "decision_rule": "Switch if cost_per_outcome decreases and starter_review_test_failure_rate <= 16.0 after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -877,14 +785,12 @@
     "detail": "Starter review test failure rate for ad_138 in West Coast is pending. Expected 2026-10-22."
    }
   ],
-  "rationale": "Allocated $152.00 across Northeast (ad_137 funded $81.00) and West Coast (ad_135 funded $71.00) meeting regional bookings with $36.00 unallocated due to spend caps. Unallocated funds would release if placement caps were raised. Pending results for ad_136 and ad_138 cannot change today's allocation."
+  "rationale": "Allocated $71 to ad_135 in the West Coast and $81 to ad_137 in the Northeast to meet bookings within the $188 budget and secondary limit. $36 remains unallocated due to scope spend caps and missing secondary results. Reopening placement caps or clearing pending results would release the remaining funds."
  },
  "interpret_needs": {
   "creative_inspection": [
    "ad_135",
-   "ad_136",
-   "ad_137",
-   "ad_138"
+   "ad_137"
   ],
   "comparisons_to_analyze": [],
   "propose_test": false,

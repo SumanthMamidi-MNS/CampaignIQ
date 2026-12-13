@@ -1,8 +1,8 @@
 {
  "case_id": "case_31",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:37:22+00:00",
- "finished_at": "2026-12-12T16:37:37+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:24:02+00:00",
+ "finished_at": "2026-12-13T08:25:02+00:00",
  "request": {
   "case_id": "case_31",
   "campaign_id": "campaign_30",
@@ -278,16 +278,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=a1cad43231ac7224 chars=14471",
+   "input_summary": "prompt interpret-v3 sha256=ced2dc7c1bd4997f chars=17477",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4373,
-   "output_tokens": 232,
+   "input_tokens": 5416,
+   "output_tokens": 282,
    "cache_hit": false,
-   "latency_ms": 6921,
-   "prompt_sha256": "a1cad43231ac72244835b9f1bfbcd872e0de04883309c34231a59735dfb9b3db"
+   "latency_ms": 1266,
+   "prompt_sha256": "ced2dc7c1bd4997fb31f3591019677bf4826933d4abc3e94b0a8b30bae013970"
   },
   {
    "type": "optimizer",
@@ -336,16 +336,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=70d633849510a2a0 chars=16502",
+   "input_summary": "prompt compose-v3 sha256=9a864d67eb260f0c chars=21441",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4877,
-   "output_tokens": 253,
+   "input_tokens": 6390,
+   "output_tokens": 399,
    "cache_hit": false,
-   "latency_ms": 7656,
-   "prompt_sha256": "70d633849510a2a0e11e7280377b94600bf283f5225677b7b821be29fa203f2e"
+   "latency_ms": 58718,
+   "prompt_sha256": "9a864d67eb260f0c23bba8e5c2e4c63082f9c5d1e6be0cd8db8bf8049638b2d3"
   },
   {
    "type": "validator",
@@ -683,7 +683,7 @@
     "detail": "Workflow verification failure rate for ad_142 in Northeast is pending. Expected 2026-11-27."
    }
   ],
-  "rationale": "Ad_139 is the funded creative across both placements, achieving a cost per outcome of $3.06 in the Northeast (scope_82) with a spend of $52.0 and $3.75 in the West Coast (scope_61) with a spend of $60.0, both meeting the secondary verification failure rate limit of <= 6%. Total allocated is $151.0 out of the $151.0 budget, leaving $0.0 unallocated because scope caps restrict further expansion on these placements. Raising the scope caps or adding budget would release the unallocated constraint."
+  "rationale": "Ad 139 is funded in both the West Coast ($72.0) and Northeast ($79.0) cohorts, achieving a cost per outcome of $3.75 in the West Coast (16 outcomes) and $3.06 in the Northeast (17 outcomes). Both funded cohorts meet the secondary limit with workflow verification failure rates of 5.88% and 5.56% respectively. The Northeast booking can still expand by $0.0 to reach its cap of $79.0, while the West Coast booking is limited by the remaining budget ($151.0 total allocated), which would be released if the overall budget cap were raised."
  },
  "interpret_needs": {
   "creative_inspection": [],

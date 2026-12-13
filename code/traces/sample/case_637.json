@@ -1,8 +1,8 @@
 {
  "case_id": "case_637",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:38:00+00:00",
- "finished_at": "2026-12-12T16:38:00+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:24:05+00:00",
+ "finished_at": "2026-12-13T08:25:03+00:00",
  "request": {
   "case_id": "case_637",
   "campaign_id": "campaign_30",
@@ -176,16 +176,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=ce242a481822101d chars=8663",
+   "input_summary": "prompt interpret-v3 sha256=a382726954e3b24c chars=10725",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "ce242a481822101d72855f16bc02f502a3069cd7f42d34a80e2761d70a68a281"
+   "input_tokens": 3039,
+   "output_tokens": 452,
+   "cache_hit": false,
+   "latency_ms": 56469,
+   "prompt_sha256": "a382726954e3b24cb0569a3a60ccbd58def6639a30143fc39188b2699e04fbb1"
   },
   {
    "type": "optimizer",
@@ -274,7 +274,7 @@
   {
    "type": "tool",
    "name": "estimate_test_cost",
-   "input_summary": "{\"per_arm_usd\": 25.0, \"fees_usd\": 0.0, \"arms\": 2, \"delivery_days\": null, \"reporting_days\": null, \"result_needed_by\": null}",
+   "input_summary": "{\"per_arm_usd\": 25.0, \"fees_usd\": 0.0, \"arms\": 2, \"start_date\": null, \"sample_per_arm\": null, \"available_per_arm\": null, \"daily_per_arm\": null, \"delivery_days\": null, \"review_days\": null, \"result_nee…",
    "output_summary": "{\"estimated_cost_usd\": 50.0, \"available_for_test_usd\": 30.0, \"fits_budget\": false, \"shortfall_usd\": 20.0, \"room_after_test_usd\": 0.0, \"arms\": 2, \"per_arm_cost_usd\": 25.0, \"per_arm_available_usd\": 15.0, \"per_arm_affordable_usd\": 15.0, \"per_…",
    "source_ids": [],
    "provider": null,
@@ -287,16 +287,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=4632a95d4c8f6058 chars=14235",
+   "input_summary": "prompt compose-v3 sha256=dae51d980e8de8f5 chars=16369",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "4632a95d4c8f6058679e7fbd458cb983b63499ac131524549f33f451d95bb0cd"
+   "input_tokens": 4618,
+   "output_tokens": 461,
+   "cache_hit": false,
+   "latency_ms": 1812,
+   "prompt_sha256": "dae51d980e8de8f5f92c7d4611ded72ae516cb788b790140365c5b28088358ad"
   },
   {
    "type": "validator",
@@ -396,10 +396,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_139",
-    "element": "copy",
+    "element": "ad copy",
     "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
-    "proposed_change": "Use the release-notes workflow copy for the Northeast Copilot rollout.",
-    "reason": "ad_139 met the secondary verification limit while ad_142 missed it.",
+    "proposed_change": "Highlight the release-notes workflow and practice organization check as seen in ad_139 copy.",
+    "reason": "Ad_139 met the secondary limit with a 5.0% workflow verification failure rate while ad_142 missed it at 8.33%.",
     "source_id": "case_637"
    }
   ],
@@ -412,7 +412,7 @@
      "Arm B"
     ],
     "varied": [
-     "verification-message"
+     "verification message"
     ],
     "held_fixed": [
      "audience",
@@ -423,7 +423,7 @@
     "estimated_cost_usd": 50.0,
     "available_for_test_usd": 30.0,
     "fits_budget": false,
-    "decision_rule": "Switch if primary result meets cost-per-outcome and secondary result workflow verification failure rate is <= 6.0% after both arms settle."
+    "decision_rule": "Switch if cost per outcome improves and workflow verification failure rate is <= 6.0% after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -460,7 +460,7 @@
     "detail": "ad_139 in Northeast is capped at $120."
    }
   ],
-  "rationale": "ad_139 was fully booked up to its $120 cap because ad_142 missed the secondary limit of <= 6.0%. The test requires a $50 estimated cost ($25 per arm), but only has $30.00 available from the unallocated balance, creating a $20.00 shortfall ($10.00 per arm shortfall against the $25-per-arm minimum), and does not fit the budget left after rollout. Raising the scope cap or freeing up funds would release the unallocated money."
+  "rationale": "Ad_139 was fully funded up to its $120 ad cap in the Northeast scope with 19 outcomes and a 5.0% workflow verification failure rate, meeting the 6.0% limit, whereas ad_142 missed the limit at 8.33%. The current balance leaves $30 unallocated, affording $15 per arm which creates a $10 shortfall against the $25-per-arm minimum. Raising the cap or clearing the limit would release additional funds."
  },
  "interpret_needs": {
   "creative_inspection": [

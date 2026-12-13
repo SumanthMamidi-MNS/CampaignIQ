@@ -1,8 +1,8 @@
 {
  "case_id": "case_22",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:35:22+00:00",
- "finished_at": "2026-12-12T16:35:52+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:22:03+00:00",
+ "finished_at": "2026-12-13T08:23:04+00:00",
  "request": {
   "case_id": "case_22",
   "campaign_id": "campaign_21",
@@ -237,16 +237,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=05f7cb79c87f9869 chars=13244",
+   "input_summary": "prompt interpret-v3 sha256=c7ff7a067cb1289c chars=15306",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3961,
-   "output_tokens": 224,
+   "input_tokens": 4524,
+   "output_tokens": 308,
    "cache_hit": false,
-   "latency_ms": 21968,
-   "prompt_sha256": "05f7cb79c87f9869ac9f4bd8d7dba816827884595a66681ae8ac53587873214c"
+   "latency_ms": 58905,
+   "prompt_sha256": "c7ff7a067cb1289cc1710a2361bcf8249f215f188345ae36b5ff955c0656519b"
   },
   {
    "type": "optimizer",
@@ -267,9 +267,39 @@
   {
    "type": "validator",
    "name": "required_outputs",
-   "input_summary": "interpret needs: {\"creative_inspection\": [], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_97\", \"ad_98\", \"ad_99\", \"ad_100\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
    "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
    "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_97\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_97"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_98\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_98"
+   ],
    "provider": null,
    "model": null,
    "input_tokens": null,
@@ -308,18 +338,70 @@
    "latency_ms": null
   },
   {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_97\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_98\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_99\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_100\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=7872125f9cdfebd3 chars=16760",
+   "input_summary": "prompt compose-v3 sha256=d438dc2b9e33e8c0 chars=21213",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4896,
-   "output_tokens": 197,
+   "input_tokens": 6010,
+   "output_tokens": 326,
    "cache_hit": false,
-   "latency_ms": 7250,
-   "prompt_sha256": "7872125f9cdfebd357c60cfcc062a9432929f30f31f533a64844ffea4b9f6cb7"
+   "latency_ms": 1796,
+   "prompt_sha256": "d438dc2b9e33e8c02dc6d1ef249b72501e324e7acb6c23d53b08cc89d8b631c4"
   },
   {
    "type": "validator",
@@ -657,10 +739,15 @@
     "detail": "Seven day uninstall rate was 1 of 45 over 7 days (ad_99, Colorado)."
    }
   ],
-  "rationale": "Allocated $78.0 to ad_99 in Texas and $78.0 to ad_100 in Colorado based on the settled results and eligibility, totaling $156.0 with $44.0 remaining unallocated. Pending secondary results for ad_97 cannot change today's allocation; clearing those limits would release further funds."
+  "rationale": "Allocated $156.0 out of the $200.0 budget, leaving $44.0 unallocated due to scope spend room limits. Funded ad_99 in Texas ($78.0) and ad_100 in Colorado ($78.0) as they met the secondary limit. Pending secondary results clearing would release the remaining budget."
  },
  "interpret_needs": {
-  "creative_inspection": [],
+  "creative_inspection": [
+   "ad_97",
+   "ad_98",
+   "ad_99",
+   "ad_100"
+  ],
   "comparisons_to_analyze": [],
   "propose_test": false,
   "new_creative_brief": false

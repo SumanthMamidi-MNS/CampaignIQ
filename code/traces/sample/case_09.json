@@ -1,8 +1,8 @@
 {
  "case_id": "case_09",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:31:54+00:00",
- "finished_at": "2026-12-12T16:34:14+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:28+00:00",
+ "finished_at": "2026-12-13T08:22:02+00:00",
  "request": {
   "case_id": "case_09",
   "campaign_id": "campaign_08",
@@ -237,16 +237,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=02ba547cb0d16fb6 chars=13077",
+   "input_summary": "prompt interpret-v3 sha256=7226d25197559a48 chars=15139",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3888,
-   "output_tokens": 317,
+   "input_tokens": 4451,
+   "output_tokens": 297,
    "cache_hit": false,
-   "latency_ms": 88187,
-   "prompt_sha256": "02ba547cb0d16fb6c03f9bd50fe45c25a16143701646ae5b2eaa8eb511674bec"
+   "latency_ms": 1266,
+   "prompt_sha256": "7226d25197559a486b63a4aaba96f8b69daf7a56c24db1b9f6edf2ef07d3008f"
   },
   {
    "type": "optimizer",
@@ -336,16 +336,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=5c019d7e4806a86b chars=16163",
+   "input_summary": "prompt compose-v3 sha256=462fb5a1bb4c1ac5 chars=17920",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4711,
-   "output_tokens": 231,
+   "input_tokens": 5145,
+   "output_tokens": 165,
    "cache_hit": false,
-   "latency_ms": 52422,
-   "prompt_sha256": "5c019d7e4806a86b40753a0c85694fa38226da6113847e6f6773cdae34de43c1"
+   "latency_ms": 92328,
+   "prompt_sha256": "462fb5a1bb4c1ac585c65bc39eb74b6eb0acdf241716566d25f031ada89100ec"
   },
   {
    "type": "validator",
@@ -600,15 +600,15 @@
   "evidence_refs": [
    {
     "source_id": "case_09",
-    "detail": "Budget $200, objective cost per outcome, cutoff 2026-11-07; trade in estimate disqualification rate must be <= 12%."
+    "detail": "Details the case requirements including budget, objective, cutoff, and secondary limit."
    },
    {
     "source_id": "scope_90",
-    "detail": "Eligible placement in New York. Spend cap $66."
+    "detail": "Specifies New York placement and spend cap."
    },
    {
     "source_id": "scope_118",
-    "detail": "Eligible placement in California. Spend cap $98."
+    "detail": "Specifies California placement and spend cap."
    },
    {
     "source_id": "outcome-report_292",
@@ -683,7 +683,7 @@
     "detail": "Trade in estimate disqualification rate was 1 of 14 over 3 days (ad_40, California)."
    }
   ],
-  "rationale": "Ad_38 was selected for California (funded $98.0 with cost per outcome of 3.28) and ad_40 was selected for New York (funded $66.0 with cost per outcome of 4.29) as they met the secondary metric limit. Total allocated spend is $164.0 out of $200.0, leaving $36.0 unallocated due to scope spend caps. Pending results clearing the limit would release unallocated funds."
+  "rationale": "Ad 38 is selected for California with $98 allocated, emphasizing checking current iPhone trade-in estimates based on model and condition. Ad 40 is selected for New York with $66 allocated, emphasizing saving on a new iPhone 18 Pro by trading in. The remaining $36 stays unallocated due to scope spend caps."
  },
  "interpret_needs": {
   "creative_inspection": [

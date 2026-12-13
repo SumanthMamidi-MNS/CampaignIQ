@@ -1,8 +1,8 @@
 {
  "case_id": "case_26",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:36:15+00:00",
- "finished_at": "2026-12-12T16:38:07+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:23:02+00:00",
+ "finished_at": "2026-12-13T08:24:02+00:00",
  "request": {
   "case_id": "case_26",
   "campaign_id": "campaign_25",
@@ -283,16 +283,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=9fe0bb8384f667a1 chars=14770",
+   "input_summary": "prompt interpret-v3 sha256=df6b7e06ade828f6 chars=17776",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4563,
-   "output_tokens": 272,
+   "input_tokens": 5606,
+   "output_tokens": 288,
    "cache_hit": false,
-   "latency_ms": 51985,
-   "prompt_sha256": "9fe0bb8384f667a127c80b1d03f464f9eed66c46e047834096d7adfe56005b20"
+   "latency_ms": 1437,
+   "prompt_sha256": "df6b7e06ade828f65ece30e5987bc6c472ba06876014de9bea7d303e583f83c4"
   },
   {
    "type": "optimizer",
@@ -357,16 +357,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=7882a97f7eb5965c chars=18845",
+   "input_summary": "prompt compose-v3 sha256=d64a3de65e83b268 chars=23960",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5703,
-   "output_tokens": 179,
+   "input_tokens": 7330,
+   "output_tokens": 169,
    "cache_hit": false,
-   "latency_ms": 59593,
-   "prompt_sha256": "7882a97f7eb5965c9cd6e8948e6149b266ba5a3a39b293ad7e2191209c1fa49a"
+   "latency_ms": 58155,
+   "prompt_sha256": "d64a3de65e83b2687c96c790816a8223ad47381476454be0df44d01ff1c6e7f5"
   },
   {
    "type": "validator",
@@ -719,7 +719,7 @@
     "detail": "ad_120 in Florida is capped at $25."
    }
   ],
-  "rationale": "Allocated $162.00 total across Florida and California placements, funding ad_120 in Florida ($25.00, limited by ad cap), ad_120 in California ($87.00, limited by scope room), and ad_117 in Florida ($50.00, limited by remaining budget). Unallocated funds are $0.00. Raising the Florida ad cap or clearing pending results would alter future delivery."
+  "rationale": "Allocated $162.0 total with $0.0 unallocated, funding ad_120 in Florida ($25.0) up to its ad cap, ad_120 in California ($87.0) to fill the best California slot, and ad_117 in Florida ($50.0) to take the remaining balance. Raising caps or clearing pending secondary metrics would release further funds."
  },
  "interpret_needs": {
   "creative_inspection": [],

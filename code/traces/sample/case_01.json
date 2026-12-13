@@ -1,8 +1,8 @@
 {
  "case_id": "case_01",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:31:48+00:00",
- "finished_at": "2026-12-12T16:31:48+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:08+00:00",
+ "finished_at": "2026-12-13T08:20:29+00:00",
  "request": {
   "case_id": "case_01",
   "campaign_id": "campaign_03",
@@ -204,16 +204,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=c0aaf380fc98b0a2 chars=10647",
+   "input_summary": "prompt interpret-v3 sha256=e5d4f47e02def4e2 chars=12851",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "c0aaf380fc98b0a2a634b98195e2137ece1d5171437fbc94534ef5f527ba913f"
+   "input_tokens": 3689,
+   "output_tokens": 335,
+   "cache_hit": false,
+   "latency_ms": 18421,
+   "prompt_sha256": "e5d4f47e02def4e221005e6975b156df7143501a6ffe01e9a42bc26056c236d3"
   },
   {
    "type": "optimizer",
@@ -311,16 +311,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=e6325d15e6bb1729 chars=17648",
+   "input_summary": "prompt compose-v3 sha256=4d339deb83dd85c8 chars=22500",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "e6325d15e6bb172962644d596af154bdf5a466fb7ae9d8ee998cccbb1a6ffad8"
+   "input_tokens": 6840,
+   "output_tokens": 638,
+   "cache_hit": false,
+   "latency_ms": 2358,
+   "prompt_sha256": "4d339deb83dd85c8e3d0797e05cb6f1c84b881d06e4bcc159939baba45de44ab"
   },
   {
    "type": "validator",
@@ -477,8 +477,8 @@
     "ad_variant_id": "ad_13",
     "element": "opening shot",
     "reference": "00:00-00:03",
-    "proposed_change": "Refine the opening visual or pacing to reduce early drop-off.",
-    "reason": "Segment data shows a 41.53% drop-off from 00:00 to 00:03.",
+    "proposed_change": "Test an alternative opening image or shorter initial hook",
+    "reason": "The initial segment experienced a 41.53% drop-off rate.",
     "source_id": "video-segment_01"
    }
   ],
@@ -508,8 +508,8 @@
     "status": "proposed",
     "comparison_id": null,
     "arms": [
-     "Opening Shot A",
-     "Opening Shot B"
+     "Control opening",
+     "Variant opening"
     ],
     "varied": [
      "opening shot"
@@ -520,9 +520,9 @@
      "offer",
      "audience",
      "placement",
-     "total arm spend"
+     "subsequent video frames"
     ],
-    "decision_rule": "Switch if cost per outcome is lower and seven day uninstall rate <= 10% after both arms settle."
+    "decision_rule": "Switch if primary outcome cost decreases and secondary seven-day uninstall rate remains <= 10.0% after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -591,7 +591,7 @@
     "detail": "ad_13 segment 00:00–00:03: 1180 playbacks at start, 690 at end, 14 CTA clicks."
    }
   ],
-  "rationale": "Allocated $165.00 of the $180.00 budget, leaving $15.00 unallocated due to placement caps and secondary metric limits. The pending Seattle text result cannot change today's booking because its secondary metric is still pending. Clearing the pending secondary result or raising the caps would release the remaining funds."
+  "rationale": "Allocated $165.00 of the $180.00 budget, leaving $15.00 unallocated due to ad caps and scope room limits. The pending Seattle text result for ad_12 cannot change today's booking because its secondary metric is pending and cannot be checked against the limit. Raising placement caps or clearing pending results would release the remaining funds."
  },
  "interpret_needs": {
   "creative_inspection": [

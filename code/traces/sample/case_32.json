@@ -1,8 +1,8 @@
 {
  "case_id": "case_32",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:37:37+00:00",
- "finished_at": "2026-12-12T16:37:37+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:24:02+00:00",
+ "finished_at": "2026-12-13T08:25:02+00:00",
  "request": {
   "case_id": "case_32",
   "campaign_id": "campaign_22",
@@ -183,16 +183,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=f6161db9c596f59a chars=9402",
+   "input_summary": "prompt interpret-v3 sha256=1b45e9c4c7ae6550 chars=11502",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "f6161db9c596f59a28889f4da83c00a1b72fa522c781cb166cb35ddabd3a4e76"
+   "input_tokens": 3293,
+   "output_tokens": 364,
+   "cache_hit": false,
+   "latency_ms": 1812,
+   "prompt_sha256": "1b45e9c4c7ae655096b1b26e3518144c6410c5427b67343eb73fa23927fa5f60"
   },
   {
    "type": "optimizer",
@@ -212,8 +212,8 @@
   {
    "type": "validator",
    "name": "required_outputs",
-   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_101\", \"ad_102\"], \"comparisons_to_analyze\": [\"ab-test_32\"], \"propose_test\": true, \"new_creative_brief\": false}",
-   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_101\", \"ad_102\"], \"comparisons_to_analyze\": [\"ab-test_32\"], \"propose_test\": true, \"new_creative_brief\": true}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
    "source_ids": [],
    "provider": null,
    "model": null,
@@ -281,16 +281,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=f44dba60fbc7c0a1 chars=14848",
+   "input_summary": "prompt compose-v3 sha256=22bad95916178032 chars=16693",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "cache_hit": true,
-   "latency_ms": 0,
-   "prompt_sha256": "f44dba60fbc7c0a1cbe1c301de82f93a23c7be0de90a2d3ffc62b9e6716c4987"
+   "input_tokens": 4616,
+   "output_tokens": 903,
+   "cache_hit": false,
+   "latency_ms": 58485,
+   "prompt_sha256": "22bad95916178032cc2ae4570b88bda537a7625044f5a02eeb32a8379b8154d2"
   },
   {
    "type": "validator",
@@ -391,10 +391,10 @@
    {
     "ad_variant_id": "ad_102",
     "element": "cup composition and featured flavor",
-    "reference": "Textured off-white paper background with a cup of milk tea and polaroid frames",
-    "proposed_change": "Maintain the single-cup composition and Da Hong Pao tea flavor features as seen in ad_102.",
-    "reason": "ad_102 achieved a lower cost per outcome compared to ad_101.",
-    "source_id": "ad_102"
+    "reference": "Textured off-white paper background",
+    "proposed_change": "Isolate the single-cup framing by keeping the flavor constant and comparing single-cup vs two-cup presentation.",
+    "reason": "The completed test changed both cup count and featured flavor simultaneously, preventing an isolated attribution of the framing.",
+    "source_id": "ab-test_32"
    }
   ],
   "comparisons": [
@@ -420,20 +420,20 @@
     "status": "proposed",
     "comparison_id": null,
     "arms": [
-     "Single-Cup Variant",
-     "Two-Cup Variant"
+     "Single-Cup Framing",
+     "Multi-Cup Framing"
     ],
     "varied": [
-     "cup count"
+     "cup composition with identical featured flavor"
     ],
     "held_fixed": [
      "audience",
      "placement",
      "caption",
-     "featured flavor",
-     "total arm spend"
+     "total arm spend",
+     "featured flavor"
     ],
-    "decision_rule": "Switch if Single-Cup Variant achieves a lower cost per outcome and paid pickup cancellation rate <= 8% after both arms settle."
+    "decision_rule": "Switch if cost_per_outcome is lower and secondary_metric <= 8.0% after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -468,13 +468,9 @@
    {
     "source_id": "ab-test_32",
     "detail": "Completed comparison of arm_01, arm_02: The product image changed in both cup composition and featured flavor."
-   },
-   {
-    "source_id": "ad_102",
-    "detail": "CHAGEE creative: Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop."
    }
   ],
-  "rationale": "Allocate the $40 budget entirely to ad_102 within scope_123, as it achieved 18 outcomes at $2 per outcome with a 2% cancellation rate, outperforming ad_101. Because the finished test changed both cup count and featured flavor simultaneously, a follow-up test isolating only the cup count is required to verify the single-cup framing claim. Unallocated funds remain at $0.00 unless the scope cap is raised."
+  "rationale": "Allocate the remaining $40 budget entirely to ad_102 in scope_123 because it achieved a lower cost per outcome ($2.00) while keeping the cancellation rate at 2.0%, satisfying the <= 8% limit. Because the completed test varied both cup composition and flavor, a follow-up test isolating the single-cup framing is required. Unallocated funds remain at $0.00 due to the scope cap."
  },
  "interpret_needs": {
   "creative_inspection": [
@@ -485,12 +481,12 @@
    "ab-test_32"
   ],
   "propose_test": true,
-  "new_creative_brief": false
+  "new_creative_brief": true
  },
  "required_outputs": {
   "proposed_test": true,
   "creative_recommendation": true,
-  "new_creative_brief": false
+  "new_creative_brief": true
  },
  "required_outputs_missing": []
 }

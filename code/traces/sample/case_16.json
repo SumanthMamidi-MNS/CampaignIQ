@@ -1,8 +1,8 @@
 {
  "case_id": "case_16",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:33:52+00:00",
- "finished_at": "2026-12-12T16:34:22+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:22:01+00:00",
+ "finished_at": "2026-12-13T08:22:04+00:00",
  "request": {
   "case_id": "case_16",
   "campaign_id": "campaign_15",
@@ -283,16 +283,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=ff76fd78bfdb2d15 chars=14509",
+   "input_summary": "prompt interpret-v3 sha256=c5e02588af410301 chars=17515",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4394,
-   "output_tokens": 225,
+   "input_tokens": 5437,
+   "output_tokens": 347,
    "cache_hit": false,
-   "latency_ms": 7343,
-   "prompt_sha256": "ff76fd78bfdb2d1514e7aa93acdffacc8d2532cbaf0d202082ac63f9e7c828cb"
+   "latency_ms": 1391,
+   "prompt_sha256": "c5e02588af4103017dba8453a514b57f5ea44fb648b782350eee93c7e1dec8c9"
   },
   {
    "type": "optimizer",
@@ -314,9 +314,39 @@
   {
    "type": "validator",
    "name": "required_outputs",
-   "input_summary": "interpret needs: {\"creative_inspection\": [], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_67\", \"ad_68\", \"ad_69\", \"ad_70\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
    "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
    "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_67\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_67"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_68\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_68"
+   ],
    "provider": null,
    "model": null,
    "input_tokens": null,
@@ -355,18 +385,142 @@
    "latency_ms": null
   },
   {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_67\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_67",
+    "delivery_265",
+    "scope_30",
+    "video-segment_195",
+    "video-segment_196",
+    "delivery_260",
+    "scope_77",
+    "video-segment_185",
+    "video-segment_186",
+    "delivery_255",
+    "scope_93",
+    "video-segment_175",
+    "video-segment_176",
+    "delivery_261",
+    "scope_121",
+    "video-segment_187",
+    "video-segment_188"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_68\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_68",
+    "delivery_268",
+    "scope_30",
+    "video-segment_201",
+    "video-segment_202",
+    "delivery_259",
+    "scope_77",
+    "video-segment_183",
+    "video-segment_184",
+    "delivery_253",
+    "scope_93",
+    "video-segment_171",
+    "video-segment_172",
+    "delivery_264",
+    "scope_121",
+    "video-segment_193",
+    "video-segment_194"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_69\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_69",
+    "delivery_266",
+    "scope_30",
+    "video-segment_197",
+    "video-segment_198",
+    "delivery_257",
+    "scope_77",
+    "video-segment_179",
+    "video-segment_180",
+    "delivery_254",
+    "scope_93",
+    "video-segment_173",
+    "video-segment_174",
+    "delivery_263",
+    "scope_121",
+    "video-segment_191",
+    "video-segment_192"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_70\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_70",
+    "delivery_267",
+    "scope_30",
+    "video-segment_199",
+    "video-segment_200",
+    "delivery_258",
+    "scope_77",
+    "video-segment_181",
+    "video-segment_182",
+    "delivery_256",
+    "scope_93",
+    "video-segment_177",
+    "video-segment_178",
+    "delivery_262",
+    "scope_121",
+    "video-segment_189",
+    "video-segment_190"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=9b318338c4968878 chars=16979",
+   "input_summary": "prompt compose-v3 sha256=ac30104b753129bd chars=40944",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5071,
-   "output_tokens": 436,
+   "input_tokens": 14049,
+   "output_tokens": 254,
    "cache_hit": false,
-   "latency_ms": 22515,
-   "prompt_sha256": "9b318338c4968878b641c3ffddef919cde2530a6e12335d9ceb84101463c8e98"
+   "latency_ms": 1547,
+   "prompt_sha256": "ac30104b753129bdf459d24c692eba8b609100327b160183dbec831c77b9bae9"
   },
   {
    "type": "validator",
@@ -389,7 +543,7 @@
   "allowed_ads": null,
   "allowed_ads_reason": null,
   "allowed_ads_source_id": null,
-  "value_per_unit": null,
+  "value_per_unit": {},
   "value_per_unit_source_id": null,
   "min_confirmed_outcomes": null,
   "min_confirmed_outcomes_source_id": null,
@@ -719,10 +873,15 @@
     "detail": "ad_69 in Greater London is capped at $30."
    }
   ],
-  "rationale": "Allocated $164.00 of the $200.00 budget across Greater London and West Midlands, leaving $36.00 unallocated due to spend caps and secondary limits. The Ad-specific London top-up for ad_69 was funded at $30.00, the West Midlands buy for ad_70 at $89.00, and the other London booking for ad_70 at $45.00. Raising caps or clearing pending secondary metrics would release the remaining budget."
+  "rationale": "Placements are allocated starting with the ad-specific London top-up for ad_69 in Greater London funded at $30 (limited by ad cap), followed by the West Midlands buy for ad_70 funded at $89 (limited by scope room), and the other London booking for ad_70 in Greater London funded at $45 (limited by scope room). Total allocated is $164.0 out of the $200.0 budget, leaving $36.0 unallocated due to spend caps and pending secondary metrics. Each paid order for the featured multipack is counted once fulfilled."
  },
  "interpret_needs": {
-  "creative_inspection": [],
+  "creative_inspection": [
+   "ad_67",
+   "ad_68",
+   "ad_69",
+   "ad_70"
+  ],
   "comparisons_to_analyze": [],
   "propose_test": false,
   "new_creative_brief": false

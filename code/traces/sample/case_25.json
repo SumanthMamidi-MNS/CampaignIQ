@@ -1,8 +1,8 @@
 {
  "case_id": "case_25",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:36:07+00:00",
- "finished_at": "2026-12-12T16:36:29+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:23:02+00:00",
+ "finished_at": "2026-12-13T08:24:02+00:00",
  "request": {
   "case_id": "case_25",
   "campaign_id": "campaign_24",
@@ -277,16 +277,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=1ed969f2bce7cf3f chars=14062",
+   "input_summary": "prompt interpret-v3 sha256=53e77b6f138dabea chars=17068",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4275,
-   "output_tokens": 260,
+   "input_tokens": 5318,
+   "output_tokens": 302,
    "cache_hit": false,
-   "latency_ms": 14922,
-   "prompt_sha256": "1ed969f2bce7cf3f46b10a739708bc6bab47411d8cfb39f0d1b94a4557f61c45"
+   "latency_ms": 1453,
+   "prompt_sha256": "53e77b6f138dabea19daec4e1e537fcb5ce1169653de5abaccca19a6755e2534"
   },
   {
    "type": "optimizer",
@@ -334,16 +334,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=9635553dbcb87fe0 chars=15982",
+   "input_summary": "prompt compose-v3 sha256=a70a84424a4faf57 chars=21249",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4723,
-   "output_tokens": 255,
+   "input_tokens": 6403,
+   "output_tokens": 144,
    "cache_hit": false,
-   "latency_ms": 7608,
-   "prompt_sha256": "9635553dbcb87fe04a863c84e367c9adcc4a8327869f04dfe92c9913676c0f09"
+   "latency_ms": 58937,
+   "prompt_sha256": "a70a84424a4faf572184f8159137c645198eb3955e588c4db3d6a18f30e4f7a2"
   },
   {
    "type": "validator",
@@ -670,7 +670,7 @@
     "detail": "Published workflow verification rate was 9 of 10 over 3 days (ad_116, West Coast)."
    }
   ],
-  "rationale": "Ad 113 on the West Coast meets the 94% secondary limit exactly (47 of 50, exactly 94.0%) and is funded up to its scope cap of $65.00 out of a $171.00 budget, leaving $106.00 unallocated due to placement caps and secondary metric failures or pending statuses. If one of the 47 verified projects failed review while cohort size is held fixed at 50, the rate would drop to 92.0%. Unallocated funds would be released if placement caps are raised or pending secondary metrics clear the limit."
+  "rationale": "Ad_113 in scope_94 was funded $65.00, reaching the scope cap with a verified secondary rate of 94.0% meeting the limit. Remaining funds stay unallocated due to placement caps and pending results. Raising placement caps or clearing pending reviews would release unallocated funds."
  },
  "interpret_needs": {
   "creative_inspection": [],

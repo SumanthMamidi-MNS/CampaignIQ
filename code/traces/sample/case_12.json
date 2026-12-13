@@ -1,8 +1,8 @@
 {
  "case_id": "case_12",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:32:45+00:00",
- "finished_at": "2026-12-12T16:32:59+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:28+00:00",
+ "finished_at": "2026-12-13T08:22:03+00:00",
  "request": {
   "case_id": "case_12",
   "campaign_id": "campaign_11",
@@ -278,16 +278,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=29cd13e5d8d4e449 chars=14431",
+   "input_summary": "prompt interpret-v3 sha256=d522ac8216d445ec chars=17437",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4375,
-   "output_tokens": 253,
+   "input_tokens": 5418,
+   "output_tokens": 300,
    "cache_hit": false,
-   "latency_ms": 6968,
-   "prompt_sha256": "29cd13e5d8d4e449c7e489158f448947e1e5c7d3cb92ab928907adfbc19a69a0"
+   "latency_ms": 93109,
+   "prompt_sha256": "d522ac8216d445ec4d1a21e2fa3fe40be66399bd18fde0fe7fae33873e2938a5"
   },
   {
    "type": "optimizer",
@@ -336,16 +336,29 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=497e80cce418450a chars=16849",
+   "input_summary": "prompt compose-v3 sha256=1fbbf47bbd80b8a0 chars=21829",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5043,
-   "output_tokens": 363,
+   "input_tokens": 6580,
+   "output_tokens": 353,
    "cache_hit": false,
-   "latency_ms": 7687,
-   "prompt_sha256": "497e80cce418450afb2ca96341084a873b555d8b00347bade080607b13cf3f9b"
+   "latency_ms": 1625,
+   "prompt_sha256": "1fbbf47bbd80b8a09ad330f532b402eced037c23a9c8e7904665d7a14d76a49b"
+  },
+  {
+   "type": "validator",
+   "name": "compose_sanitize",
+   "input_summary": "",
+   "output_summary": "[{\"field\": \"rationale\", \"item\": \"Ad 53 is the bookable winner meeting the return rate limit in both regions, yiel\", \"reason\": \"sentence with numbers not in the evidence pack removed: ['4.70', '5.39']\"}]",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
   },
   {
    "type": "validator",
@@ -368,7 +381,7 @@
   "allowed_ads": null,
   "allowed_ads_reason": null,
   "allowed_ads_source_id": null,
-  "value_per_unit": null,
+  "value_per_unit": {},
   "value_per_unit_source_id": null,
   "min_confirmed_outcomes": null,
   "min_confirmed_outcomes_source_id": null,
@@ -683,7 +696,7 @@
     "detail": "Playset return rate for ad_52 in Midwest is pending. Expected 2026-12-17."
    }
   ],
-  "rationale": "Ad_53 is the bookable winner across both the Midwest and Northeast placements, meeting the playset return rate limit of <= 13% with confirmed secondary metrics of 6.25% and 5.88% respectively. The total budget of $125.0 is fully allocated ($75.0 to scope_101 and $50.0 to scope_46), bounded by scope room and remaining budget. Raising the budget cap or clearing pending results for ad_52 would be required to release further funds."
+  "rationale": "Reserve Midwest inventory first ($75 funded), then Northeast inventory ($50 funded) to fully exhaust the $125 budget. Unallocated funds are $0.00."
  },
  "interpret_needs": {
   "creative_inspection": [],

@@ -1,8 +1,8 @@
 {
  "case_id": "case_17",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:34:14+00:00",
- "finished_at": "2026-12-12T16:34:38+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:22:02+00:00",
+ "finished_at": "2026-12-13T08:23:02+00:00",
  "request": {
   "case_id": "case_17",
   "campaign_id": "campaign_16",
@@ -246,16 +246,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=8de7da7cdcbab178 chars=13923",
+   "input_summary": "prompt interpret-v3 sha256=3abaa483b87a830c chars=15985",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4281,
-   "output_tokens": 301,
+   "input_tokens": 4844,
+   "output_tokens": 308,
    "cache_hit": false,
-   "latency_ms": 15233,
-   "prompt_sha256": "8de7da7cdcbab1782baca6541c3b38c171a99940a07a7079475267cc4ce74f65"
+   "latency_ms": 1514,
+   "prompt_sha256": "3abaa483b87a830c578f2b84dd5887fdbb996fc5d147c2928897f080c0f98a29"
   },
   {
    "type": "optimizer",
@@ -401,16 +401,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=b677caf3bf173fa7 chars=19792",
+   "input_summary": "prompt compose-v3 sha256=e3b1395ddc293b5a chars=21613",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5838,
-   "output_tokens": 854,
+   "input_tokens": 6280,
+   "output_tokens": 175,
    "cache_hit": false,
-   "latency_ms": 8000,
-   "prompt_sha256": "b677caf3bf173fa7003c084e0712ed02cec85e6464afce13602c3e4788d8236d"
+   "latency_ms": 58703,
+   "prompt_sha256": "e3b1395ddc293b5ae841ef5f81a939211418a2a61203bd12d1d80766e3a9e5dc"
   },
   {
    "type": "validator",
@@ -737,7 +737,7 @@
    },
    {
     "source_id": "secondary-report_300",
-    "detail": "Parlour code rejection rate was 5 of 27 over 3 days (ad_72, Nashik)."
+    "detail": "Parlour code rejection rate was 5 of 27 over 3 days (ad_72, Parbhani)."
    },
    {
     "source_id": "outcome-report_544",
@@ -752,7 +752,7 @@
     "detail": "ad_74 in Parbhani is capped at $0."
    }
   ],
-  "rationale": "Ad ad_71 was funded $59 in Nashik and ad_73 was funded $69 in Parbhani based on meeting the secondary limit and staying within scope caps and total budget. Unallocated funds are $0.00. Pending verification results clearing the limit would change future allocations."
+  "rationale": "Allocated $128.0 total across Nashik ($59.0 for ad_71) and Parbhani ($69.0 for ad_73) meeting the budget limits and secondary metric constraints. Ads with location-specific copy such as ad_71 and ad_74 referencing Nashik have hard stops when shifted to other city slots due to mismatched address details on graphics. Transportable messaging requires removing precise local street addresses and naming."
  },
  "interpret_needs": {
   "creative_inspection": [

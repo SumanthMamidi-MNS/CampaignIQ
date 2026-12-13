@@ -24,12 +24,14 @@ from .pipeline_offline import build_row
 from .playback import ad_playback, pack_playback
 from .required_outputs import (
     derived_figures,
+    drop_proposed_tests,
     fallback_creative,
     fallback_test,
     missing_outputs,
     pick_element,
     required_outputs,
     target_ad,
+    zero_count_condition,
 )
 from .signals import WORD_NUMBERS, detect_required_outputs, parse_test_pricing
 from .tools import ToolContext, case_ad_ids, estimate_test_cost, pair_dict, scope_region
@@ -491,6 +493,17 @@ def _ensure_quote_ref(row: dict, test_cost: dict | None) -> None:
         row["evidence_refs"].append(ref)
 
 
+def _ensure_condition_ref(row: dict, cond: dict | None) -> None:
+    """Cite the outcome report that decides a stated "only if ... settled count of zero" condition."""
+    if not cond or not cond.get("report_id") or any(r["source_id"] == cond["report_id"] for r in row["evidence_refs"]):
+        return
+    if cond["status"] == "pending":
+        what = f"pending (settles {cond['settles_on']}), reported {cond['reported_on']}"
+    else:
+        what = f"settled count {cond['count']}, reported {cond['reported_on']}"
+    row["evidence_refs"].append({"source_id": cond["report_id"], "detail": f"Latest visible outcome report for {cond['ad_id']} ({cond['delivery_id']}): {what}."})
+
+
 # ---- the case plan -----------------------------------------------------------------------
 def plan_case(
     case_id: str,
@@ -563,14 +576,26 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
         input_summary=f"interpret needs: {clip(needs, 200)}",
         output_summary=f"required: {clip(required, 200)}; signals from the question: {clip(detect_required_outputs(req.question), 200)}",
     )
+    cond = zero_count_condition(store, req)
+    if cond:
+        required["proposed_test"] = cond["met"]  # the stated condition decides, not the interpret stage
+        stats["required_outputs"], stats["conditional_test"] = required, cond
+        trace.add(
+            "validator",
+            "conditional_test",
+            input_summary=f"follow-up test for {cond['ad_id']} only if the current cohort has a settled count of zero",
+            output_summary=clip(f"met={cond['met']} status={cond['status']} count={cond['count']} report={cond['report_id']}: {cond['note']}", 400),
+            source_ids=[cond["report_id"]] if cond["report_id"] else [],
+        )
     case_ads = set(case_ad_ids(store, req))
     campaign_ads = {a["ad_id"]: a for a in store.ads_for_campaign(req.campaign_id)}
     want = [a for a in (needs.get("creative_inspection") or []) if isinstance(a, str) and (a in campaign_ads)]
     funded_ads = list(dict.fromkeys(a["ad_id"] for a in result.allocations))
-    creative_ads = list(dict.fromkeys(want + funded_ads))[:MAX_CREATIVE_ADS]
+    cond_ad = [cond["ad_id"]] if cond and cond["met"] else []
+    creative_ads = list(dict.fromkeys(want + funded_ads + cond_ad))[:MAX_CREATIVE_ADS]
     creatives = [ctx.call("get_creative", ad_id=a) for a in creative_ads]
     need_segments = needs.get("propose_test") or needs.get("new_creative_brief") or required["proposed_test"] or required["creative_recommendation"]
-    seg_ads = [a for a in want if a in case_ads] + (funded_ads if need_segments else [])
+    seg_ads = [a for a in want if a in case_ads] + (funded_ads if need_segments else []) + cond_ad
     segments = []
     for a in dict.fromkeys(seg_ads):
         segments.extend(ctx.call("get_video_segments", ad_id=a))
@@ -583,12 +608,16 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
     if test_cost and test_cost.get("source_id") and not required["proposed_test"]:
         required["proposed_test"] = True  # a signed test quote in the records means a test is being priced
         stats["required_outputs"] = required
+    if cond:
+        required["proposed_test"] = cond["met"]
+        stats["required_outputs"] = required
     if test_cost:
         trace.add("tool", "estimate_test_cost", input_summary=clip(out.get("test_pricing"), 200), output_summary=clip(test_cost, 300))
 
     # 5. compose
     base_row = row
     _ensure_quote_ref(base_row, test_cost)
+    _ensure_condition_ref(base_row, cond)
     playback = ad_playback(store, req, ctx.catalog_path)
     shown_ads = case_ads | set(creative_ads) | {a["ad_id"] for t in ab for a in t["arms"]}
     played_windows = {a: pack_playback(playback[a]) for a in sorted(shown_ads) if a in playback}
@@ -598,6 +627,8 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
         ctx, pairs, result, base_row, ab, [_trim_creative(c) for c in creatives], segments, peers, test_cost, applied, out, required, figures,
         played_windows,
     )
+    if cond:
+        cpack["conditional_test"] = {k: v for k, v in cond.items() if v is not None and k != "applies"}
     cpack_json = dumps(cpack)
     allowed = numbers(cpack_json) | numbers(req.question)
     raw = _llm_stage(trace, llm, "compose", compose, cpack_json, COMPOSE_SCHEMA, 4500)
@@ -632,6 +663,15 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
     funded_by_amount = list(dict.fromkeys(a["ad_id"] for a in sorted(result.allocations, key=lambda x: -x["amount"])))
     order = funded_by_amount + [a for a in sorted(case_ads) if a not in funded_by_amount]
     ads = {a: store.ad(a) for a in order}
+    if cond and cond["met"]:
+        ads.setdefault(cond["ad_id"], store.ad(cond["ad_id"]))
+
+    def enforce_condition() -> None:
+        """A stated "only if" condition that is not met means no proposed test is output."""
+        if cond and not cond["met"]:
+            n = drop_proposed_tests(row)
+            if n:
+                trace.add("validator", "conditional_test_strip", output_summary=f"removed {n} proposed test(s): {clip(cond['note'], 240)}")
 
     def fill_required(allow_llm: bool) -> None:
         """One targeted re-prompt for missing required items, then deterministic fallbacks. All recorded."""
@@ -657,7 +697,7 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
             trace.add("validator", "required_outputs_after_reprompt", output_summary=f"still missing: {miss}")
         target, _ = target_ad(order, segments, pick_element(req.question))
         if "proposed_test" in miss:
-            entry, target = fallback_test(req, req.question, order, segments, ads, test_cost)
+            entry, target = fallback_test(req, req.question, cond_ad or order, segments, ads, test_cost)
             if entry:
                 row["comparisons"].append(entry)
                 trace.add("fallback", "required_proposed_test", output_summary=clip(entry, 400))
@@ -674,7 +714,9 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
             trace.add("fallback", "required_outputs_unmet", output_summary=f"could not build: {still}")
 
     fill_required(allow_llm=True)
+    enforce_condition()
     _ensure_quote_ref(row, test_cost)
+    _ensure_condition_ref(row, cond)
 
     # 6. validate (+ one repair, then offline fallback for the failing fields)
     final_issues = validate_row(store, req, row)
@@ -697,7 +739,9 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
             trace.add("fallback", "drop_overrides", output_summary=clip(final_issues, 300))
             row = build_row(store, req)[0]
             final_issues = validate_row(store, req, row)
+    enforce_condition()
     _ensure_quote_ref(row, test_cost)
+    _ensure_condition_ref(row, cond)
     final_issues = validate_row(store, req, row)
     stats["required_outputs_missing"] = missing_outputs(row, required)
     stats["validator_issues"] = final_issues

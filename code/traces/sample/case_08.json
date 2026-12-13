@@ -1,8 +1,8 @@
 {
  "case_id": "case_08",
- "run_id": "run-20261212T163148Z",
- "started_at": "2026-12-12T16:31:54+00:00",
- "finished_at": "2026-12-12T16:32:22+00:00",
+ "run_id": "run-20261213T082008Z",
+ "started_at": "2026-12-13T08:20:09+00:00",
+ "finished_at": "2026-12-13T08:20:28+00:00",
  "request": {
   "case_id": "case_08",
   "campaign_id": "campaign_07",
@@ -282,16 +282,16 @@
   {
    "type": "llm",
    "name": "interpret",
-   "input_summary": "prompt interpret-v2 sha256=5460d6dd15adb135 chars=14927",
+   "input_summary": "prompt interpret-v3 sha256=04f52bc1ea12cb20 chars=17461",
    "output_summary": "overrides, needs, test_pricing, question_intent, notes",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4480,
-   "output_tokens": 353,
+   "input_tokens": 5283,
+   "output_tokens": 289,
    "cache_hit": false,
-   "latency_ms": 5453,
-   "prompt_sha256": "5460d6dd15adb135c78862c9a90fce36eb7c03bbda6b5aba616563a9ecd04f7a"
+   "latency_ms": 18312,
+   "prompt_sha256": "04f52bc1ea12cb205066402d88bf7927277a07cad1c4e916450671eeaf104124"
   },
   {
    "type": "optimizer",
@@ -339,16 +339,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v2 sha256=4f162d1a90aa2f59 chars=21987",
+   "input_summary": "prompt compose-v3 sha256=c3d0aa70484bb139 chars=24648",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 6292,
-   "output_tokens": 202,
+   "input_tokens": 7073,
+   "output_tokens": 285,
    "cache_hit": false,
-   "latency_ms": 22594,
-   "prompt_sha256": "4f162d1a90aa2f593f2c8171112c34a92397ac136fda29233c0897c239d997e9"
+   "latency_ms": 1358,
+   "prompt_sha256": "c3d0aa70484bb1398189bc8672a0f809c60a2a3f0b59acfe3437cfa0e5b75f39"
   },
   {
    "type": "validator",
@@ -741,7 +741,7 @@
     "detail": "Compatible case return rate was 5 of 25 over 7 days (ad_35, Mumbai)."
    }
   ],
-  "rationale": "The funded variant for Mumbai is ad_36 on scope_119 with an allocation of $82.00, achieving 15 qualifying outcomes and a compatible case return rate of 6.25% (1 of 16), which meets the limit of <= 9%. Adding one additional return to the same cohort would increase the return rate to 12.5% (2 of 16), causing it to miss the 9% limit and blocking release approval. Unused dollars of $49.00 sit in unallocated budget today due to scope caps."
+  "rationale": "Ad_36 in Mumbai is funded at $82.00, meeting the secondary limit of <= 9.0% with a 6.25% return rate (1 of 16). Adding one additional return brings the rate to 12.5% (2 of 16), which misses the limit and would fail release approval. Unused dollars of $49.00 sit in unallocated funds due to scope caps and failing secondary metrics on alternative variants."
  },
  "interpret_needs": {
   "creative_inspection": [],

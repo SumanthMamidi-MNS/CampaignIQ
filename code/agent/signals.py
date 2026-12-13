@@ -238,6 +238,20 @@ def parse_test_pricing(question: str, records=None, as_of: str | None = None) ->
     }
 
 
+_ZERO_COUNT = re.compile(r"\bsettled\s+(?:outcome\s+)?count\s+(?:of|is|equals?|=)?\s*(?:zero|0)\b", re.I)
+_AD_ID = re.compile(r"\bad_\d+\b")
+
+
+def parse_zero_count_condition(question: str) -> str | None:
+    """Ad id of a "follow-up test for ad_X only if the current cohort has a settled count of zero" sentence."""
+    for sentence in re.split(r"(?<=[.?!])\s+", question or ""):
+        if re.search(r"\bonly if\b", sentence, re.I) and _ZERO_COUNT.search(sentence) and re.search(r"\btests?\b", sentence, re.I):
+            m = _AD_ID.search(sentence)
+            if m:
+                return m.group(0)
+    return None
+
+
 def detect_required_outputs(question: str) -> dict[str, bool]:
     """Which output kinds the question explicitly asks for."""
     q = _NOT_STRESS.sub(" ", question or "")
