@@ -80,7 +80,7 @@ FAKE_KEYS = [
     "gsk_" + "b" * 30,
     "xai-" + "c" * 30,
     "AQ." + "d" * 30,
-    "GEMINI_API_KEY=realsecretvalue123",
+    "GEMINI_API_KEY" + "=realsecretvalue123",  # split: fixture, not a key
 ]
 
 
@@ -95,7 +95,8 @@ def test_secret_detected_and_redacted(key):
 
 
 def test_placeholders_not_flagged():
-    assert ps.find_secrets("GEMINI_API_KEY=your-gemini-api-key\nGEMINI_API_KEY=\nGEMINI_API_KEY=<key>") == 0
+    K = "GEMINI_API_KEY"  # built at runtime so the source has no key-shaped literal
+    assert ps.find_secrets(f"{K}=your-gemini-api-key\n{K}=\n{K}=<key>") == 0
 
 
 def test_literal_redaction(tmp_path):
