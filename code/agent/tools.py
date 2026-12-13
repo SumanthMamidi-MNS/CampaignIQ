@@ -14,6 +14,7 @@ from datetime import date, timedelta
 from math import ceil
 from pathlib import Path
 
+from .ab_validity import classify_comparison
 from .creative import describe_ad
 from .data import DataStore, Request
 from .metrics import PairMetrics, all_pair_metrics, pool_deliveries, round2
@@ -189,6 +190,8 @@ def get_ab_tests(ctx: ToolContext, comparison_id: str | None = None) -> list[dic
         if not store.comparison_visible(cid, req.as_of):
             continue
         rows = store.ab_comparison(cid)
+        cls = classify_comparison(store, cid)
+        excluded = {e["delivery_id"]: e for e in cls["excluded"]}
         arms: dict[str, list[dict]] = {}
         for r in rows:
             arms.setdefault(r["arm_id"], []).append(r)
@@ -208,10 +211,28 @@ def get_ab_tests(ctx: ToolContext, comparison_id: str | None = None) -> list[dic
                     "held_fixed": first["held_fixed"],
                 }
             )
+            if excluded:
+                arm_out[-1]["pooled_metrics_note"] = "pooled over ALL deliveries of the arm, including any non-randomized refill"
+                arm_out[-1]["excluded_deliveries"] = [
+                    {"delivery_id": d["delivery_id"], "reason": excluded[d["delivery_id"]]["reason"]}
+                    for d in dels
+                    if d["delivery_id"] in excluded
+                ]
+                ok = [d for d in dels if d["delivery_id"] not in excluded]
+                if ok:
+                    rpm = pool_deliveries(store, req, ok[0]["ad_id"], ok[0]["scope_id"], ok)
+                    arm_out[-1]["randomized_only"] = pair_dict(store, req, rpm)
             viewed = arm_viewed(store, req, dels[0]["ad_id"], [d["delivery_id"] for d in dels], ctx.catalog_path)
             if viewed:
                 arm_out[-1]["what_viewers_saw"] = viewed
         test = {"comparison_id": cid, "reported_on": max(r["reported_on"] for r in rows), "arms": arm_out}
+        if excluded:
+            test["assignment_issue"] = {
+                "summary": cls["summary"],
+                "main_scope": cls["main_scope"],
+                "excluded_delivery_ids": sorted(excluded),
+                "compare": "use each arm's randomized_only metrics; do not credit the changed element from the pooled lift",
+            }
         note = viewers_saw_note([a.get("what_viewers_saw") for a in arm_out])
         if note:
             test["viewers_saw_note"] = note
@@ -397,7 +418,7 @@ TOOLS: dict[str, Tool] = {
         "Pooled per (ad, scope) spend, qualifying outcomes, cost, secondary rate with counts, statuses and limit check.",
     ),
     "get_ad_limits": Tool(get_ad_limits, "Visible ad spend limits per scope and ad, with limit history and future_effective flag."),
-    "get_ab_tests": Tool(get_ab_tests, "Completed comparisons visible at the cutoff: both arms, pooled metrics, changed and fixed elements."),
+    "get_ab_tests": Tool(get_ab_tests, "Completed comparisons visible at the cutoff: both arms, pooled metrics, randomized-only metrics and excluded refill deliveries, changed and fixed elements."),
     "get_video_segments": Tool(get_video_segments, "Video segment engagement (drop-off %, CTA clicks) with mm:ss timestamps."),
     "get_creative": Tool(get_creative, "Ad copy, CTA and catalogued image/video description for an ad."),
     "get_peer_benchmarks": Tool(get_peer_benchmarks, "Peer ads with delivery and outcome metrics, flagged where not comparable."),

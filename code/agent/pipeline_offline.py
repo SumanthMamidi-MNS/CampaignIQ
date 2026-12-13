@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from .ab_validity import classify_comparison, exclusion_sentence
 from .data import DataStore, Request
 from .metrics import PairMetrics, all_pair_metrics, pool_deliveries
 from .optimizer import AllocationResult, Overrides, allocate
@@ -89,6 +90,26 @@ def _arm_summary(req: Request, arm: str, pm: PairMetrics, store: DataStore) -> s
     return f"{head}; {sec}."
 
 
+def _randomized_verdict(req: Request, clean: dict[str, PairMetrics]) -> str:
+    """What the clean (randomized) blocks show, with no new figures; credit stays unproven either way."""
+    if len(clean) == 2:
+        (ca, a), (cb, b) = sorted(clean.items())
+        va = a.primary_value(req.objective, req.outcome_value_usd, req.incentive_cost_usd)
+        vb = b.primary_value(req.objective, req.outcome_value_usd, req.incentive_cost_usd)
+        if va is not None and vb is not None:
+            better = vb < va if req.objective == "cost_per_outcome" else vb > va
+            if better:
+                return (
+                    f"On the randomized blocks alone {cb} is ahead of {ca}, but one clean block per arm is not enough to credit the "
+                    "changed element or promote it; rerun with random assignment from the original assignment roster."
+                )
+            return (
+                f"On the randomized blocks alone {cb} is not ahead of {ca}, so no lift shows; do not credit the changed "
+                "element or promote it, and rerun with random assignment from the original assignment roster (no audience expansion)."
+            )
+    return "The randomized blocks do not support crediting the changed element; rerun with random assignment from the original assignment roster."
+
+
 def analyzed_comparisons(store: DataStore, req: Request) -> tuple[list[dict], list[PairMetrics]]:
     scope_ids = {s["scope_id"] for s in store.scopes_for_case(req.case_id)}
     out: list[dict] = []
@@ -97,11 +118,13 @@ def analyzed_comparisons(store: DataStore, req: Request) -> tuple[list[dict], li
         if not store.comparison_visible(comp_id, req.as_of):
             continue
         rows = store.ab_comparison(comp_id)
+        cls = classify_comparison(store, comp_id)
+        bad = {e["delivery_id"] for e in cls["excluded"]}
         arms: dict[str, list[dict]] = {}
         for r in rows:
             arms.setdefault(r["arm_id"], []).append(r)
         arm_ids = sorted(arms)
-        summaries, pending = [], []
+        summaries, pending, clean = [], [], {}
         for arm in arm_ids:
             dels = [
                 store.deliveries[r["delivery_id"]] for r in arms[arm] if r["delivery_id"] in store.deliveries
@@ -112,6 +135,12 @@ def analyzed_comparisons(store: DataStore, req: Request) -> tuple[list[dict], li
             sid = dels[0]["scope_id"]
             pm = pool_deliveries(store, req, ad, sid, dels)
             arm_pools.append(pm)
+            if bad:  # report the randomized blocks only; the pooled arm would include the refill
+                ok = [d for d in dels if d["delivery_id"] not in bad]
+                if not ok:
+                    continue
+                pm = pool_deliveries(store, req, ok[0]["ad_id"], ok[0]["scope_id"], ok)
+                clean[arm] = pm
             summaries.append(_arm_summary(req, arm, pm, store))
             if pm.primary_status != "confirmed" or pm.secondary_status != "confirmed":
                 pending.append(arm)
@@ -122,6 +151,8 @@ def analyzed_comparisons(store: DataStore, req: Request) -> tuple[list[dict], li
         )
         held_text = rows[-1]["held_fixed"]
         finding = " ".join(summaries)
+        if bad:
+            finding = "Randomized blocks only: " + finding + " " + exclusion_sentence(cls) + " " + _randomized_verdict(req, clean)
         if pending:
             finding += f" Pending or unavailable results: {', '.join(pending)}."
         out.append(

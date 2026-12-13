@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import re
 
+from .ab_validity import MENTION_RE, classify_comparison, exclusion_sentence
 from .data import DataStore, Request
 from .overrides import check_source
 from .pipeline_offline import is_instruction
@@ -207,6 +208,11 @@ def merge_compose(
             arm_ads = comparison_ads(store, c.get("comparison_id"))
             finding = ts_sentences("comparisons.finding", finding, arm_ads, c.get("comparison_id"))
             if finding:
+                cls = classify_comparison(store, c.get("comparison_id"))
+                if cls["excluded"] and not (
+                    any(e["delivery_id"] in finding for e in cls["excluded"]) or MENTION_RE.search(finding)
+                ):
+                    finding = f"{finding} {exclusion_sentence(cls)}"  # the finding must name the excluded refill
                 base["finding"] = finding
             for key in ("varied", "held_fixed"):
                 items = no_instructions([i for i in (_str_list(c.get(key)) or []) if not ungrounded(i, allowed_numbers)])

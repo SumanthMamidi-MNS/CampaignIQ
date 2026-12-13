@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 
 from .data import Request
+from .pipeline_offline import varied_items
 from .signals import detect_required_outputs, parse_zero_count_condition
 
 _ELEMENT_WORDS = [
@@ -239,6 +240,36 @@ def fallback_test(
     elif element in ("copy", "cta", "image"):
         held.insert(0, "video" if has_video else "creative media")
     return proposed_entry(arms, [varied], held, default_decision_rule(req), test_cost), ad_id
+
+
+ROSTER_HELD = "random assignment from the original assignment roster (no audience expansion)"
+
+
+def fallback_assignment_test(req: Request, ab_test: dict, test_cost: dict | None) -> dict | None:
+    """Clean rerun of a comparison whose treatment arm was contaminated by a non-randomized refill.
+
+    Varies the same element the original test changed, with randomized roster assignment and no audience expansion.
+    """
+    arms = sorted(ab_test["arms"], key=lambda a: a["arm_id"])
+    if len(arms) < 2:
+        return None
+    ctrl, treat = arms[0], arms[1]
+    varied = varied_items(treat.get("changed_element") or "")[0]
+    held = [ROSTER_HELD, "audience", "placement", "offer", "spend per arm"]
+    entry = proposed_entry(
+        [f"Control {ctrl['ad_id']} (current)", f"Treatment {treat['ad_id']} with the tested change"],
+        [varied],
+        held,
+        default_decision_rule(req),
+        test_cost,
+    )
+    return entry
+
+
+def ensure_roster_assignment(entry: dict) -> None:
+    """A rerun proposed because of an assignment problem always states the random roster assignment."""
+    held = [h for h in (entry.get("held_fixed") or []) if not re.search(r"roster|audience expansion", h, re.I)]
+    entry["held_fixed"] = [ROSTER_HELD, *held]
 
 
 def fallback_creative(

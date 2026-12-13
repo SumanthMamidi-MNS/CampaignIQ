@@ -14,6 +14,7 @@ from datetime import date
 from fractions import Fraction
 from pathlib import Path
 
+from .ab_validity import asks_about_assignment
 from .compose_merge import default_detail, keep_valid, merge_compose, numbers
 from .data import DataStore, Request
 from .llm import LLMConfigError, LLMError
@@ -25,6 +26,8 @@ from .playback import ad_playback, pack_playback
 from .required_outputs import (
     derived_figures,
     drop_proposed_tests,
+    ensure_roster_assignment,
+    fallback_assignment_test,
     fallback_creative,
     fallback_test,
     missing_outputs,
@@ -237,7 +240,9 @@ def _metric_extras(pm: PairMetrics, req: Request, value_per_unit: float | None) 
 def _arm_deltas(ab: list[dict]) -> dict[str, dict]:
     out = {}
     for t in ab:
-        arms = [a for a in t["arms"] if a["primary_status"] == "confirmed"]
+        flagged = bool(t.get("assignment_issue"))  # randomized blocks only; never the pooled arm with the refill
+        arms = [{**((a.get("randomized_only") if flagged else a) or {"primary_status": None}), "arm_id": a["arm_id"]} for a in t["arms"]]
+        arms = [a for a in arms if a["primary_status"] == "confirmed"]
         if len(arms) == 2 and all(a["qualifying_outcomes"] for a in arms):
             a, b = arms
             d = {
@@ -247,6 +252,8 @@ def _arm_deltas(ab: list[dict]) -> dict[str, dict]:
             if a["cost_per_outcome"] is not None and b["cost_per_outcome"] is not None:
                 d["cost_per_outcome_difference_b_minus_a"] = round(b["cost_per_outcome"] - a["cost_per_outcome"], 2)
             out[t["comparison_id"]] = {"arm_a": a["arm_id"], "arm_b": b["arm_id"], **d}
+            if flagged:
+                out[t["comparison_id"]]["basis"] = "randomized blocks only"
     return out
 
 
@@ -587,6 +594,18 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
             output_summary=clip(f"met={cond['met']} status={cond['status']} count={cond['count']} report={cond['report_id']}: {cond['note']}", 400),
             source_ids=[cond["report_id"]] if cond["report_id"] else [],
         )
+    issue_tests = [t for t in ab if t.get("assignment_issue")]
+    assign_test = bool(issue_tests) and asks_about_assignment(req.question)
+    if assign_test:
+        required["proposed_test"] = True  # a contaminated arm: the clean rerun is part of the answer
+        stats["required_outputs"], stats["assignment_issue"] = required, [t["assignment_issue"] for t in issue_tests]
+        trace.add(
+            "validator",
+            "assignment_issue",
+            input_summary=f"non-randomized delivery in {', '.join(t['comparison_id'] for t in issue_tests)}",
+            output_summary=clip(issue_tests[0]["assignment_issue"]["summary"], 300) + " Rerun with random roster assignment is required.",
+            source_ids=[t["comparison_id"] for t in issue_tests] + [i for t in issue_tests for i in t["assignment_issue"]["excluded_delivery_ids"]],
+        )
     case_ads = set(case_ad_ids(store, req))
     campaign_ads = {a["ad_id"]: a for a in store.ads_for_campaign(req.campaign_id)}
     want = [a for a in (needs.get("creative_inspection") or []) if isinstance(a, str) and (a in campaign_ads)]
@@ -698,6 +717,8 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
         target, _ = target_ad(order, segments, pick_element(req.question))
         if "proposed_test" in miss:
             entry, target = fallback_test(req, req.question, cond_ad or order, segments, ads, test_cost)
+            if assign_test:
+                entry = fallback_assignment_test(req, issue_tests[0], test_cost) or entry
             if entry:
                 row["comparisons"].append(entry)
                 trace.add("fallback", "required_proposed_test", output_summary=clip(entry, 400))
@@ -714,6 +735,10 @@ def _plan(ctx: ToolContext, llm, trace: CaseTrace) -> dict:
             trace.add("fallback", "required_outputs_unmet", output_summary=f"could not build: {still}")
 
     fill_required(allow_llm=True)
+    if assign_test:
+        for c in row["comparisons"]:
+            if c.get("status") == "proposed":
+                ensure_roster_assignment(c)
     enforce_condition()
     _ensure_quote_ref(row, test_cost)
     _ensure_condition_ref(row, cond)
