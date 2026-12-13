@@ -104,6 +104,7 @@ output row ◄─ VALIDATE/REPAIR ◄─ COMPOSE (Gemini) ◄─ tools (A/B, seg
 | `GROQ_API_KEY` / `GROQ_MODEL` | — / `openai/gpt-oss-120b,qwen/qwen3.8-27b` | optional text-only fallback pool |
 | `GEMINI_RPM`, `GROQ_RPM` | 8 / 25 | client-side rate limits (free tier) |
 | `LLM_MAX_RETRIES` | 6 | backoff retries on 429/5xx, honouring Retry-After |
+| `CAMPAIGNIQ_DATASET_DIR` | `<repo>/dataset` | dataset location (environment variable), e.g. when `code.zip` is extracted outside the repository |
 
 Responses are cached in `code/.cache/llm_cache.sqlite`, keyed by a content hash, so reruns cost 0 tokens. Each model has its own rate limiter. A model whose daily quota is exhausted is skipped for the rest of the run, and the next model in the pool takes over.
 

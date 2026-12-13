@@ -22,11 +22,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from .config import CODE_DIR, REPO_ROOT
+from .config import CODE_DIR, DATASET_DIR
 from .llm import LLMClient, LLMConfigError, LLMError
 
 CATALOG_PATH = CODE_DIR / "artifacts" / "creative_catalog.json"
-DATASET_DIR = REPO_ROOT / "dataset"
 CATALOG_VERSION = 1
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 VIDEO_EXT = {".mp4", ".mov", ".webm", ".m4v"}

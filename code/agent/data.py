@@ -13,8 +13,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DATASET = REPO_ROOT / "dataset"
+from .config import DATASET_DIR, REPO_ROOT  # noqa: F401 - REPO_ROOT is re-exported for callers
+
+DEFAULT_DATASET = DATASET_DIR
 
 _BRIEF_ID_RE = re.compile(r"Campaign ID\W*`(campaign_\d+)`")
 

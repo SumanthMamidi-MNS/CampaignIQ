@@ -10,6 +10,9 @@ from dotenv import load_dotenv
 
 CODE_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = CODE_DIR.parent
+# The challenge inputs. Override with the CAMPAIGNIQ_DATASET_DIR environment variable when code/ is
+# extracted outside the repository checkout (e.g. from code.zip next to a separate dataset/ folder).
+DATASET_DIR = Path(os.environ.get("CAMPAIGNIQ_DATASET_DIR") or REPO_ROOT / "dataset").resolve()
 
 
 def _load_env() -> None:

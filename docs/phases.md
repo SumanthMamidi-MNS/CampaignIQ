@@ -25,7 +25,7 @@ Living plan, focused on completion. Results are announced 2026-12-15.
 
 ## Phase 5 — Full run, packaging and docs ✅ (2026-12-13)
 - Full 500-case LLM run, then `start.bat`, the solution README, `code.zip`, `output.csv` and `chat_transcript.zip` (`log.txt` + `agent-trace.zip`).
-- **Success:** every SUBMISSION.md check passes. Upload only with explicit user approval.
+- **Success:** every docs/challenge/SUBMISSION.md check passes. Upload only with explicit user approval.
 
 ## Remaining / next
 - Final (2026-12-13): evaluator 499 PASS / 1 WARN (reviewed false positive) / 0 FAIL on 500 cases. Samples: 37/37 allocations, 270/270 metrics, 7/7 tests, 7/7 creatives, 0/30 unrequested. 147 tests pass, ruff clean.

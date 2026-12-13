@@ -38,7 +38,7 @@ Read the generated file to check the following:
 
 - The header matches the one in the [output contract](problem_statement.md#required-output) exactly. The kickoff pack's blank template is for reference.
 - There is one data record per scored request, excluding the header. Count parsed CSV records and match every `case_id` against the scored request file.
-- Each record contains the required fields in the [output contract](problem_statement.md#required-output). Each `_json` cell is an array of objects. See the [JSON field guide](dataset/output_json.md).
+- Each record contains the required fields in the [output contract](problem_statement.md#required-output). Each `_json` cell is an array of objects. See the [JSON field guide](../../dataset/output_json.md).
 - The file uses UTF-8, LF line endings, and compact, single-line JSON in populated JSON cells. Pending counts use JSON `null`. Confirmed zero counts use numeric `0`.
 
 ## Chat transcript ZIP
@@ -53,7 +53,7 @@ chat_transcript.zip
 
 ### Development transcript
 
-Create `log.txt` beside `AGENTS.md` when development starts. Append the real conversation as work happens. Include requests, assistant responses, relevant visible tool calls and their outcomes, and corrections. Mark summaries, omissions, and redactions. See [AGENTS.md](AGENTS.md#development-transcript) for the per-turn format.
+Create `log.txt` beside `AGENTS.md` when development starts. Append the real conversation as work happens. Include requests, assistant responses, relevant visible tool calls and their outcomes, and corrections. Mark summaries, omissions, and redactions. See [AGENTS.md](../../AGENTS.md#development-transcript) for the per-turn format.
 
 If you developed without a coding assistant, say so in `log.txt` and include a representative interaction with your campaign agent.
 

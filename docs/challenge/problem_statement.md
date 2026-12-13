@@ -51,19 +51,19 @@ When a request asks for a new creative, give the client a brief they could use t
 
 | File | Contents |
 | --- | --- |
-| [`marketing_requests.csv`](dataset/marketing_requests.csv) | 500 scored marketing requests |
-| [`sample_marketing_requests.csv`](dataset/sample_marketing_requests.csv) | 37 sample marketing requests |
-| [`sample_output.csv`](dataset/sample_output.csv) | One worked plan per sample question, using the `output.csv` columns |
-| [`output.csv`](dataset/output.csv) | Submission header |
-| [Campaign briefs](dataset/campaign_briefs/) | Campaign goal, target audience, qualifying outcome, budget and deadline |
-| [`case_scopes.sqlite`](dataset/case_scopes.sqlite) | Client and peer markets, audiences, and placements. Client scopes carry eligibility and spend limits. |
-| [`ad_limits.sqlite`](dataset/ad_limits.sqlite) | Ad-specific spend or fulfillment limits |
-| [`ads.sqlite`](dataset/ads.sqlite) and [`media/`](dataset/media/) | Client and competitor creatives, with the relevant client campaign ID and media paths |
-| [`delivery_report.sqlite`](dataset/delivery_report.sqlite) | Client and peer ad IDs, impressions, engagement, and spend by delivery segment |
-| [`outcome_reports.sqlite`](dataset/outcome_reports.sqlite) | Client and peer funnel and outcome snapshots, publication dates, and measurement definitions |
-| [`secondary_reports.sqlite`](dataset/secondary_reports.sqlite) | Client and peer secondary metrics with underlying counts and review windows |
-| [`ab_tests.sqlite`](dataset/ab_tests.sqlite) | Completed comparison designs and the delivery records assigned to each arm |
-| [`video_segment_metrics.sqlite`](dataset/video_segment_metrics.sqlite) | Timestamp ranges and engagement counts for selected video deliveries |
+| [`marketing_requests.csv`](../../dataset/marketing_requests.csv) | 500 scored marketing requests |
+| [`sample_marketing_requests.csv`](../../dataset/sample_marketing_requests.csv) | 37 sample marketing requests |
+| [`sample_output.csv`](../../dataset/sample_output.csv) | One worked plan per sample question, using the `output.csv` columns |
+| [`output.csv`](../../dataset/output.csv) | Submission header |
+| [Campaign briefs](../../dataset/campaign_briefs/) | Campaign goal, target audience, qualifying outcome, budget and deadline |
+| [`case_scopes.sqlite`](../../dataset/case_scopes.sqlite) | Client and peer markets, audiences, and placements. Client scopes carry eligibility and spend limits. |
+| [`ad_limits.sqlite`](../../dataset/ad_limits.sqlite) | Ad-specific spend or fulfillment limits |
+| [`ads.sqlite`](../../dataset/ads.sqlite) and [`media/`](../../dataset/media/) | Client and competitor creatives, with the relevant client campaign ID and media paths |
+| [`delivery_report.sqlite`](../../dataset/delivery_report.sqlite) | Client and peer ad IDs, impressions, engagement, and spend by delivery segment |
+| [`outcome_reports.sqlite`](../../dataset/outcome_reports.sqlite) | Client and peer funnel and outcome snapshots, publication dates, and measurement definitions |
+| [`secondary_reports.sqlite`](../../dataset/secondary_reports.sqlite) | Client and peer secondary metrics with underlying counts and review windows |
+| [`ab_tests.sqlite`](../../dataset/ab_tests.sqlite) | Completed comparison designs and the delivery records assigned to each arm |
+| [`video_segment_metrics.sqlite`](../../dataset/video_segment_metrics.sqlite) | Timestamp ranges and engagement counts for selected video deliveries |
 
 
 ## Input
@@ -85,7 +85,7 @@ Write one plan per row in `marketing_requests.csv`. Use `case_id` to find the ca
 | `evidence_refs_json` | Source IDs for the reports, comparisons, or creatives used, with a note on what each source supports. |
 | `rationale` | A brief explanation of how the plan fits the client's goal, budget, and secondary metric limit. |
 
-Write each `_json` cell as an array of objects. Use `[]` when there are no entries. Add forecasts, uncertainty bounds, or test feasibility fields when the request calls for them. The [JSON field guide](dataset/output_json.md) gives one example per column.
+Write each `_json` cell as an array of objects. Use `[]` when there are no entries. Add forecasts, uncertainty bounds, or test feasibility fields when the request calls for them. The [JSON field guide](../../dataset/output_json.md) gives one example per column.
 
 ### `evaluation.md` inside `code.zip`
 
