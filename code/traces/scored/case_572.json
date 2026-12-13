@@ -1,0 +1,481 @@
+{
+ "case_id": "case_572",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:12:04+00:00",
+ "finished_at": "2026-12-13T08:13:04+00:00",
+ "request": {
+  "case_id": "case_572",
+  "campaign_id": "campaign_28",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use first sandbox publish walkthrough copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-27",
+  "decision_deadline": "2026-08-30",
+  "budget_usd": 120.0,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_572"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_131",
+    "scope_1337",
+    "delivery_2315",
+    "outcome-report_4863",
+    "secondary-report_2332",
+    "ad_132",
+    "delivery_2316",
+    "outcome-report_4865",
+    "secondary-report_2333",
+    "ad_134",
+    "scope_1338",
+    "delivery_2317",
+    "outcome-report_4867",
+    "secondary-report_2334"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1337"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1337",
+    "scope_1338"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_131\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_131"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_132\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_132"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_134\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_134"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=a958173fc576fb48 chars=11204",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3169,
+   "output_tokens": 376,
+   "cache_hit": false,
+   "latency_ms": 58734,
+   "prompt_sha256": "a958173fc576fb48fffd0fcb64d2696180f7b2a7f8cb4bdc0f705ee42375a40b"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_132\", \"reason\": \"Placement approval requires the shipped creative to use first sandbox publish walkthrough copy.\", \"source_id\": \"case_572\"}], \"allowed_ads\": {\"ads\": [\"ad_…",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1337"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_131\", \"ad_132\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_131\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_131"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_132\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_132"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_131\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_132\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=81c9db10f5ff0a07 chars=13969",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3723,
+   "output_tokens": 329,
+   "cache_hit": false,
+   "latency_ms": 1609,
+   "prompt_sha256": "81c9db10f5ff0a0718d9a32836ab83948e00c8d49950e9c381144504d138f37f"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   {
+    "id": "ad_132",
+    "reason": "Placement approval requires the shipped creative to use first sandbox publish walkthrough copy.",
+    "source_id": "case_572"
+   }
+  ],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_131"
+  ],
+  "allowed_ads_reason": "Placement approval requires the shipped creative to use first sandbox publish walkthrough copy (ad_131 copy mentions draft to published).",
+  "allowed_ads_source_id": "case_572",
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_132",
+    "reason": "Placement approval requires the shipped creative to use first sandbox publish walkthrough copy.",
+    "source_id": "case_572"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_131"
+   ],
+   "reason": "Placement approval requires the shipped creative to use first sandbox publish walkthrough copy (ad_131 copy mentions draft to published).",
+   "source_id": "case_572"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_572",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1337"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1337"
+    },
+    "spend_usd": 457.8,
+    "qualifying_outcomes": 54,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.48,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "numerator": 24,
+     "denominator": 306,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1337"
+    },
+    "spend_usd": 457.8,
+    "qualifying_outcomes": 54,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.48,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 6.35,
+     "numerator": 24,
+     "denominator": 378,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_131",
+    "element": "ad_copy",
+    "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+    "proposed_change": "Keep visible the copy mentioning the first sandbox publish walkthrough ('New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.')",
+    "reason": "Placement approval requires the shipped creative to use first sandbox publish walkthrough copy.",
+    "source_id": "case_572"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_572",
+    "detail": "Placement approval requires first sandbox publish walkthrough copy."
+   },
+   {
+    "source_id": "scope_1337",
+    "detail": "Eligible placement in Texas with a spend cap of $120."
+   },
+   {
+    "source_id": "outcome-report_4863",
+    "detail": "Texas qualifying outcome report for ad_131 showing 54 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2332",
+    "detail": "First sandbox publish failure rate for ad_131."
+   },
+   {
+    "source_id": "delivery_2315",
+    "detail": "ad_131 ran in Texas on 2025-10-29. $457.80 spent, 35,707 impressions, 1,206 clicks."
+   },
+   {
+    "source_id": "outcome-report_4865",
+    "detail": "Texas qualifying outcome report for ad_132: 54 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2333",
+    "detail": "First sandbox publish failure rate was 24 of 378 over 3 days (ad_132, Texas)."
+   }
+  ],
+  "rationale": "Ad_131 is funded at $120.00 under scope_1337 because it meets placement approval requirements by using the required first sandbox publish walkthrough copy, whereas ad_132 is excluded. The budget is fully allocated, and remaining funds require raised caps to change."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_131",
+   "ad_132"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

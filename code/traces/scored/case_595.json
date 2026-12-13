@@ -1,0 +1,526 @@
+{
+ "case_id": "case_595",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:14:03+00:00",
+ "finished_at": "2026-12-13T08:15:03+00:00",
+ "request": {
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": 150.0,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_595"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_71",
+    "scope_1355",
+    "delivery_2339",
+    "outcome-report_4912",
+    "secondary-report_2353",
+    "ad_72",
+    "scope_1356",
+    "delivery_2340",
+    "outcome-report_4914",
+    "secondary-report_2354",
+    "ad_73",
+    "scope_1357",
+    "delivery_2341",
+    "outcome-report_4916",
+    "secondary-report_2355"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1355"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "scope_1355",
+    "scope_1356",
+    "scope_1357"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_71\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_71"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_72\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_72"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_73\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_73"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=86b994d541978031 chars=11352",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3249,
+   "output_tokens": 450,
+   "cache_hit": false,
+   "latency_ms": 58453,
+   "prompt_sha256": "86b994d541978031a73fe267c588c8e91e2182ae68ef07f177295cf54c5ba92c"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_72\", \"reason\": \"Does not feature Panchvati, Nashik parlour wording and storefront creative as required by placement approval rules.\", \"source_id\": \"case_595\"}, {\"id\": \"ad…",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1355"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_71\", \"ad_72\", \"ad_73\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_71\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_71"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_72\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_72"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_73\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_73"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_71\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_72\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_73\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=91852389e16267a8 chars=15922",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4318,
+   "output_tokens": 316,
+   "cache_hit": false,
+   "latency_ms": 1515,
+   "prompt_sha256": "91852389e16267a8de656d8bbce28e93ba7e5d55fb06e0c3f77dda843df5b098"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   {
+    "id": "ad_72",
+    "reason": "Does not feature Panchvati, Nashik parlour wording and storefront creative as required by placement approval rules.",
+    "source_id": "case_595"
+   },
+   {
+    "id": "ad_73",
+    "reason": "Does not feature Panchvati, Nashik parlour wording and storefront creative as required by placement approval rules.",
+    "source_id": "case_595"
+   }
+  ],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_71"
+  ],
+  "allowed_ads_reason": "Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative.",
+  "allowed_ads_source_id": "case_595",
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_72",
+    "reason": "Does not feature Panchvati, Nashik parlour wording and storefront creative as required by placement approval rules.",
+    "source_id": "case_595"
+   },
+   {
+    "id": "ad_73",
+    "reason": "Does not feature Panchvati, Nashik parlour wording and storefront creative as required by placement approval rules.",
+    "source_id": "case_595"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_71"
+   ],
+   "reason": "Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative.",
+   "source_id": "case_595"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_595",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1355"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1355"
+    },
+    "spend_usd": 249.36,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "numerator": 12,
+     "denominator": 156,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1356"
+    },
+    "spend_usd": 249.36,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "numerator": 12,
+     "denominator": 150,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "ad copy",
+    "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "proposed_change": "Keep the copy mentioning Panchvati, Nashik and the Amul Scooping Parlour.",
+    "reason": "This satisfies the placement approval requirement for Panchvati, Nashik parlour wording.",
+    "source_id": "case_595"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_595",
+    "detail": "Budget $150, objective cost per outcome, cutoff 2026-05-21; invalid campaign code rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1355",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "scope_1356",
+    "detail": "Eligible placement in Parbhani. Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_4912",
+    "detail": "Nashik qualifying outcome report for ad_71: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2353",
+    "detail": "Invalid campaign code rate was 12 of 156 over 3 days (ad_71, Nashik)."
+   },
+   {
+    "source_id": "delivery_2339",
+    "detail": "ad_71 ran in Nashik on 2026-03-15. $249.36 spent, 48,086 impressions, 838 clicks."
+   },
+   {
+    "source_id": "outcome-report_4914",
+    "detail": "Parbhani qualifying outcome report for ad_72: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2354",
+    "detail": "Invalid campaign code rate was 12 of 150 over 3 days (ad_72, Parbhani)."
+   }
+  ],
+  "rationale": "Funded ad_71 for $150 in Nashik as it meets placement approval requirements for Panchvati, Nashik parlour wording and storefront creative, staying within the scope cap of $150 and maintaining a secondary metric value of 7.69% below the 10.0% limit. Ad_72 and ad_73 were excluded by override because they do not feature the required Panchvati, Nashik wording and storefront creative. Unallocated money ($0.0) remains at zero because the scope cap is fully utilized."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_71",
+   "ad_72",
+   "ad_73"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

@@ -1,0 +1,461 @@
+{
+ "case_id": "case_54",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T16:43:35+00:00",
+ "finished_at": "2026-12-12T16:43:38+00:00",
+ "request": {
+  "case_id": "case_54",
+  "campaign_id": "campaign_09",
+  "question": "Samsung can take one California Fold8 switcher booking before the return-window review. Which signed booking supports more retained orders after you check the returns ceiling? Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-03-26",
+  "decision_deadline": "2026-03-29",
+  "budget_usd": 160.0,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_54"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_41",
+    "scope_336",
+    "delivery_825",
+    "outcome-report_1654",
+    "secondary-report_894",
+    "ad_42",
+    "delivery_826",
+    "outcome-report_1653",
+    "secondary-report_895",
+    "scope_337",
+    "delivery_827",
+    "outcome-report_1656",
+    "secondary-report_896"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_336",
+    "ad_41",
+    "ad-limit_713",
+    "ad-limit_714",
+    "ad_42",
+    "ad-limit_715"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_336",
+    "scope_336"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_336",
+    "scope_337"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_41\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_41"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_42\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_42"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=f570e8fc7db9756d chars=9657",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 2809,
+   "output_tokens": 281,
+   "cache_hit": false,
+   "latency_ms": 1139,
+   "prompt_sha256": "f570e8fc7db9756d722adcd1ea3b5e5e8dca998de0298ef2dafccdbd04c41274"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "2 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_336",
+    "scope_336"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_41\", \"ad_42\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_41\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_41"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_42\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_42"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_41\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_42\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=c149b92479e437ab chars=14371",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4034,
+   "output_tokens": 364,
+   "cache_hit": false,
+   "latency_ms": 1875,
+   "prompt_sha256": "c149b92479e437ab67f4b46b0d2d5614ed45d82ee567c124304c7bc672b08771"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_54",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "allocation_usd": 71.0
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "allocation_usd": 89.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "spend_usd": 1453.08,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 108,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.63,
+     "numerator": 90,
+     "denominator": 1180,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "spend_usd": 1453.08,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 156,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "numerator": 72,
+     "denominator": 972,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_54",
+    "detail": "Budget $160, objective max confirmed outcomes, cutoff 2026-03-26; eligible fold8 return rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_336",
+    "detail": "Eligible placement in California. Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_1654",
+    "detail": "California qualifying outcome report for ad_41: 108 outcomes."
+   },
+   {
+    "source_id": "secondary-report_894",
+    "detail": "Eligible fold8 return rate was 90 of 1180 over 7 days (ad_41, California)."
+   },
+   {
+    "source_id": "delivery_825",
+    "detail": "ad_41 ran in California on 2026-03-08. $1453.08 spent, 120,388 impressions, 3,309 clicks."
+   },
+   {
+    "source_id": "outcome-report_1653",
+    "detail": "California qualifying outcome report for ad_42: 156 outcomes."
+   },
+   {
+    "source_id": "secondary-report_895",
+    "detail": "Eligible fold8 return rate was 72 of 972 over 7 days (ad_42, California)."
+   },
+   {
+    "source_id": "delivery_826",
+    "detail": "ad_42 ran in California on 2026-03-08. $1453.08 spent, 149,825 impressions, 4,276 clicks."
+   },
+   {
+    "source_id": "ad-limit_715",
+    "detail": "ad_42 in California is capped at $71."
+   },
+   {
+    "source_id": "ad-limit_713",
+    "detail": "ad_41 in California is capped at $150."
+   }
+  ],
+  "rationale": "Ad ad_42 is funded at $71.00 and ad_41 is funded at $89.00 under scope_336, totaling $160.00 allocated with $0.00 unallocated. Both ads meet the eligible fold8 return rate limit of <= 10.0% with confirmed statuses of 7.41% for ad_42 and 7.63% for ad_41. Raising the ad cap for ad_42 or the scope cap for scope_336 would release additional funds."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_41",
+   "ad_42"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

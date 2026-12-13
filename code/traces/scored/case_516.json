@@ -1,0 +1,485 @@
+{
+ "case_id": "case_516",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T19:08:35+00:00",
+ "finished_at": "2026-12-12T19:14:51+00:00",
+ "request": {
+  "case_id": "case_516",
+  "campaign_id": "campaign_02",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should holiday pickup availability lead the ad? Placement approval requires the shipped creative to use AirPods Max 2 creative. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125.0,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_516"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_09",
+    "scope_1325",
+    "delivery_2298",
+    "outcome-report_4827",
+    "secondary-report_2317",
+    "ad_11",
+    "delivery_2299",
+    "outcome-report_4829",
+    "secondary-report_2318",
+    "ad_145",
+    "scope_1326",
+    "delivery_2300",
+    "outcome-report_4831",
+    "secondary-report_2319"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1325"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1325",
+    "scope_1326"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_09\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_09"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_11\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_11"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_145\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_145"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=a1b737d943243146 chars=9710",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 2588,
+   "output_tokens": 1263,
+   "cache_hit": false,
+   "latency_ms": 170610,
+   "prompt_sha256": "a1b737d9432431465fe9408f5591f4a94dd7cd218ca6a2c4e7b8209b5ff5d5d4"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_09\", \"reason\": \"Creative does not use AirPods Max 2 as required by placement approval\", \"source_id\": \"case_516\"}], \"allowed_ads\": {\"ads\": [\"ad_11\"], \"reason\": \"Placement …",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1325"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_11\", \"ad_145\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_11\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_11"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_145\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_145"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_11\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_145\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=173b8cad45351826 chars=11654",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "groq",
+   "model": "qwen/qwen3.8-27b",
+   "input_tokens": 3089,
+   "output_tokens": 320,
+   "cache_hit": false,
+   "latency_ms": 206063,
+   "prompt_sha256": "173b8cad45351826f1d577611d45f7f88194c79140994c057f51a6bfb1892b91"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   {
+    "id": "ad_09",
+    "reason": "Creative does not use AirPods Max 2 as required by placement approval",
+    "source_id": "case_516"
+   }
+  ],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_11"
+  ],
+  "allowed_ads_reason": "Placement approval requires the shipped creative to use AirPods Max 2 creative",
+  "allowed_ads_source_id": "case_516",
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_09",
+    "reason": "Creative does not use AirPods Max 2 as required by placement approval",
+    "source_id": "case_516"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_11"
+   ],
+   "reason": "Placement approval requires the shipped creative to use AirPods Max 2 creative",
+   "source_id": "case_516"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_516",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "spend_usd": 721.8,
+    "qualifying_outcomes": 170,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 170,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 4.17,
+     "numerator": 20,
+     "denominator": 480,
+     "status": "confirmed",
+     "limit": 6.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "spend_usd": 721.8,
+    "qualifying_outcomes": 170,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 170,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 2.94,
+     "numerator": 15,
+     "denominator": 510,
+     "status": "confirmed",
+     "limit": 6.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_11",
+    "element": "Ad copy and visual focus",
+    "reference": "Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.",
+    "proposed_change": "Keep the current copy 'Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.' and the visual of six nested AirPods Max 2 headphones. Do not lead with holiday pickup availability.",
+    "reason": "Placement approval requires the shipped creative to use AirPods Max 2, which ad_11 satisfies. Ad_145 features Apple Watch Series 12 and leads with holiday pickup, failing the creative requirement.",
+    "source_id": "ad_11"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_516",
+    "detail": "Placement approval requires the shipped creative to use AirPods Max 2 creative."
+   },
+   {
+    "source_id": "scope_1325",
+    "detail": "Eligible placement in Twin Cities. Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_4829",
+    "detail": "Twin Cities qualifying outcome report for ad_11: 170 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2318",
+    "detail": "Late gift fulfillment rate was 15 of 510 over 3 days (ad_11, Twin Cities)."
+   },
+   {
+    "source_id": "delivery_2299",
+    "detail": "ad_11 ran in Twin Cities on 2026-12-07. $721.80 spent, 70,587 impressions, 1,661 clicks."
+   },
+   {
+    "source_id": "outcome-report_4827",
+    "detail": "Twin Cities qualifying outcome report for ad_09: 170 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2317",
+    "detail": "Late gift fulfillment rate was 20 of 480 over 3 days (ad_09, Twin Cities)."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "Creative features six pairs of AirPods Max 2 headphones, meeting the placement requirement."
+   }
+  ],
+  "rationale": "ad_11 is funded with the full $125 budget because it is the only ad meeting the mandatory AirPods Max 2 creative requirement. ad_09 was excluded by override for not using the required creative. The plan remains unchanged as no pending results affect the current allocation."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_11",
+   "ad_145"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

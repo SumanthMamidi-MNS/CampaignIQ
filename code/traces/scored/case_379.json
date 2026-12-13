@@ -1,0 +1,560 @@
+{
+ "case_id": "case_379",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:08:15+00:00",
+ "finished_at": "2026-12-13T08:10:04+00:00",
+ "request": {
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-08",
+  "decision_deadline": "2026-10-11",
+  "budget_usd": 125.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_379"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_206",
+    "scope_1268",
+    "delivery_2219",
+    "outcome-report_5248",
+    "secondary-report_2248",
+    "ad_207",
+    "delivery_2220",
+    "outcome-report_5249",
+    "secondary-report_2249",
+    "ad_137",
+    "scope_1269",
+    "delivery_2221",
+    "outcome-report_4668",
+    "secondary-report_2250"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1268",
+    "ad_206",
+    "ad-limit_861",
+    "ad-limit_857",
+    "ad_207",
+    "ad-limit_862",
+    "ad-limit_859"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_379",
+    "ad_206",
+    "scope_1268",
+    "delivery_2219",
+    "outcome-report_5248",
+    "secondary-report_2248",
+    "ad_207",
+    "delivery_2220",
+    "outcome-report_5249",
+    "secondary-report_2249"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1268"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1268",
+    "scope_1269"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_137\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_137"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_206\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_206"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_207\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_207"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_206",
+    "delivery_2219",
+    "scope_1268",
+    "video-segment_597",
+    "video-segment_598",
+    "video-segment_599",
+    "ad_207",
+    "delivery_2220",
+    "video-segment_600",
+    "video-segment_601",
+    "video-segment_602"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=e361c0eff8d9aea3 chars=14289",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4072,
+   "output_tokens": 357,
+   "cache_hit": false,
+   "latency_ms": 106500,
+   "prompt_sha256": "e361c0eff8d9aea330d21fdbbc13f61e50358b49bf19d2b46dfb9e0fd4729482"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1268"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_206\", \"ad_207\"], \"comparisons_to_analyze\": [\"ab-test_379\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_206\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_206"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_207\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_207"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_206\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_206",
+    "delivery_2219",
+    "scope_1268",
+    "video-segment_597",
+    "video-segment_598",
+    "video-segment_599"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_207\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_207",
+    "delivery_2220",
+    "scope_1268",
+    "video-segment_600",
+    "video-segment_601",
+    "video-segment_602"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=ef569fdb5001b309 chars=21851",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 6654,
+   "output_tokens": 675,
+   "cache_hit": false,
+   "latency_ms": 2437,
+   "prompt_sha256": "ef569fdb5001b309db19968dab1995e5b2ce6ae82f180338abd4d6a45aa11b1c"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_379",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 31,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 15.26,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 8.96,
+     "numerator": 36,
+     "denominator": 402,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.27,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 8.7,
+     "numerator": 36,
+     "denominator": 414,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "call to action",
+    "reference": "Open the assigned starter repository, run the tests, then submit your first review.",
+    "proposed_change": "Update the CTA to 'Open the starter exercise' as tested in ad_206.",
+    "reason": "Aligning the winning visual cut with the clearer CTA can improve downstream performance.",
+    "source_id": "ad_207"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_379",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation (full cut)",
+     "The traffic handoff also reports a CTA difference"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_206, Northeast) cost $15.26 per outcome (31 outcomes on $473.16); first exercise test failure rate 8.96% (36/402), which meets the <= 12% limit. arm_02 (ad_207, Northeast) cost $11.27 per outcome (42 outcomes on $473.16); first exercise test failure rate 8.70% (36/414), which meets the <= 12% limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Sign Up CTA",
+     "Open starter exercise CTA"
+    ],
+    "varied": [
+     "CTA button text"
+    ],
+    "held_fixed": [
+     "ad_207 creative",
+     "audience",
+     "placement",
+     "offer",
+     "destination"
+    ],
+    "decision_rule": "Switch if cost_per_outcome decreases and first_exercise_test_failure_rate is <= 12.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_379",
+    "detail": "Budget $125, objective cost per outcome, cutoff 2026-10-08; first exercise test failure rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1268",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_5249",
+    "detail": "Northeast qualifying outcome report for ad_207: 42 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2249",
+    "detail": "First exercise test failure rate was 36 of 414 over 3 days (ad_207, Northeast)."
+   },
+   {
+    "source_id": "delivery_2220",
+    "detail": "ad_207 ran in Northeast on 2026-09-18. $473.16 spent, 36,415 impressions, 960 clicks."
+   },
+   {
+    "source_id": "outcome-report_5248",
+    "detail": "Northeast qualifying outcome report for ad_206: 31 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2248",
+    "detail": "First exercise test failure rate was 36 of 402 over 3 days (ad_206, Northeast)."
+   },
+   {
+    "source_id": "ad-limit_862",
+    "detail": "ad_207 in Northeast is capped at $125."
+   },
+   {
+    "source_id": "ad-limit_861",
+    "detail": "ad_206 in Northeast is capped at $125."
+   },
+   {
+    "source_id": "ab-test_379",
+    "detail": "Completed comparison of arm_01, arm_02: presentation (full cut)."
+   },
+   {
+    "source_id": "ad_207",
+    "detail": "Cursor creative: Open the assigned starter repository, run the tests, then submit your first review."
+   }
+  ],
+  "rationale": "Allocated $125.0 to ad_207 in scope_1268 because it achieved a lower cost per outcome ($11.27) while keeping the failure rate at 8.70%. ad_206 was skipped as spend room was used. Raising the scope cap or ad cap would release additional funds."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_206",
+   "ad_207"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_379"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

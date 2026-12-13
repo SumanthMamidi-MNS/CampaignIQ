@@ -1,0 +1,519 @@
+{
+ "case_id": "case_276",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:41:04+00:00",
+ "finished_at": "2026-12-12T18:42:04+00:00",
+ "request": {
+  "case_id": "case_276",
+  "campaign_id": "campaign_10",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use AI factory build and infrastructure guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-21",
+  "decision_deadline": "2026-08-24",
+  "budget_usd": 120.0,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_276"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_46",
+    "scope_1204",
+    "delivery_2133",
+    "outcome-report_4480",
+    "secondary-report_2179",
+    "ad_47",
+    "delivery_2134",
+    "outcome-report_4482",
+    "secondary-report_2180",
+    "ad_49",
+    "scope_1205",
+    "delivery_2135",
+    "outcome-report_4484",
+    "secondary-report_2181"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1204"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1204",
+    "scope_1205"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_46\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_46"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_47\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_47"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_49\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_49"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=2899b44014322554 chars=8940",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2539,
+   "output_tokens": 388,
+   "cache_hit": false,
+   "latency_ms": 57593,
+   "prompt_sha256": "2899b4401432255408725be1b4e27638c36f8563758460ed38a8bfab5089461c"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"allowed_ads\": {\"ads\": [\"ad_47\"], \"reason\": \"Placement approval requires the creative to use the AI factory build and infrastructure guide message; ad_47 explicitly mentions 'Download the NVIDIA DGX…",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1204"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_46\", \"ad_47\", \"ad_49\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": true}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_46\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_46"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_47\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_47"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_49\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_49"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_46\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_47\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_49\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=824251c083c8640f chars=12590",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 3394,
+   "output_tokens": 418,
+   "cache_hit": false,
+   "latency_ms": 1858,
+   "prompt_sha256": "824251c083c8640f2f1476e86be5fe4e2be072b11c076251d431e2d04ec9237f"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_47"
+  ],
+  "allowed_ads_reason": "Placement approval requires the creative to use the AI factory build and infrastructure guide message; ad_47 explicitly mentions 'Download the NVIDIA DGX guide' and 'Sizing your next AI deployment', aligning with the required messaging.",
+  "allowed_ads_source_id": "case_276",
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "allowed_ads": {
+   "ads": [
+    "ad_47"
+   ],
+   "reason": "Placement approval requires the creative to use the AI factory build and infrastructure guide message; ad_47 explicitly mentions 'Download the NVIDIA DGX guide' and 'Sizing your next AI deployment', aligning with the required messaging.",
+   "source_id": "case_276"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_276",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "spend_usd": 400.56,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "numerator": 18,
+     "denominator": 360,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "spend_usd": 400.56,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 6.12,
+     "numerator": 18,
+     "denominator": 294,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "ad_copy",
+    "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+    "proposed_change": "Include explicit audience targeting in the sizing guide messaging.",
+    "reason": "The current copy addresses the infrastructure team generally; adding specific audience roles could improve relevance for the sizing guide.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "General Infrastructure Copy",
+     "Role-Specific Infrastructure Copy"
+    ],
+    "varied": [
+     "ad_copy"
+    ],
+    "held_fixed": [
+     "image",
+     "placement",
+     "CTA"
+    ],
+    "decision_rule": "Switch if cost_per_outcome is lower and failed_guide_delivery_rate <= 8.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_276",
+    "detail": "Budget $120, objective cost per outcome, cutoff 2026-08-21; failed guide delivery rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1204",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_4482",
+    "detail": "Northeast qualifying outcome report for ad_47: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2180",
+    "detail": "Failed guide delivery rate was 18 of 294 over 3 days (ad_47, Northeast)."
+   },
+   {
+    "source_id": "delivery_2134",
+    "detail": "ad_47 ran in Northeast on 2026-04-07. $400.56 spent, 37,507 impressions, 790 clicks."
+   },
+   {
+    "source_id": "outcome-report_4480",
+    "detail": "Northeast qualifying outcome report for ad_46: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2179",
+    "detail": "Failed guide delivery rate was 18 of 360 over 3 days (ad_46, Northeast)."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "Ad 47 copy focuses on sizing and infrastructure team considerations."
+   }
+  ],
+  "rationale": "Ad 47 is funded with $120.00 as it meets the placement approval requirements for AI factory build and infrastructure messaging. The budget is fully allocated to scope 1204, leaving $0.00 unallocated. Further funding would require a raised scope cap."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_46",
+   "ad_47",
+   "ad_49"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": true
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": true
+ },
+ "required_outputs_missing": []
+}

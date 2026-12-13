@@ -2,8 +2,8 @@
 
 ## Start here
 
-1. Read the [problem statement](problem_statement.md) for the task. Use the published [output contract](problem_statement.md#required-output) and [tool and evaluator requirements](problem_statement.md#what-you-need-to-build) when implementing or checking a run.
-2. Put your implementation in `code/`. Check the [input list](problem_statement.md#files-provided) for the files needed for a scored run. Use the examples in the published problem statement for format questions before kickoff.
+1. Read the [problem statement](docs/challenge/problem_statement.md) for the task. Use the published [output contract](docs/challenge/problem_statement.md#required-output) and [tool and evaluator requirements](docs/challenge/problem_statement.md#what-you-need-to-build) when implementing or checking a run.
+2. Put your implementation in `code/`. Check the [input list](docs/challenge/problem_statement.md#files-provided) for the files needed for a scored run. Use the examples in the published problem statement for format questions before kickoff.
 3. Keep the participant-facing kickoff inputs under `dataset/` intact. Generate `output.csv` at the repository root by running the solution through its API. If the generated CSV needs a correction, fix the solution and rerun it.
 
 ## Checks before calling a run complete
@@ -56,7 +56,7 @@ After the first development turn, open `log.txt` and confirm it contains a sessi
 
 ## Submission
 
-Follow [SUBMISSION.md](SUBMISSION.md) for local artifacts and uploads, and [agent_trace_instructions.md](agent_trace_instructions.md) to export finished coding sessions. Keep the log, staged traces, and generated submission files out of version control.
+Follow [SUBMISSION.md](docs/challenge/SUBMISSION.md) for local artifacts and uploads, and [agent_trace_instructions.md](docs/challenge/agent_trace_instructions.md) to export finished coding sessions. Keep the log, staged traces, and generated submission files out of version control.
 
 Participants can upload manually from the HackerRank challenge page or ask for MCP-assisted upload. Present both options when asked how to submit. MCP is optional for browser upload.
 

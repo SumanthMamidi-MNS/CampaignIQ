@@ -1,0 +1,524 @@
+{
+ "case_id": "case_326",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:46:02+00:00",
+ "finished_at": "2026-12-12T18:47:04+00:00",
+ "request": {
+  "case_id": "case_326",
+  "campaign_id": "campaign_13",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use scheduled-post preview wording with checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "budget_usd": 135.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_326"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_58",
+    "scope_1240",
+    "delivery_2181",
+    "outcome-report_4582",
+    "secondary-report_2218",
+    "ad_61",
+    "delivery_2182",
+    "outcome-report_4584",
+    "secondary-report_2219",
+    "ad_59",
+    "scope_1241",
+    "delivery_2183",
+    "outcome-report_4586",
+    "secondary-report_2220"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1240"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1240",
+    "scope_1241"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_58\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_58"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_59\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_59"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_61\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_61"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=41af17ade49c5ac1 chars=8528",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2469,
+   "output_tokens": 443,
+   "cache_hit": false,
+   "latency_ms": 59000,
+   "prompt_sha256": "41af17ade49c5ac1c0f45deaddba946f40592d714f2705d5f85409289cb63833"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_58\", \"reason\": \"Does not contain the required scheduling checklist in the copy.\", \"source_id\": \"case_326\"}, {\"id\": \"ad_59\", \"reason\": \"Not eligible for the US Eastern sco…",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1240"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_58\", \"ad_59\", \"ad_61\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_58\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_58"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_59\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_59"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_61\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_61"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_58\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_59\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_61\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=e92e69f25cca146a chars=10484",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2882,
+   "output_tokens": 304,
+   "cache_hit": false,
+   "latency_ms": 2453,
+   "prompt_sha256": "e92e69f25cca146af67c648747b3f7f577bc15903d03c15eb2b0d5f1c810b0f5"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": null,
+  "excluded_ads": [
+   {
+    "id": "ad_58",
+    "reason": "Does not contain the required scheduling checklist in the copy.",
+    "source_id": "case_326"
+   },
+   {
+    "id": "ad_59",
+    "reason": "Not eligible for the US Eastern scope.",
+    "source_id": "scope_1241"
+   }
+  ],
+  "excluded_pairs": null,
+  "allowed_ads": [
+   "ad_61"
+  ],
+  "allowed_ads_reason": "Ad 61 is the only ad that includes both the 'scheduled post preview' wording and the 'scheduling checklist' required by the placement review.",
+  "allowed_ads_source_id": "case_326",
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": null,
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_58",
+    "reason": "Does not contain the required scheduling checklist in the copy.",
+    "source_id": "case_326"
+   },
+   {
+    "id": "ad_59",
+    "reason": "Not eligible for the US Eastern scope.",
+    "source_id": "scope_1241"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_61"
+   ],
+   "reason": "Ad 61 is the only ad that includes both the 'scheduled post preview' wording and the 'scheduling checklist' required by the placement review.",
+   "source_id": "case_326"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_326",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "spend_usd": 216.54,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.81,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.68,
+     "numerator": 18,
+     "denominator": 186,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "spend_usd": 216.54,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.81,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 8.2,
+     "numerator": 15,
+     "denominator": 183,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_61",
+    "element": "ad_copy",
+    "reference": "Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist",
+    "proposed_change": "Maintain current copy including 'scheduled post preview' and 'scheduling checklist'.",
+    "reason": "Ad 61 is the only compliant creative that meets the placement review requirements for both preview wording and checklist inclusion.",
+    "source_id": "ad_61"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_326",
+    "detail": "Ad 61 is the only ad that includes both the 'scheduled post preview' wording and the 'scheduling checklist' required by the placement review."
+   },
+   {
+    "source_id": "scope_1240",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_4584",
+    "detail": "US Eastern qualifying outcome report for ad_61: 45 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2219",
+    "detail": "Two channel publication failure rate was 15 of 183 over 3 days (ad_61, US Eastern)."
+   },
+   {
+    "source_id": "delivery_2182",
+    "detail": "ad_61 ran in US Eastern on 2026-02-11. $216.54 spent, 23,223 impressions, 351 clicks."
+   },
+   {
+    "source_id": "outcome-report_4582",
+    "detail": "US Eastern qualifying outcome report for ad_58: 45 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2218",
+    "detail": "Two channel publication failure rate was 18 of 186 over 3 days (ad_58, US Eastern)."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Fanout creative: Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist"
+   }
+  ],
+  "rationale": "Ad 61 is funded with $135.00 as it is the only compliant creative meeting the placement review criteria. The budget is fully allocated to this scope, leaving $0.00 unallocated. No further changes are possible until the scope cap is raised or additional placement room is provided."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_58",
+   "ad_59",
+   "ad_61"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

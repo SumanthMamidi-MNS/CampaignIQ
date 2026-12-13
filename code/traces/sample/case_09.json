@@ -1,0 +1,703 @@
+{
+ "case_id": "case_09",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:09+00:00",
+ "finished_at": "2026-12-13T08:42:10+00:00",
+ "request": {
+  "case_id": "case_09",
+  "campaign_id": "campaign_08",
+  "question": "The Apple team wants to reuse one trade-in message across California and New York. Price the bookings independently, then pull the actual copy and cost per eligible estimate for the variant you would run in each market. The client wants to see what the two selected messages emphasize. Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-07",
+  "decision_deadline": "2026-11-11",
+  "budget_usd": 200.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "trade_in_estimate_disqualification_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_09"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "16 items",
+   "source_ids": [
+    "ad_37",
+    "scope_11",
+    "delivery_141",
+    "outcome-report_282",
+    "secondary-report_157",
+    "ad_38",
+    "delivery_144",
+    "outcome-report_288",
+    "secondary-report_160",
+    "ad_39",
+    "delivery_142",
+    "outcome-report_284",
+    "secondary-report_158",
+    "ad_40",
+    "delivery_143",
+    "outcome-report_286",
+    "secondary-report_159",
+    "scope_65",
+    "delivery_150",
+    "outcome-report_300",
+    "secondary-report_167",
+    "delivery_152",
+    "outcome-report_304",
+    "secondary-report_169",
+    "delivery_151",
+    "outcome-report_302",
+    "secondary-report_168",
+    "delivery_149",
+    "outcome-report_298",
+    "secondary-report_166",
+    "scope_90",
+    "delivery_145",
+    "outcome-report_290",
+    "secondary-report_161",
+    "delivery_148",
+    "outcome-report_296",
+    "secondary-report_165",
+    "delivery_147",
+    "outcome-report_294",
+    "secondary-report_163"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 36.0",
+   "source_ids": [
+    "scope_118",
+    "scope_90"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "scope_11",
+    "scope_65",
+    "scope_90",
+    "scope_118"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_37\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_37"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_38\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_38"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_39\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_39"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_40\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_40"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=7226d25197559a48 chars=15139",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 16,
+   "prompt_sha256": "7226d25197559a486b63a4aaba96f8b69daf7a56c24db1b9f6edf2ef07d3008f"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "2 funded, unallocated 36.0",
+   "source_ids": [
+    "scope_118",
+    "scope_90"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_38\", \"ad_40\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_38\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_38"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_40\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_40"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_38\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_40\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v5 sha256=646eaedcf6704fb9 chars=19897",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 5594,
+   "output_tokens": 172,
+   "cache_hit": false,
+   "latency_ms": 1141,
+   "prompt_sha256": "646eaedcf6704fb903fd8292d467180b46cb00ebd41650295fc9ae1a9a0e45a8"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_09",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_118"
+    },
+    "allocation_usd": 98.0
+   },
+   {
+    "ad_variant_id": "ad_40",
+    "scope": {
+     "scope_id": "scope_90"
+    },
+    "allocation_usd": 66.0
+   }
+  ],
+  "unallocated": 36.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_90"
+    },
+    "spend_usd": 56.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.8,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "trade_in_estimate_disqualification_rate",
+     "unit": "percent",
+     "value": 20.0,
+     "numerator": 5,
+     "denominator": 25,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_90"
+    },
+    "spend_usd": 58.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "trade_in_estimate_disqualification_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "numerator": 1,
+     "denominator": 14,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_39",
+    "scope": {
+     "scope_id": "scope_90"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.27,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "trade_in_estimate_disqualification_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_40",
+    "scope": {
+     "scope_id": "scope_90"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "trade_in_estimate_disqualification_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "numerator": 1,
+     "denominator": 18,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_118"
+    },
+    "spend_usd": 52.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "trade_in_estimate_disqualification_rate",
+     "unit": "percent",
+     "value": 20.0,
+     "numerator": 5,
+     "denominator": 25,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_118"
+    },
+    "spend_usd": 59.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "trade_in_estimate_disqualification_rate",
+     "unit": "percent",
+     "value": 5.26,
+     "numerator": 1,
+     "denominator": 19,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_39",
+    "scope": {
+     "scope_id": "scope_118"
+    },
+    "spend_usd": 59.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.93,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "trade_in_estimate_disqualification_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_40",
+    "scope": {
+     "scope_id": "scope_118"
+    },
+    "spend_usd": 50.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.85,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "trade_in_estimate_disqualification_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "numerator": 1,
+     "denominator": 14,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_09",
+    "detail": "Budget $200, objective cost per outcome, cutoff 2026-11-07; trade in estimate disqualification rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_90",
+    "detail": "Eligible placement in New York. Spend cap $66."
+   },
+   {
+    "source_id": "scope_118",
+    "detail": "Eligible placement in California. Spend cap $98."
+   },
+   {
+    "source_id": "outcome-report_292",
+    "detail": "New York qualifying outcome report for ad_40: 17 outcomes."
+   },
+   {
+    "source_id": "secondary-report_162",
+    "detail": "Trade in estimate disqualification rate was 1 of 18 over 3 days (ad_40, New York)."
+   },
+   {
+    "source_id": "delivery_146",
+    "detail": "ad_40 ran in New York on 2026-10-27. $73 spent, 9,268 impressions, 58 clicks."
+   },
+   {
+    "source_id": "outcome-report_276",
+    "detail": "California qualifying outcome report for ad_38: 18 outcomes."
+   },
+   {
+    "source_id": "secondary-report_153",
+    "detail": "Trade in estimate disqualification rate was 1 of 19 over 3 days (ad_38, California)."
+   },
+   {
+    "source_id": "delivery_138",
+    "detail": "ad_38 ran in California on 2026-10-25. $59 spent, 7,376 impressions, 93 clicks."
+   },
+   {
+    "source_id": "outcome-report_290",
+    "detail": "New York qualifying outcome report for ad_37: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_161",
+    "detail": "Trade in estimate disqualification rate was 5 of 25 over 3 days (ad_37, New York)."
+   },
+   {
+    "source_id": "outcome-report_296",
+    "detail": "New York qualifying outcome report for ad_38: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_165",
+    "detail": "Trade in estimate disqualification rate was 1 of 14 over 3 days (ad_38, New York)."
+   },
+   {
+    "source_id": "outcome-report_294",
+    "detail": "New York qualifying outcome report for ad_39: 15 outcomes."
+   },
+   {
+    "source_id": "secondary-report_163",
+    "detail": "Trade in estimate disqualification rate for ad_39 in New York is pending. Expected 2026-11-08."
+   },
+   {
+    "source_id": "outcome-report_274",
+    "detail": "California qualifying outcome report for ad_37: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_152",
+    "detail": "Trade in estimate disqualification rate was 5 of 25 over 3 days (ad_37, California)."
+   },
+   {
+    "source_id": "outcome-report_278",
+    "detail": "California qualifying outcome report for ad_39: 15 outcomes."
+   },
+   {
+    "source_id": "secondary-report_154",
+    "detail": "Trade in estimate disqualification rate for ad_39 in California is pending. Expected 2026-11-08."
+   },
+   {
+    "source_id": "outcome-report_280",
+    "detail": "California qualifying outcome report for ad_40: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_156",
+    "detail": "Trade in estimate disqualification rate was 1 of 14 over 3 days (ad_40, California)."
+   }
+  ],
+  "rationale": "Ad_38 was funded in California ($98) with a cost per outcome of $3.28 and a disqualification rate of 5.26%. Ad_40 was funded in New York ($66) with a cost per outcome of $4.29 and a disqualification rate of 5.56%. Both variants met the secondary limit of <= 12% and stayed within their respective scope caps."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_38",
+   "ad_40"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

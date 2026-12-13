@@ -1,0 +1,495 @@
+{
+ "case_id": "case_265",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:40:05+00:00",
+ "finished_at": "2026-12-12T18:41:02+00:00",
+ "request": {
+  "case_id": "case_265",
+  "campaign_id": "campaign_07",
+  "question": "The latest performance deck credits one creative for retained eligible case orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-14",
+  "decision_deadline": "2026-05-16",
+  "budget_usd": 150.0,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_265"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_33",
+    "scope_808",
+    "delivery_1558",
+    "outcome-report_3278",
+    "secondary-report_1627",
+    "ad_34",
+    "delivery_1557",
+    "outcome-report_3276",
+    "secondary-report_1626",
+    "scope_809",
+    "delivery_1559",
+    "outcome-report_3280",
+    "secondary-report_1628"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_808",
+    "ad_33",
+    "ad-limit_239",
+    "ad_34",
+    "ad-limit_238"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 40.0",
+   "source_ids": [
+    "scope_808",
+    "scope_809"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_808",
+    "scope_809"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_33\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_33"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_34\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_34"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=692ba748708ecf2a chars=9143",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2699,
+   "output_tokens": 366,
+   "cache_hit": false,
+   "latency_ms": 2639,
+   "prompt_sha256": "692ba748708ecf2a3eef81f7ad5ac2d1acb0e229189ea05ebe70507379e46827"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_34\", \"reason\": \"ad_33 outperforms ad_34 in cost_per_outcome in Mumbai (3.08 vs 4.40) and the request asks to fund the creative credited for retained orders.\", \"source_id\"…",
+   "output_summary": "1 funded, unallocated 75.0",
+   "source_ids": [
+    "scope_808"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_33\", \"ad_34\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_33\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_33"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_34\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_34"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_33\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_34\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=0f00882e4688901d chars=17824",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 4855,
+   "output_tokens": 328,
+   "cache_hit": false,
+   "latency_ms": 54108,
+   "prompt_sha256": "0f00882e4688901dcb57f56a6fb9e3021518f65e7386cf3c60e6a33bfd83d0ff"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   {
+    "id": "ad_34",
+    "reason": "ad_33 outperforms ad_34 in cost_per_outcome in Mumbai (3.08 vs 4.40) and the request asks to fund the creative credited for retained orders.",
+    "source_id": "case_265"
+   }
+  ],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_34",
+    "reason": "ad_33 outperforms ad_34 in cost_per_outcome in Mumbai (3.08 vs 4.40) and the request asks to fund the creative credited for retained orders.",
+    "source_id": "case_265"
+   }
+  ]
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_265",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "allocation_usd": 75.0
+   }
+  ],
+  "unallocated": 75.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "spend_usd": 554.58,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.08,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "numerator": 108,
+     "denominator": 1431,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "spend_usd": 554.58,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 8.51,
+     "numerator": 36,
+     "denominator": 423,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_809"
+    },
+    "spend_usd": 589.23,
+    "qualifying_outcomes": 99,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.95,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.76,
+     "numerator": 162,
+     "denominator": 2088,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_265",
+    "detail": "Budget $150, objective cost per outcome, cutoff 2026-05-14; eligible case return rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_808",
+    "detail": "Eligible placement in Mumbai. Spend cap $75."
+   },
+   {
+    "source_id": "scope_809",
+    "detail": "Eligible placement in Delhi NCR. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3278",
+    "detail": "Mumbai qualifying outcome report for ad_33: 180 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1627",
+    "detail": "Eligible case return rate was 108 of 1431 over 7 days (ad_33, Mumbai)."
+   },
+   {
+    "source_id": "delivery_1558",
+    "detail": "ad_33 ran in Mumbai on 2025-11-20. $554.58 spent, 159,884 impressions, 5,857 clicks."
+   },
+   {
+    "source_id": "outcome-report_3276",
+    "detail": "Mumbai qualifying outcome report for ad_34: 126 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1626",
+    "detail": "Eligible case return rate was 36 of 423 over 7 days (ad_34, Mumbai)."
+   },
+   {
+    "source_id": "outcome-report_3280",
+    "detail": "Delhi NCR qualifying outcome report for ad_34: 99 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1628",
+    "detail": "Eligible case return rate was 162 of 2088 over 7 days (ad_34, Delhi NCR)."
+   },
+   {
+    "source_id": "ad-limit_239",
+    "detail": "ad_33 in Mumbai is capped at $75."
+   }
+  ],
+  "rationale": "Ad_33 is the recommended creative as it achieved a lower cost_per_outcome of $3.08 compared to ad_34 in Mumbai, while maintaining an eligible case return rate of 7.55%, which is well within the 10% limit. The current allocation of $75.00 for ad_33 in scope_808 is at the ad cap, and $75.00 remains unallocated due to overrides excluding ad_34 and the existing cap on ad_33. Raising the ad cap for ad_33 in Mumbai would release the remaining budget."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_33",
+   "ad_34"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

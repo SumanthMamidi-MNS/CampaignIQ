@@ -1,0 +1,874 @@
+{
+ "case_id": "case_10",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:09+00:00",
+ "finished_at": "2026-12-13T08:42:11+00:00",
+ "request": {
+  "case_id": "case_10",
+  "campaign_id": "campaign_09",
+  "question": "A regional buyer can keep the Fold8 creative the same across both bookings if the local evidence supports it. Commit the current budget by market and tell me exactly which placement would still have room if finance released another dollar. Use the approved return cohorts in both markets. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-21",
+  "decision_deadline": "2026-03-24",
+  "budget_usd": 177.0,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "fold8_switcher_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_10"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "16 items",
+   "source_ids": [
+    "ad_41",
+    "scope_01",
+    "delivery_159",
+    "outcome-report_318",
+    "secondary-report_177",
+    "ad_42",
+    "delivery_160",
+    "outcome-report_320",
+    "secondary-report_178",
+    "ad_43",
+    "delivery_158",
+    "outcome-report_316",
+    "secondary-report_176",
+    "ad_45",
+    "delivery_157",
+    "outcome-report_314",
+    "secondary-report_175",
+    "scope_36",
+    "delivery_162",
+    "outcome-report_324",
+    "secondary-report_180",
+    "delivery_164",
+    "outcome-report_328",
+    "secondary-report_183",
+    "delivery_161",
+    "outcome-report_322",
+    "secondary-report_179",
+    "delivery_163",
+    "outcome-report_326",
+    "secondary-report_181",
+    "scope_42",
+    "delivery_154",
+    "outcome-report_308",
+    "secondary-report_171",
+    "delivery_153",
+    "outcome-report_306",
+    "secondary-report_170",
+    "delivery_155",
+    "outcome-report_310",
+    "secondary-report_172"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_42",
+    "scope_36"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "scope_01",
+    "scope_36",
+    "scope_42",
+    "scope_45"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_41\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_41"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_42\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_42"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_43\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_43"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_45\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_45"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "16 items",
+   "source_ids": [
+    "ad_45",
+    "delivery_157",
+    "scope_01",
+    "video-segment_115",
+    "video-segment_116",
+    "ad_43",
+    "delivery_158",
+    "video-segment_117",
+    "video-segment_118",
+    "ad_41",
+    "delivery_159",
+    "video-segment_119",
+    "video-segment_120",
+    "ad_42",
+    "delivery_160",
+    "video-segment_121",
+    "video-segment_122",
+    "delivery_161",
+    "scope_36",
+    "video-segment_123",
+    "video-segment_124",
+    "delivery_162",
+    "video-segment_125",
+    "video-segment_126",
+    "delivery_163",
+    "video-segment_127",
+    "video-segment_128",
+    "delivery_164",
+    "video-segment_129",
+    "video-segment_130",
+    "delivery_153",
+    "scope_42",
+    "video-segment_107",
+    "video-segment_108",
+    "delivery_154",
+    "video-segment_109",
+    "video-segment_110",
+    "delivery_155",
+    "video-segment_111",
+    "video-segment_112"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=711a5cf31c1d1d94 chars=17438",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
+   "prompt_sha256": "711a5cf31c1d1d9470a15afc8b5662ae9a83367728396fa98961c6e88719b0eb"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "2 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_42",
+    "scope_36"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_41\", \"ad_42\", \"ad_43\", \"ad_45\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_41\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_41"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_42\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_42"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_43\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_43"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_45\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_45"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_41\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_41",
+    "delivery_159",
+    "scope_01",
+    "video-segment_119",
+    "video-segment_120",
+    "delivery_162",
+    "scope_36",
+    "video-segment_125",
+    "video-segment_126",
+    "delivery_154",
+    "scope_42",
+    "video-segment_109",
+    "video-segment_110",
+    "delivery_165",
+    "scope_45",
+    "video-segment_131",
+    "video-segment_132"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_42\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_42",
+    "delivery_160",
+    "scope_01",
+    "video-segment_121",
+    "video-segment_122",
+    "delivery_164",
+    "scope_36",
+    "video-segment_129",
+    "video-segment_130",
+    "delivery_153",
+    "scope_42",
+    "video-segment_107",
+    "video-segment_108",
+    "delivery_168",
+    "scope_45",
+    "video-segment_137",
+    "video-segment_138"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_43\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_43",
+    "delivery_158",
+    "scope_01",
+    "video-segment_117",
+    "video-segment_118",
+    "delivery_161",
+    "scope_36",
+    "video-segment_123",
+    "video-segment_124",
+    "delivery_155",
+    "scope_42",
+    "video-segment_111",
+    "video-segment_112",
+    "delivery_167",
+    "scope_45",
+    "video-segment_135",
+    "video-segment_136"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_45\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_45",
+    "delivery_157",
+    "scope_01",
+    "video-segment_115",
+    "video-segment_116",
+    "delivery_163",
+    "scope_36",
+    "video-segment_127",
+    "video-segment_128",
+    "delivery_156",
+    "scope_42",
+    "video-segment_113",
+    "video-segment_114",
+    "delivery_166",
+    "scope_45",
+    "video-segment_133",
+    "video-segment_134"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v5 sha256=ce9f94ec2676b085 chars=51220",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 16790,
+   "output_tokens": 225,
+   "cache_hit": false,
+   "latency_ms": 2282,
+   "prompt_sha256": "ce9f94ec2676b085c1f9ca51013e0c98147352110f67b5df8e32f12f7774eaae"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_10",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "allocation_usd": 103.0
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "allocation_usd": 74.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "numerator": 1,
+     "denominator": 14,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "spend_usd": 59.0,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "unit": "percent",
+     "value": 12.5,
+     "numerator": 1,
+     "denominator": 8,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_43",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "spend_usd": 62.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.65,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "unit": "percent",
+     "value": 19.05,
+     "numerator": 4,
+     "denominator": 21,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "spend_usd": 77.0,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.56,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "numerator": 1,
+     "denominator": 15,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "spend_usd": 52.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.06,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "unit": "percent",
+     "value": 19.05,
+     "numerator": 4,
+     "denominator": 21,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_43",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "spend_usd": 66.0,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "spend_usd": 62.0,
+    "qualifying_outcomes": 6,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "fold8_switcher_return_rate",
+     "unit": "percent",
+     "value": 14.29,
+     "numerator": 1,
+     "denominator": 7,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_10",
+    "detail": "Budget is $177.0, objective is cost_per_outcome, cutoff is 2026-03-21, and fold8 switcher return rate must be <= 8.0%."
+   },
+   {
+    "source_id": "scope_36",
+    "detail": "Eligible placement in Texas with a spend cap of $77.0."
+   },
+   {
+    "source_id": "scope_42",
+    "detail": "Eligible placement in California with a spend cap of $103.0."
+   },
+   {
+    "source_id": "outcome-report_324",
+    "detail": "Texas qualifying outcome report for ad_41: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_180",
+    "detail": "Fold8 switcher return rate was 1 of 14 over 7 days (ad_41, Texas)."
+   },
+   {
+    "source_id": "delivery_162",
+    "detail": "ad_41 ran in Texas on 2026-03-09. $64 spent, 7,612 impressions, 147 clicks."
+   },
+   {
+    "source_id": "outcome-report_308",
+    "detail": "California qualifying outcome report for ad_41: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_171",
+    "detail": "Fold8 switcher return rate was 1 of 15 over 7 days (ad_41, California)."
+   },
+   {
+    "source_id": "delivery_154",
+    "detail": "ad_41 ran in California on 2026-03-09. $64 spent, 3,071 impressions, 154 clicks."
+   },
+   {
+    "source_id": "outcome-report_328",
+    "detail": "Texas qualifying outcome report for ad_42: 7 outcomes."
+   },
+   {
+    "source_id": "secondary-report_183",
+    "detail": "Fold8 switcher return rate was 1 of 8 over 7 days (ad_42, Texas)."
+   },
+   {
+    "source_id": "outcome-report_322",
+    "detail": "Texas qualifying outcome report for ad_43: 17 outcomes."
+   },
+   {
+    "source_id": "secondary-report_179",
+    "detail": "Fold8 switcher return rate was 4 of 21 over 7 days (ad_43, Texas)."
+   },
+   {
+    "source_id": "outcome-report_326",
+    "detail": "Texas qualifying outcome report for ad_45: 9 outcomes."
+   },
+   {
+    "source_id": "secondary-report_181",
+    "detail": "Fold8 switcher return rate for ad_45 in Texas is pending. Expected 2026-03-22."
+   },
+   {
+    "source_id": "outcome-report_306",
+    "detail": "California qualifying outcome report for ad_42: 17 outcomes."
+   },
+   {
+    "source_id": "secondary-report_170",
+    "detail": "Fold8 switcher return rate was 4 of 21 over 7 days (ad_42, California)."
+   },
+   {
+    "source_id": "outcome-report_310",
+    "detail": "California qualifying outcome report for ad_43: 9 outcomes."
+   },
+   {
+    "source_id": "secondary-report_172",
+    "detail": "Fold8 switcher return rate for ad_43 in California is pending. Expected 2026-03-22."
+   },
+   {
+    "source_id": "outcome-report_312",
+    "detail": "California qualifying outcome report for ad_45: 6 outcomes."
+   },
+   {
+    "source_id": "secondary-report_174",
+    "detail": "Fold8 switcher return rate was 1 of 7 over 7 days (ad_45, California)."
+   }
+  ],
+  "rationale": "Ad 41 is funded across Texas ($74.0) and California ($103.0) using approved return cohorts because it met the secondary return limit of <= 8.0% in both markets. Remaining budget is $0.0, and scope 36 in Texas still has room of $3.0 if finance released another dollar. Pending results or raised caps would release unallocated funds."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_41",
+   "ad_42",
+   "ad_43",
+   "ad_45"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

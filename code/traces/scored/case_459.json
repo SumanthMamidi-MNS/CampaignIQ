@@ -1,0 +1,498 @@
+{
+ "case_id": "case_459",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:11:03+00:00",
+ "finished_at": "2026-12-13T08:12:03+00:00",
+ "request": {
+  "case_id": "case_459",
+  "campaign_id": "campaign_05",
+  "question": "Can the Postman team run a meaningful opening-copy test by the February 25 readout after funding the supported US general guide? Use the latest eligible enrollment roster and approved slot quotes. Preserve the PDF, CTA and placement. Choose the larger sample if both fit. Count one successfully delivered intended guide per eligible downloader.",
+  "as_of": "2026-02-22",
+  "decision_deadline": "2026-02-25",
+  "budget_usd": 140.0,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_459"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_24",
+    "scope_1305",
+    "delivery_2274",
+    "scope_1306",
+    "delivery_2271",
+    "outcome-report_4771",
+    "secondary-report_2296",
+    "ad_25",
+    "delivery_2272",
+    "outcome-report_4773",
+    "secondary-report_2297",
+    "scope_1307",
+    "delivery_2273",
+    "outcome-report_4775",
+    "secondary-report_2298"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_1306",
+    "ad_24",
+    "ad-limit_701",
+    "ad-limit_700"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 30.0",
+   "source_ids": [
+    "scope_1306"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "scope_1305",
+    "scope_1306",
+    "scope_1307"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_24\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_24"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_25\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_25"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=d0921fbf2643667a chars=12690",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3555,
+   "output_tokens": 482,
+   "cache_hit": false,
+   "latency_ms": 58391,
+   "prompt_sha256": "d0921fbf2643667a2d2d97132f0f08445e5eed3a002b68a72ba05949d831b3f9"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 30.0",
+   "source_ids": [
+    "scope_1306"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_24\", \"ad_25\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_24\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_24"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_25\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_25"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_24\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_25\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test_cost",
+   "input_summary": "{\"per_arm_usd\": 0.0, \"fees_usd\": 28.0, \"arms\": 2, \"start_date\": \"2026-02-22\", \"sample_per_arm\": 24, \"available_per_arm\": 30, \"daily_per_arm\": 12, \"delivery_days\": null, \"review_days\": 2, \"result_need…",
+   "output_summary": "{\"estimated_cost_usd\": 28.0, \"available_for_test_usd\": 30.0, \"fits_budget\": true, \"shortfall_usd\": 0.0, \"room_after_test_usd\": 2.0, \"arms\": 2, \"per_arm_cost_usd\": 0.0, \"per_arm_available_usd\": 15.0, \"per_arm_affordable_usd\": 1.0, \"per_arm_…",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=689a21af818641c4 chars=14599",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4042,
+   "output_tokens": 420,
+   "cache_hit": false,
+   "latency_ms": 1735,
+   "prompt_sha256": "689a21af818641c4be917841c96fd3ffd20feca3af2e2318bc6a3a04abb90db6"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_459",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "allocation_usd": 110.0
+   }
+  ],
+  "unallocated": 30.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "spend_usd": 74.04,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 4.65,
+     "numerator": 2,
+     "denominator": 43,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "spend_usd": 74.04,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 6.38,
+     "numerator": 3,
+     "denominator": 47,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_24",
+    "element": "ad copy",
+    "reference": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+    "proposed_change": "Test an opening emphasizing API ownership and governance.",
+    "reason": "Leverages the existing proven copy from ad_24 to evaluate opening-copy variations while preserving the PDF, CTA, and placement.",
+    "source_id": "ad_24"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Arm A (Ad 24 Copy)",
+     "Arm B (Variant Opening Copy)"
+    ],
+    "varied": [
+     "opening copy"
+    ],
+    "held_fixed": [
+     "PDF",
+     "CTA",
+     "placement"
+    ],
+    "estimated_cost_usd": 28.0,
+    "available_for_test_usd": 30.0,
+    "fits_budget": true,
+    "fits_deadline": false,
+    "sample_per_arm": 24,
+    "fits_sample": true,
+    "delivery_days": 2,
+    "review_days": 2,
+    "result_date": "2026-02-26",
+    "decision_rule": "Switch to Arm B if cost_per_outcome is lower and failed_guide_delivery_rate <= 8.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_459",
+    "detail": "Budget $140, objective cost per outcome, cutoff 2026-02-22; failed guide delivery rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1306",
+    "detail": "Eligible placement in United States. Spend cap $110."
+   },
+   {
+    "source_id": "outcome-report_4771",
+    "detail": "United States qualifying outcome report for ad_24: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2296",
+    "detail": "Failed guide delivery rate was 2 of 43 over 3 days (ad_24, United States)."
+   },
+   {
+    "source_id": "delivery_2271",
+    "detail": "ad_24 ran in United States on 2026-02-11. $74.04 spent, 5,221 impressions, 98 clicks."
+   },
+   {
+    "source_id": "outcome-report_4773",
+    "detail": "United States qualifying outcome report for ad_25: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2297",
+    "detail": "Failed guide delivery rate was 3 of 47 over 3 days (ad_25, United States)."
+   },
+   {
+    "source_id": "ad-limit_701",
+    "detail": "ad_24 in United States is capped at $110."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "Postman creative: Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance."
+   }
+  ],
+  "rationale": "The test fits the budget and sample, but it does not fit the deadline because the result date is 2026-02-26 and the decision deadline is 2026-02-25. Therefore, a meaningful opening-copy test cannot be run by the February 25 readout. Raising the timeline or adjusting the deadline would change the plan."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_24",
+   "ad_25"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

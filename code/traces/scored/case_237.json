@@ -1,0 +1,523 @@
+{
+ "case_id": "case_237",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:37:22+00:00",
+ "finished_at": "2026-12-12T18:38:04+00:00",
+ "request": {
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "question": "We need a London Cadbury Secret Santa placement that works without sound. Check the signed production note against what is actually visible in the first seconds. Which version is bookable, and which on-screen wording must be retained? A claim counts after an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-11",
+  "decision_deadline": "2026-12-13",
+  "budget_usd": 135.0,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_237"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_21",
+    "scope_1181",
+    "delivery_2100",
+    "outcome-report_4412",
+    "secondary-report_2149",
+    "ad_23",
+    "delivery_2101",
+    "outcome-report_4414",
+    "secondary-report_2150",
+    "ad_18",
+    "scope_1182",
+    "delivery_2102",
+    "outcome-report_4416",
+    "secondary-report_2151"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1181",
+    "ad_21",
+    "ad-limit_677",
+    "ad-limit_676",
+    "ad_23",
+    "ad-limit_674",
+    "ad-limit_673"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1181"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1181",
+    "scope_1182"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_18\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_18"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_21\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_21"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_23\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_23"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_21",
+    "delivery_2100",
+    "scope_1181",
+    "video-segment_452",
+    "video-segment_453",
+    "video-segment_454",
+    "video-segment_476",
+    "ad_23",
+    "delivery_2101",
+    "video-segment_455",
+    "video-segment_456",
+    "video-segment_477"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=2ae980a7b40583bb chars=10280",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 3020,
+   "output_tokens": 381,
+   "cache_hit": false,
+   "latency_ms": 40156,
+   "prompt_sha256": "2ae980a7b40583bb6299967957c35818fb9a0458683812cd69321725cd6648e3"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_21\", \"reason\": \"The ad contains audio-dependent content (postal worker speaking) and does not meet the 'works without sound' requirement as effectively as the visual-only…",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1181"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_21\", \"ad_23\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_21\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_21"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_23\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_23"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_21\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_21",
+    "delivery_2100",
+    "scope_1181",
+    "video-segment_452",
+    "video-segment_453",
+    "video-segment_454",
+    "video-segment_476"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_23\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_23",
+    "delivery_2101",
+    "scope_1181",
+    "video-segment_455",
+    "video-segment_456",
+    "video-segment_477"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=949209338615df03 chars=14197",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 4267,
+   "output_tokens": 379,
+   "cache_hit": false,
+   "latency_ms": 2125,
+   "prompt_sha256": "949209338615df03202514c571f7748945a556c9c0c8eef6d77f862805cf1322"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   {
+    "id": "ad_21",
+    "reason": "The ad contains audio-dependent content (postal worker speaking) and does not meet the 'works without sound' requirement as effectively as the visual-only version.",
+    "source_id": "case_237"
+   }
+  ],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_23"
+  ],
+  "allowed_ads_reason": "Ad 23 is the only version that relies on on-screen text and visual cues rather than audio, making it suitable for sound-off environments.",
+  "allowed_ads_source_id": "case_237",
+  "value_per_unit": null,
+  "min_confirmed_outcomes": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_21",
+    "reason": "The ad contains audio-dependent content (postal worker speaking) and does not meet the 'works without sound' requirement as effectively as the visual-only version.",
+    "source_id": "case_237"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_23"
+   ],
+   "reason": "Ad 23 is the only version that relies on on-screen text and visual cues rather than audio, making it suitable for sound-off environments.",
+   "source_id": "case_237"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_237",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1181"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1181"
+    },
+    "spend_usd": 554.64,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "numerator": 18,
+     "denominator": 360,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1181"
+    },
+    "spend_usd": 554.64,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 4.55,
+     "numerator": 12,
+     "denominator": 264,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_23",
+    "element": "on-screen text",
+    "reference": "UK 18+. Ends 20/12/2020. Daily redemption cap applies. Scan QR code. Max 1 bar p mobile number. Visit - www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice.",
+    "proposed_change": "Retain the full legal disclaimer text visible from 00:00.",
+    "reason": "This version is the only one suitable for sound-off environments as it relies on visual cues and on-screen text rather than audio, and the legal text is required for compliance.",
+    "source_id": "ad_23"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_237",
+    "detail": "Budget $135, objective cost per outcome, cutoff 2026-12-11; rejected eligible area claim rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1181",
+    "detail": "Eligible placement in Greater London. Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_4414",
+    "detail": "Greater London qualifying outcome report for ad_23: 108 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2150",
+    "detail": "Rejected eligible area claim rate was 12 of 264 over 3 days (ad_23, Greater London)."
+   },
+   {
+    "source_id": "delivery_2101",
+    "detail": "ad_23 ran in Greater London on 2026-11-29. $554.64 spent, 65,256 impressions, 1,820 clicks."
+   },
+   {
+    "source_id": "outcome-report_4412",
+    "detail": "Greater London qualifying outcome report for ad_21: 108 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2149",
+    "detail": "Rejected eligible area claim rate was 18 of 360 over 3 days (ad_21, Greater London)."
+   },
+   {
+    "source_id": "ad-limit_674",
+    "detail": "ad_23 in Greater London is capped at $135."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "The creative for ad_23 features visual-only cues and on-screen text, making it the bookable version for sound-off placements."
+   }
+  ],
+  "rationale": "Ad 23 is the only bookable version for sound-off environments, as ad 21 was excluded due to its reliance on audio. The full $135 budget is allocated to ad 23 in Greater London, which meets the secondary metric limit of 4.55% against the 8% threshold. No further allocation is possible as the ad cap has been reached."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_21",
+   "ad_23"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

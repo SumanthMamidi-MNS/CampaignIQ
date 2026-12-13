@@ -1,0 +1,674 @@
+{
+ "case_id": "case_06",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:41:48+00:00",
+ "finished_at": "2026-12-13T08:42:09+00:00",
+ "request": {
+  "case_id": "case_06",
+  "campaign_id": "campaign_05",
+  "question": "Postman's account lead wants one cost-per-download figure for the ad you would renew across the United States and Canada. Build it from the two approved deliveries and explain how that figure differs from the form-submission story. Then split the $160 using each market's own failed-delivery check and cap. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": 160.0,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "guide_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 7.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_06"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "16 items",
+   "source_ids": [
+    "ad_24",
+    "scope_02",
+    "delivery_85",
+    "outcome-report_170",
+    "secondary-report_94",
+    "ad_25",
+    "delivery_87",
+    "outcome-report_174",
+    "secondary-report_96",
+    "ad_26",
+    "delivery_88",
+    "outcome-report_176",
+    "secondary-report_98",
+    "ad_27",
+    "delivery_86",
+    "outcome-report_172",
+    "secondary-report_95",
+    "scope_10",
+    "delivery_90",
+    "outcome-report_180",
+    "secondary-report_100",
+    "delivery_92",
+    "outcome-report_184",
+    "secondary-report_102",
+    "delivery_89",
+    "outcome-report_178",
+    "secondary-report_99",
+    "delivery_91",
+    "outcome-report_182",
+    "secondary-report_101",
+    "scope_91",
+    "delivery_97",
+    "outcome-report_194",
+    "secondary-report_108",
+    "delivery_98",
+    "outcome-report_196",
+    "secondary-report_109",
+    "delivery_100",
+    "outcome-report_200",
+    "secondary-report_111"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_02",
+    "scope_104"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "scope_02",
+    "scope_10",
+    "scope_91",
+    "scope_104"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_24\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_24"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_25\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_25"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_26\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_26"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_27\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_27"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=7dabe5451f76ca7d chars=16095",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 15,
+   "prompt_sha256": "7dabe5451f76ca7df301a12d43fc6c68bcf5af1c031cb638aaac0f6c371e603e"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "2 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_02",
+    "scope_104"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_27\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_27\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_27"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_27\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v5 sha256=2725304a714ab674 chars=19420",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 5443,
+   "output_tokens": 225,
+   "cache_hit": false,
+   "latency_ms": 20531,
+   "prompt_sha256": "2725304a714ab6743530c37229bf4342717e7a88d1abe20420d12cfeedb400a7"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_06",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "allocation_usd": 74.0
+   },
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "allocation_usd": 86.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "spend_usd": 56.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.8,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "unit": "percent",
+     "value": 20.0,
+     "numerator": 5,
+     "denominator": 25,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "spend_usd": 63.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_26",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "spend_usd": 76.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.85,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "numerator": 1,
+     "denominator": 14,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "spend_usd": 51.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "unit": "percent",
+     "value": 5.26,
+     "numerator": 1,
+     "denominator": 19,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "spend_usd": 71.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "spend_usd": 69.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "numerator": 1,
+     "denominator": 13,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_26",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "spend_usd": 52.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "unit": "percent",
+     "value": 20.0,
+     "numerator": 5,
+     "denominator": 25,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "spend_usd": 54.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "guide_delivery_failure_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "numerator": 1,
+     "denominator": 20,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_06",
+    "detail": "Budget $160, objective cost per outcome, cutoff 2026-02-04; guide delivery failure rate must be <= 7%."
+   },
+   {
+    "source_id": "scope_02",
+    "detail": "Eligible placement in United States. Spend cap $74."
+   },
+   {
+    "source_id": "scope_104",
+    "detail": "Eligible placement in Canada. Spend cap $95."
+   },
+   {
+    "source_id": "outcome-report_172",
+    "detail": "United States qualifying outcome report for ad_27: 18 outcomes."
+   },
+   {
+    "source_id": "secondary-report_95",
+    "detail": "Guide delivery failure rate was 1 of 19 over 3 days (ad_27, United States)."
+   },
+   {
+    "source_id": "delivery_86",
+    "detail": "ad_27 ran in United States on 2026-01-22. $51 spent, 4,540 impressions, 58 clicks."
+   },
+   {
+    "source_id": "outcome-report_188",
+    "detail": "Canada qualifying outcome report for ad_27: 19 outcomes."
+   },
+   {
+    "source_id": "secondary-report_104",
+    "detail": "Guide delivery failure rate was 1 of 20 over 3 days (ad_27, Canada)."
+   },
+   {
+    "source_id": "delivery_94",
+    "detail": "ad_27 ran in Canada on 2026-01-24. $54 spent, 9,025 impressions, 136 clicks."
+   },
+   {
+    "source_id": "outcome-report_170",
+    "detail": "United States qualifying outcome report for ad_24: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_94",
+    "detail": "Guide delivery failure rate was 5 of 25 over 3 days (ad_24, United States)."
+   },
+   {
+    "source_id": "outcome-report_174",
+    "detail": "United States qualifying outcome report for ad_25: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_96",
+    "detail": "Guide delivery failure rate for ad_25 in United States is pending. Expected 2026-02-05."
+   },
+   {
+    "source_id": "outcome-report_176",
+    "detail": "United States qualifying outcome report for ad_26: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_98",
+    "detail": "Guide delivery failure rate was 1 of 14 over 3 days (ad_26, United States)."
+   },
+   {
+    "source_id": "outcome-report_190",
+    "detail": "Canada qualifying outcome report for ad_24: 15 outcomes."
+   },
+   {
+    "source_id": "secondary-report_105",
+    "detail": "Guide delivery failure rate for ad_24 in Canada is pending. Expected 2026-02-05."
+   },
+   {
+    "source_id": "outcome-report_192",
+    "detail": "Canada qualifying outcome report for ad_25: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_107",
+    "detail": "Guide delivery failure rate was 1 of 13 over 3 days (ad_25, Canada)."
+   },
+   {
+    "source_id": "outcome-report_186",
+    "detail": "Canada qualifying outcome report for ad_26: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_103",
+    "detail": "Guide delivery failure rate was 5 of 25 over 3 days (ad_26, Canada)."
+   }
+  ],
+  "rationale": "Ad_27 is funded across both markets with $74.00 allocated to scope_02 and $86.00 allocated to scope_104, fully utilizing the $160.00 budget. Both markets met the guide delivery failure rate limit of <= 7% (5.26% in the United States and 5.0% in Canada). Unallocated funds remain at $0.00 and would be released by raising scope caps or budget."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_27"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

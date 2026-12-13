@@ -1,0 +1,480 @@
+{
+ "case_id": "case_366",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:30:55+00:00",
+ "finished_at": "2026-12-13T08:32:04+00:00",
+ "request": {
+  "case_id": "case_366",
+  "campaign_id": "campaign_06",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": 145.0,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_366",
+    "ad_28"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_28",
+    "scope_517",
+    "delivery_1101",
+    "outcome-report_2291",
+    "ad_29",
+    "delivery_1102",
+    "outcome-report_2290",
+    "secondary-report_1171",
+    "scope_518",
+    "delivery_1103",
+    "outcome-report_2294",
+    "secondary-report_1172"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_517",
+    "ad_29",
+    "ad-limit_106"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 73.0",
+   "source_ids": [
+    "scope_517"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_517",
+    "scope_518"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_28\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_28"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_29\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_29"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=16fea72a9648efb9 chars=11541",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3253,
+   "output_tokens": 296,
+   "cache_hit": false,
+   "latency_ms": 67141,
+   "prompt_sha256": "16fea72a9648efb90be939250efddb3ed0c1a1d2f7a73ee60290c531435b5300"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 73.0",
+   "source_ids": [
+    "scope_517"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_28\", \"ad_29\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": true}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "conditional_test",
+   "input_summary": "follow-up test for ad_28 only if the current cohort has a settled count of zero",
+   "output_summary": "met=False status=pending count=None report=outcome-report_2291: Condition not met: the latest visible report outcome-report_2291 for four distinct lines active and ports complete on ad_28 is pending (settles 2026-03-16), so a settled count…",
+   "source_ids": [
+    "outcome-report_2291"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_28\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_28"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_29\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_29"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_28\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_29\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v4 sha256=4cacb59e27466790 chars=15020",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4091,
+   "output_tokens": 672,
+   "cache_hit": false,
+   "latency_ms": 2328,
+   "prompt_sha256": "4cacb59e27466790ffe8135da1a699162ce8d905ec40a82cf51c020b6cd5a821"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_366",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "allocation_usd": 72.0
+   }
+  ],
+  "unallocated": 73.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "spend_usd": 518.6,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "spend_usd": 615.8,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.26,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "numerator": 40,
+     "denominator": 530,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "ad copy",
+    "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "proposed_change": "Refine copy to emphasize checking compatibility and terms before transferring numbers, similar to ad_29.",
+    "reason": "ad_28 is currently pending and cannot be revised until its cohort settles on 2026-03-16.",
+    "source_id": "outcome-report_2291"
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "element": "image detail",
+    "reference": "Solid vibrant blue background with light blue curved swoosh graphic at the bottom.",
+    "proposed_change": "Highlight four colorful smartphones clustered together on a solid vibrant blue background with light blue curved swoosh graphic.",
+    "reason": "ad_29 successfully delivered 60 outcomes with a 7.55% number transfer failure rate.",
+    "source_id": "outcome-report_2290"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_366",
+    "detail": "Budget $145, objective cost per outcome, cutoff 2026-03-11; number transfer failure rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_517",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap n/a."
+   },
+   {
+    "source_id": "outcome-report_2290",
+    "detail": "Dallas–Fort Worth qualifying outcome report for ad_29: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1171",
+    "detail": "Number transfer failure rate was 40 of 530 over 3 days (ad_29, Dallas–Fort Worth)."
+   },
+   {
+    "source_id": "delivery_1102",
+    "detail": "ad_29 ran in Dallas–Fort Worth on 2026-02-25. $615.80 spent, 46,393 impressions, 2,357 clicks."
+   },
+   {
+    "source_id": "outcome-report_2291",
+    "detail": "Dallas–Fort Worth qualifying outcome for ad_28 is pending (settles 2026-03-16)."
+   },
+   {
+    "source_id": "ad-limit_106",
+    "detail": "ad_29 in Dallas–Fort Worth is capped at $72."
+   }
+  ],
+  "rationale": "We commit $72.00 to ad_29 under scope_517 while $73.00 remains unallocated due to ad caps. No test can be proposed for ad_28 because outcome-report_2291 is pending and settles on 2026-03-16, meaning the condition for a settled count of zero is not met. A raised cap or cleared report would release the remaining budget."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_28",
+   "ad_29"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": true
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": true,
+  "new_creative_brief": true
+ },
+ "conditional_test": {
+  "applies": true,
+  "ad_id": "ad_28",
+  "met": false,
+  "status": "pending",
+  "count": null,
+  "report_id": "outcome-report_2291",
+  "delivery_id": "delivery_1101",
+  "scope_id": "scope_517",
+  "reported_on": "2026-03-08",
+  "settles_on": "2026-03-16",
+  "note": "Condition not met: the latest visible report outcome-report_2291 for four distinct lines active and ports complete on ad_28 is pending (settles 2026-03-16), so a settled count of zero cannot be confirmed by 2026-03-11; do not propose a test."
+ },
+ "required_outputs_missing": []
+}

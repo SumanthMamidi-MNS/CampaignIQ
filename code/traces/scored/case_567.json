@@ -1,0 +1,438 @@
+{
+ "case_id": "case_567",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T19:27:53+00:00",
+ "finished_at": "2026-12-12T19:31:31+00:00",
+ "request": {
+  "case_id": "case_567",
+  "campaign_id": "campaign_08",
+  "question": "Which additional spend can we actually use for first completed eligible trade-in estimates before the next operating cutoff? Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-05",
+  "decision_deadline": "2026-11-09",
+  "budget_usd": 155.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_567"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_37",
+    "scope_1025",
+    "delivery_1873",
+    "outcome-report_3938",
+    "secondary-report_1942",
+    "ad_38",
+    "scope_1026",
+    "delivery_1874",
+    "outcome-report_3940",
+    "secondary-report_1943"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1025",
+    "ad_37",
+    "ad-limit_443",
+    "ad-limit_442",
+    "ad-limit_444",
+    "scope_1026",
+    "ad_38",
+    "ad-limit_445"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1025"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1025",
+    "scope_1026"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_37\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_37"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_38\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_38"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=0c14a0be6b1cf17f chars=8769",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 2421,
+   "output_tokens": 578,
+   "cache_hit": false,
+   "latency_ms": 23735,
+   "prompt_sha256": "0c14a0be6b1cf17f3b12925db467ee2c598c2ba7efad8e8baf0c22c256640201"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1025"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_37\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_37"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=287141caa75a9385 chars=10325",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 2656,
+   "output_tokens": 557,
+   "cache_hit": false,
+   "latency_ms": 124046,
+   "prompt_sha256": "287141caa75a938567e1f98e579843820e31b4ab64c103e38d96361f9101063b"
+  },
+  {
+   "type": "validator",
+   "name": "compose_sanitize",
+   "input_summary": "",
+   "output_summary": "[{\"field\": \"evidence_ref_details\", \"item\": \"ad_38/scope_1026\", \"reason\": \"unknown source_id ad_38/scope_1026\"}]",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose_repair",
+   "input_summary": "prompt compose_repair-v2 sha256=dff8f3832cac0885 chars=10994",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "groq",
+   "model": "qwen/qwen3.8-27b",
+   "input_tokens": 2955,
+   "output_tokens": 157,
+   "cache_hit": false,
+   "latency_ms": 70125,
+   "prompt_sha256": "dff8f3832cac0885bdbe0dd307524a8dea2f3f1e0ff7b183d19b3d0762c8b0b9"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_567",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1025"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1025"
+    },
+    "spend_usd": 1049.22,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 4.6,
+     "numerator": 36,
+     "denominator": 783,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1026"
+    },
+    "spend_usd": 1049.22,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 14.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 5.26,
+     "numerator": 45,
+     "denominator": 855,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_567",
+    "detail": "Budget $155, objective cost per outcome, cutoff 2026-11-05; invalid estimate rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1025",
+    "detail": "Eligible placement in California. Spend cap n/a."
+   },
+   {
+    "source_id": "scope_1026",
+    "detail": "Eligible placement in New York. Spend cap n/a."
+   },
+   {
+    "source_id": "outcome-report_3938",
+    "detail": "California qualifying outcome report for ad_37: 126 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1942",
+    "detail": "Invalid estimate rate was 36 of 783 over 3 days (ad_37, California)."
+   },
+   {
+    "source_id": "delivery_1873",
+    "detail": "ad_37 ran in California on 2026-10-22. $1049.22 spent, 80,235 impressions, 3,221 clicks."
+   },
+   {
+    "source_id": "outcome-report_3940",
+    "detail": "New York qualifying outcome report for ad_38: 72 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1943",
+    "detail": "Invalid estimate rate was 45 of 855 over 3 days (ad_38, New York)."
+   },
+   {
+    "source_id": "ad-limit_443",
+    "detail": "ad_37 in California is capped at $155, fully funded."
+   },
+   {
+    "source_id": "ad-limit_444",
+    "detail": "ad_37 in California is capped at $155. Effective 2026-11-10, after the cutoff, so not applied."
+   },
+   {
+    "source_id": "ad-limit_445",
+    "detail": "ad_38 in New York is capped at $77."
+   }
+  ],
+  "rationale": "All $155 of the budget is already allocated to ad_37 and the ad cap is reached, leaving $0 unallocated. ad_38 could not be funded because the budget was exhausted, so no additional spend is available before the 2026-11-05 cutoff. The first completed eligible trade‑in estimate (126 outcomes for ad_37) already consumes the entire allocated spend."
+ },
+ "interpret_needs": {
+  "creative_inspection": [],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

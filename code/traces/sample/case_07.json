@@ -1,0 +1,703 @@
+{
+ "case_id": "case_07",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:41:48+00:00",
+ "finished_at": "2026-12-13T08:42:09+00:00",
+ "request": {
+  "case_id": "case_07",
+  "campaign_id": "campaign_06",
+  "question": "The AT&T deck counts individual phone activity. Billing will credit a household after all four lines are active and the required ports are complete. Approve the Dallas–Fort Worth and Houston bookings from the $200 available. Give billing the combined historical household count for the booked ads and the transfer failure rate across their reviewed cohorts. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-10",
+  "decision_deadline": "2026-03-14",
+  "budget_usd": 200.0,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "port_completion_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 14.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_07"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "16 items",
+   "source_ids": [
+    "ad_28",
+    "scope_31",
+    "delivery_108",
+    "outcome-report_216",
+    "secondary-report_120",
+    "ad_29",
+    "delivery_106",
+    "outcome-report_212",
+    "secondary-report_118",
+    "ad_30",
+    "delivery_107",
+    "outcome-report_214",
+    "secondary-report_119",
+    "ad_31",
+    "delivery_105",
+    "outcome-report_210",
+    "secondary-report_117",
+    "scope_48",
+    "delivery_110",
+    "outcome-report_220",
+    "secondary-report_122",
+    "delivery_109",
+    "outcome-report_218",
+    "secondary-report_121",
+    "delivery_112",
+    "outcome-report_224",
+    "secondary-report_125",
+    "delivery_111",
+    "outcome-report_222",
+    "secondary-report_123",
+    "scope_52",
+    "delivery_113",
+    "outcome-report_226",
+    "secondary-report_126",
+    "delivery_114",
+    "outcome-report_228",
+    "secondary-report_127",
+    "delivery_115",
+    "outcome-report_230",
+    "secondary-report_128"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 57.0",
+   "source_ids": [
+    "scope_92",
+    "scope_48"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "scope_31",
+    "scope_48",
+    "scope_52",
+    "scope_92"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_28\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_28"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_29\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_29"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_30\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_30"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_31\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_31"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "8 items",
+   "source_ids": [
+    "ad_29",
+    "delivery_106",
+    "scope_31",
+    "video-segment_79",
+    "video-segment_80",
+    "ad_30",
+    "delivery_107",
+    "video-segment_81",
+    "video-segment_82",
+    "delivery_109",
+    "scope_48",
+    "video-segment_83",
+    "video-segment_84",
+    "delivery_112",
+    "video-segment_85",
+    "video-segment_86",
+    "delivery_114",
+    "scope_52",
+    "video-segment_87",
+    "video-segment_88",
+    "delivery_115",
+    "video-segment_89",
+    "video-segment_90",
+    "delivery_103",
+    "scope_92",
+    "video-segment_75",
+    "video-segment_76",
+    "delivery_104",
+    "video-segment_77",
+    "video-segment_78"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=00e40f25e5e45d52 chars=16998",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
+   "prompt_sha256": "00e40f25e5e45d5247571ce7dfe7e15f9807cc1c917c82cebb35873349f1445c"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "2 funded, unallocated 57.0",
+   "source_ids": [
+    "scope_92",
+    "scope_48"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_31\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_31"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_28\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_28"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v5 sha256=9d01558f0ca81dcf chars=21999",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 6262,
+   "output_tokens": 222,
+   "cache_hit": false,
+   "latency_ms": 20437,
+   "prompt_sha256": "9d01558f0ca81dcf2c506d71883289eab32290b12ff989901f25c0a01eb2d870"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "min_confirmed_outcomes": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_07",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "allocation_usd": 65.0
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "allocation_usd": 78.0
+   }
+  ],
+  "unallocated": 57.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "numerator": 1,
+     "denominator": 14,
+     "status": "confirmed",
+     "limit": 14.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "unit": "percent",
+     "value": 17.65,
+     "numerator": 3,
+     "denominator": 17,
+     "status": "confirmed",
+     "limit": 14.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_30",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 62.0,
+    "qualifying_outcomes": 5,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 12.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "unit": "percent",
+     "value": 16.67,
+     "numerator": 1,
+     "denominator": 6,
+     "status": "confirmed",
+     "limit": 14.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 70.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 14.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 66.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.71,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "unit": "percent",
+     "value": 17.65,
+     "numerator": 3,
+     "denominator": 17,
+     "status": "confirmed",
+     "limit": 14.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 14.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_30",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 69.0,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.86,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "unit": "percent",
+     "value": 12.5,
+     "numerator": 1,
+     "denominator": 8,
+     "status": "confirmed",
+     "limit": 14.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 66.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.08,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "numerator": 1,
+     "denominator": 14,
+     "status": "confirmed",
+     "limit": 14.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_07",
+    "detail": "Budget $200, objective cost per outcome, cutoff 2026-03-10; port completion failure rate must be <= 14%."
+   },
+   {
+    "source_id": "scope_48",
+    "detail": "Eligible placement in Houston. Spend cap $78."
+   },
+   {
+    "source_id": "scope_92",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $65."
+   },
+   {
+    "source_id": "outcome-report_220",
+    "detail": "Houston qualifying outcome report for ad_28: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_122",
+    "detail": "Port completion failure rate was 1 of 14 over 3 days (ad_28, Houston)."
+   },
+   {
+    "source_id": "delivery_110",
+    "detail": "ad_28 ran in Houston on 2026-02-26. $73 spent, 8,834 impressions, 117 clicks."
+   },
+   {
+    "source_id": "outcome-report_204",
+    "detail": "Dallas–Fort Worth qualifying outcome report for ad_31: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_113",
+    "detail": "Port completion failure rate was 1 of 14 over 3 days (ad_31, Dallas–Fort Worth)."
+   },
+   {
+    "source_id": "delivery_102",
+    "detail": "ad_31 ran in Dallas–Fort Worth on 2026-02-26. $66 spent, 4,362 impressions, 94 clicks."
+   },
+   {
+    "source_id": "outcome-report_218",
+    "detail": "Houston qualifying outcome report for ad_29: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_121",
+    "detail": "Port completion failure rate was 3 of 17 over 3 days (ad_29, Houston)."
+   },
+   {
+    "source_id": "outcome-report_224",
+    "detail": "Houston qualifying outcome report for ad_30: 5 outcomes."
+   },
+   {
+    "source_id": "secondary-report_125",
+    "detail": "Port completion failure rate was 1 of 6 over 3 days (ad_30, Houston)."
+   },
+   {
+    "source_id": "outcome-report_222",
+    "detail": "Houston qualifying outcome report for ad_31: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_123",
+    "detail": "Port completion failure rate for ad_31 in Houston is pending. Expected 2026-03-11."
+   },
+   {
+    "source_id": "outcome-report_202",
+    "detail": "Dallas–Fort Worth qualifying outcome report for ad_28: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_112",
+    "detail": "Port completion failure rate was 3 of 17 over 3 days (ad_28, Dallas–Fort Worth)."
+   },
+   {
+    "source_id": "outcome-report_206",
+    "detail": "Dallas–Fort Worth qualifying outcome report for ad_29: 8 outcomes."
+   },
+   {
+    "source_id": "secondary-report_114",
+    "detail": "Port completion failure rate for ad_29 in Dallas–Fort Worth is pending. Expected 2026-03-11."
+   },
+   {
+    "source_id": "outcome-report_208",
+    "detail": "Dallas–Fort Worth qualifying outcome report for ad_30: 7 outcomes."
+   },
+   {
+    "source_id": "secondary-report_116",
+    "detail": "Port completion failure rate was 1 of 8 over 3 days (ad_30, Dallas–Fort Worth)."
+   }
+  ],
+  "rationale": "Approved ad_31 in Dallas–Fort Worth ($65) and ad_28 in Houston ($78) under the $200 budget after confirming their secondary port completion failure rates met the 14% limit. Total allocated is $143.00, leaving $57.00 unallocated due to scope room limits and secondary metric failures or pending status on other ads. Raising scope caps or clearing pending secondary reports would release the remaining funds."
+ },
+ "interpret_needs": {
+  "creative_inspection": [],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

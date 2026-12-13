@@ -1,0 +1,496 @@
+{
+ "case_id": "case_432",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:30:56+00:00",
+ "finished_at": "2026-12-13T08:32:05+00:00",
+ "request": {
+  "case_id": "case_432",
+  "campaign_id": "campaign_04",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "budget_usd": 135.0,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_432",
+    "ad_21"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_21",
+    "scope_552",
+    "delivery_1154",
+    "outcome-report_2411",
+    "ad_23",
+    "delivery_1155",
+    "outcome-report_2410",
+    "secondary-report_1224",
+    "scope_553",
+    "delivery_1156",
+    "outcome-report_2414",
+    "secondary-report_1225"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_552",
+    "ad_23",
+    "ad-limit_112"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 68.0",
+   "source_ids": [
+    "scope_552"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_552",
+    "scope_553"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_21\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_21"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_23\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_23"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=9401445e04778120 chars=11499",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3262,
+   "output_tokens": 332,
+   "cache_hit": false,
+   "latency_ms": 66250,
+   "prompt_sha256": "9401445e04778120444a9d2905d350e4e0485911fff941b216ed6d607d7569c8"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 68.0",
+   "source_ids": [
+    "scope_552"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_21\", \"ad_23\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": true}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "conditional_test",
+   "input_summary": "follow-up test for ad_21 only if the current cohort has a settled count of zero",
+   "output_summary": "met=False status=pending count=None report=outcome-report_2411: Condition not met: the latest visible report outcome-report_2411 for confirmed eligible gift claim on ad_21 is pending (settles 2026-12-12), so a settled count of zero cannot …",
+   "source_ids": [
+    "outcome-report_2411"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_21\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_21"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_23\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_23"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_21\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_23\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v4 sha256=3fb71cd0159e860c chars=14970",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4153,
+   "output_tokens": 901,
+   "cache_hit": false,
+   "latency_ms": 2452,
+   "prompt_sha256": "3fb71cd0159e860c5810239723cc28675c8f0d0851890984e1967f56e4d9e6de"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_432",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "allocation_usd": 67.0
+   }
+  ],
+  "unallocated": 68.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 342.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 406.6,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 6.06,
+     "numerator": 30,
+     "denominator": 495,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "opening scene",
+    "reference": "A male postal worker opens a purple Cadbury Secret Santa window and holds up a sign that says 'Send a free gift secretly'.",
+    "proposed_change": "Update the opening scene to match the festive Santa theme used in higher-performing creative.",
+    "reason": "ad_21 launched with a pending outcome report (settles 2026-12-12) while ad_23 successfully secured 50 outcomes.",
+    "source_id": "outcome-report_2411"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "scene or image",
+    "reference": "A purple background with snow falling, text at the top, and Santa peeking in from the right edge.",
+    "proposed_change": "Create a new 10-second video featuring a purple background with snow falling and Santa peeking in from the right edge.",
+    "reason": "ad_23 achieved 50 outcomes and met the secondary limit with a rejected eligible area claim rate of 6.06% under scope_552.",
+    "source_id": "secondary-report_1224"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "headline or copy",
+    "reference": "Send a free gift secretly to someone special.",
+    "proposed_change": "Use the headline 'Send a free gift secretly to someone special.'",
+    "reason": "This copy aligns with ad_23 which successfully delivered confirmed eligible gift claims.",
+    "source_id": "secondary-report_1224"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "call to action",
+    "reference": "Search Cadbury Secret Santa",
+    "proposed_change": "Set the call to action to 'Search Cadbury Secret Santa'.",
+    "reason": "ad_23 utilized this CTA and achieved positive results in Greater London.",
+    "source_id": "secondary-report_1224"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_432",
+    "detail": "Budget $135, objective cost per outcome, cutoff 2026-12-09; rejected eligible area claim rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_552",
+    "detail": "Eligible placement in Greater London. Spend cap n/a."
+   },
+   {
+    "source_id": "outcome-report_2410",
+    "detail": "Greater London qualifying outcome report for ad_23: 50 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1224",
+    "detail": "Rejected eligible area claim rate was 30 of 495 over 3 days (ad_23, Greater London)."
+   },
+   {
+    "source_id": "delivery_1155",
+    "detail": "ad_23 ran in Greater London on 2026-11-26. $406.60 spent, 29,012 impressions, 995 clicks."
+   },
+   {
+    "source_id": "outcome-report_2411",
+    "detail": "Greater London qualifying outcome for ad_21 is pending (settles 2026-12-12)."
+   },
+   {
+    "source_id": "ad-limit_112",
+    "detail": "ad_23 in Greater London is capped at $67."
+   }
+  ],
+  "rationale": "We committed $67.0 out of the $135.0 budget to ad_23 in Greater London, leaving $68.0 unallocated due to ad capping. Ad_21 cannot be revised or tested with a follow-up test because its current cohort outcome report is pending until 2026-12-12 (conditional test condition not met per report outcome-report_2411). Unallocated funds will remain unallocated until the pending report clears or caps change."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_21",
+   "ad_23"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": true
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": true,
+  "new_creative_brief": true
+ },
+ "conditional_test": {
+  "applies": true,
+  "ad_id": "ad_21",
+  "met": false,
+  "status": "pending",
+  "count": null,
+  "report_id": "outcome-report_2411",
+  "delivery_id": "delivery_1154",
+  "scope_id": "scope_552",
+  "reported_on": "2026-12-06",
+  "settles_on": "2026-12-12",
+  "note": "Condition not met: the latest visible report outcome-report_2411 for confirmed eligible gift claim on ad_21 is pending (settles 2026-12-12), so a settled count of zero cannot be confirmed by 2026-12-09; do not propose a test."
+ },
+ "required_outputs_missing": []
+}

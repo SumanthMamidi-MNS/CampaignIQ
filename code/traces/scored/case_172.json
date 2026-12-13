@@ -1,0 +1,505 @@
+{
+ "case_id": "case_172",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:30:34+00:00",
+ "finished_at": "2026-12-13T08:30:55+00:00",
+ "request": {
+  "case_id": "case_172",
+  "campaign_id": "campaign_17",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "budget_usd": 155.0,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_172",
+    "ad_75"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_75",
+    "scope_406",
+    "delivery_932",
+    "outcome-report_1903",
+    "secondary-report_1001",
+    "ad_76",
+    "delivery_933",
+    "outcome-report_1901",
+    "secondary-report_1002",
+    "scope_407",
+    "delivery_934",
+    "outcome-report_1905",
+    "secondary-report_1003"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_406",
+    "ad_76",
+    "ad-limit_88"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 78.0",
+   "source_ids": [
+    "scope_406"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_406",
+    "scope_407"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_75\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_75"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_76\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_76"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=61272511211642e0 chars=11344",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3262,
+   "output_tokens": 315,
+   "cache_hit": false,
+   "latency_ms": 18937,
+   "prompt_sha256": "61272511211642e0541c0b9e1243320e1ed69e7e09eb33552eac41ce1eca4596"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 78.0",
+   "source_ids": [
+    "scope_406"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_75\", \"ad_76\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": true}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "conditional_test",
+   "input_summary": "follow-up test for ad_75 only if the current cohort has a settled count of zero",
+   "output_summary": "met=True status=settled count=0 report=outcome-report_1903: Condition met: the latest visible report outcome-report_1903 for attended eligible kangoo e tech test drive on ad_75 (delivery delivery_932, scope_406) is a settled count of 0 as …",
+   "source_ids": [
+    "outcome-report_1903"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_75\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_75"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_76\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_76"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_75\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_76\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v4 sha256=1e1a433c6b5b9502 chars=14523",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3917,
+   "output_tokens": 809,
+   "cache_hit": false,
+   "latency_ms": 2780,
+   "prompt_sha256": "1e1a433c6b5b95029f464e5e739b513246b89a9f22113f24b5620b1ba3a739f2"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_172",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "allocation_usd": 77.0
+   }
+  ],
+  "unallocated": 78.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 448.88,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 15.57,
+     "numerator": 38,
+     "denominator": 244,
+     "status": "confirmed",
+     "limit": 18.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 533.04,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 12.11,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 15.93,
+     "numerator": 72,
+     "denominator": 452,
+     "status": "confirmed",
+     "limit": 18.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "offer and CTA",
+    "reference": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "proposed_change": "Change the copy from a passive information request to a direct test drive booking incentive matching ad_76.",
+    "reason": "ad_75 yielded zero outcomes under outcome-report_1903, whereas ad_76 successfully generated 44 outcomes by driving direct test-drive bookings.",
+    "source_id": "outcome-report_1903"
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "visual background",
+    "reference": "Minimalist gradient grey studio background with soft lighting and floor shadow.",
+    "proposed_change": "Replace the minimalist gradient grey studio background with an urban outdoor street scene.",
+    "reason": "Outdoor context helps commercial buyers visualize the electric van in a real delivery workflow.",
+    "source_id": "case_172"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Studio CTA ad_75",
+     "Urban CTA ad_76 style"
+    ],
+    "varied": [
+     "CTA copy"
+    ],
+    "held_fixed": [
+     "Renault Kangoo E-Tech product offer",
+     "Greater London placement",
+     "audience"
+    ],
+    "decision_rule": "Switch if cost per outcome drops below ad_75's current zero-outcome threshold and dealer no-show rate remains <= 18.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_172",
+    "detail": "Budget $155, objective cost per outcome, cutoff 2026-04-22; dealer no show rate must be <= 18%."
+   },
+   {
+    "source_id": "scope_406",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "outcome-report_1901",
+    "detail": "Greater London qualifying outcome report for ad_76: 44 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1002",
+    "detail": "Dealer no show rate was 72 of 452 over 3 days (ad_76, Greater London)."
+   },
+   {
+    "source_id": "delivery_933",
+    "detail": "ad_76 ran in Greater London on 2026-04-09. $533.04 spent, 41,966 impressions, 1,611 clicks."
+   },
+   {
+    "source_id": "outcome-report_1903",
+    "detail": "Greater London qualifying outcome report for ad_75: 0 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1001",
+    "detail": "Dealer no show rate was 38 of 244 over 3 days (ad_75, Greater London)."
+   },
+   {
+    "source_id": "ad-limit_88",
+    "detail": "ad_76 in Greater London is capped at $77."
+   }
+  ],
+  "rationale": "We allocate $77.0 to ad_76 under scope_406 while ad_75 is skipped due to zero outcomes per outcome-report_1903. $78.0 remains unallocated due to ad caps under scope_406. Raising the ad cap for ad_76 would release the unallocated funds."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_75",
+   "ad_76"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": true
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": true
+ },
+ "conditional_test": {
+  "applies": true,
+  "ad_id": "ad_75",
+  "met": true,
+  "status": "settled",
+  "count": 0,
+  "report_id": "outcome-report_1903",
+  "delivery_id": "delivery_932",
+  "scope_id": "scope_406",
+  "reported_on": "2026-04-21",
+  "settles_on": null,
+  "note": "Condition met: the latest visible report outcome-report_1903 for attended eligible kangoo e tech test drive on ad_75 (delivery delivery_932, scope_406) is a settled count of 0 as of 2026-04-22; include one follow-up creative test for ad_75 that varies a single creative element."
+ },
+ "required_outputs_missing": []
+}

@@ -1,0 +1,550 @@
+{
+ "case_id": "case_541",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:41:31+00:00",
+ "finished_at": "2026-12-13T08:41:45+00:00",
+ "request": {
+  "case_id": "case_541",
+  "campaign_id": "campaign_30",
+  "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer’s first verified result for the assigned workflow after installation.",
+  "as_of": "2026-11-14",
+  "decision_deadline": "2026-11-17",
+  "budget_usd": 130.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_541"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_139",
+    "scope_250",
+    "delivery_711",
+    "outcome-report_1478",
+    "secondary-report_809",
+    "ad_187",
+    "delivery_712",
+    "outcome-report_1480",
+    "secondary-report_810",
+    "ad_140",
+    "scope_251",
+    "delivery_714",
+    "outcome-report_1484",
+    "secondary-report_812",
+    "scope_252",
+    "delivery_713",
+    "outcome-report_1482",
+    "secondary-report_811"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_541",
+    "ad_139",
+    "scope_250",
+    "delivery_711",
+    "outcome-report_1478",
+    "secondary-report_809",
+    "ad_187",
+    "delivery_712",
+    "delivery_713",
+    "outcome-report_1480",
+    "outcome-report_1482",
+    "secondary-report_810",
+    "secondary-report_811",
+    "scope_252"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_250"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "scope_250",
+    "scope_251",
+    "scope_252"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_139\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_139"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_140\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_140"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_187\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_187"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=13f010a905d5a2a7 chars=12507",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
+   "prompt_sha256": "13f010a905d5a2a7c5f8bbdc6165003fc7658d653346695376470ec3f46dfb3b"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_250"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_139\", \"ad_187\"], \"comparisons_to_analyze\": [\"ab-test_541\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "assignment_issue",
+   "input_summary": "non-randomized delivery in ab-test_541",
+   "output_summary": "delivery_713 was not randomly assigned (refill / audience expansion outside the original assignment roster, recorded in a different scope), so pooling it into its arm confounds the comparison; only the randomized blocks are comparable. Rer…",
+   "source_ids": [
+    "ab-test_541",
+    "delivery_713"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_139\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_139"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_187\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_187"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_139\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_187\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v5 sha256=603167322e66317c chars=24396",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 6751,
+   "output_tokens": 755,
+   "cache_hit": false,
+   "latency_ms": 14046,
+   "prompt_sha256": "603167322e66317ce8d3639db745d19f40981a3dc1d588c5d489b8b3888fe8b1"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_541",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "spend_usd": 425.85,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 10.87,
+     "numerator": 30,
+     "denominator": 276,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_187",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "spend_usd": 255.5,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.52,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 11.11,
+     "numerator": 30,
+     "denominator": 270,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_541",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence"
+    ],
+    "held_fixed": [
+     "offer",
+     "CTA",
+     "same media",
+     "original body copy",
+     "same market",
+     "channel",
+     "delivery dates"
+    ],
+    "finding": "Randomized blocks only: arm_01 (ad_139, Northeast) cost $6.55 per outcome (65 outcomes on $425.85); workflow verification failure rate 10.87% (30/276), which meets the <= 12% limit. arm_02 (ad_187, Northeast) cost $8.52 per outcome (30 outcomes on $255.50); workflow verification failure rate 11.11% (30/270), which meets the <= 12% limit. delivery_713 (scope scope_252) is excluded because it was not randomly assigned: refill batch, the record says: A retry invitation used an unlinked roster of returning practice workspaces. The regular treatment block was recorded separately. The pooled lift is therefore not credited to the tested element. On the randomized blocks alone arm_02 is not ahead of arm_01, so no lift shows; do not credit the changed element or promote it, and rerun with random assignment from the original assignment roster (no audience expansion)."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_139",
+     "ad_187"
+    ],
+    "varied": [
+     "The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence"
+    ],
+    "held_fixed": [
+     "random assignment from the original assignment roster (no audience expansion)",
+     "audience",
+     "placement",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if arm_02 achieves a lower cost per outcome and a workflow verification failure rate <= 12.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_541",
+    "detail": "Budget $130, objective cost per outcome, cutoff 2026-11-14; workflow verification failure rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_250",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_1478",
+    "detail": "Northeast qualifying outcome report for ad_139: 65 outcomes."
+   },
+   {
+    "source_id": "secondary-report_809",
+    "detail": "Workflow verification failure rate was 30 of 276 over 3 days (ad_139, Northeast)."
+   },
+   {
+    "source_id": "delivery_711",
+    "detail": "ad_139 ran in Northeast on 2026-10-27. $425.85 spent, 32,123 impressions, 1,000 clicks."
+   },
+   {
+    "source_id": "outcome-report_1480",
+    "detail": "Northeast qualifying outcome report for ad_187: 30 outcomes."
+   },
+   {
+    "source_id": "secondary-report_810",
+    "detail": "Workflow verification failure rate was 30 of 270 over 3 days (ad_187, Northeast)."
+   },
+   {
+    "source_id": "outcome-report_1482",
+    "detail": "Northeast qualifying outcome report for ad_187: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_811",
+    "detail": "Workflow verification failure rate was 25 of 255 over 3 days (ad_187, Northeast)."
+   },
+   {
+    "source_id": "ab-test_541",
+    "detail": "Completed comparison of arm_01, arm_02: The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence."
+   }
+  ],
+  "rationale": "Ad_139 is funded up to the $130 scope cap of scope_250, achieving $6.55 per outcome with a 10.87% verification failure rate. The opening-line experiment is inconclusive because delivery_713 was excluded due to non-random assignment, leaving the randomized blocks showing no lift for arm_02. Unallocated money stays at $0.00 and requires raised scope caps to release. A follow-up test with random assignment from the original assignment roster is proposed to settle the opening-line comparison."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_139",
+   "ad_187"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_541"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "assignment_issue": [
+  {
+   "summary": "delivery_713 was not randomly assigned (refill / audience expansion outside the original assignment roster, recorded in a different scope), so pooling it into its arm confounds the comparison; only the randomized blocks are comparable.",
+   "main_scope": "scope_250",
+   "excluded_delivery_ids": [
+    "delivery_713"
+   ],
+   "compare": "use each arm's randomized_only metrics; do not credit the changed element from the pooled lift"
+  }
+ ],
+ "required_outputs_missing": []
+}

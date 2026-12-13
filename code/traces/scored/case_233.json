@@ -1,0 +1,526 @@
+{
+ "case_id": "case_233",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:08:08+00:00",
+ "finished_at": "2026-12-13T08:08:11+00:00",
+ "request": {
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier. Use the mature evidence to fund the approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps. Assess a separate test slot in Dallas–Fort Worth using the balance after those rollout allocations. A useful comparison requires at least $32 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": 215.0,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_233"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_28",
+    "scope_301",
+    "delivery_771",
+    "outcome-report_1541",
+    "secondary-report_840",
+    "ad_29",
+    "delivery_773",
+    "outcome-report_1545",
+    "secondary-report_842",
+    "scope_302",
+    "delivery_772",
+    "outcome-report_1543",
+    "secondary-report_841"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_301",
+    "ad_28",
+    "ad-limit_31",
+    "ad-limit_30"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 44.0",
+   "source_ids": [
+    "scope_301",
+    "scope_302"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_301",
+    "scope_302"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_28\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_28"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_29\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_29"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=7aaff1e825b7d46e chars=11927",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3383,
+   "output_tokens": 426,
+   "cache_hit": false,
+   "latency_ms": 1577,
+   "prompt_sha256": "7aaff1e825b7d46e150f4330a03533ee88d3014fa6265ddf7a80d2b0006c7af0"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "2 funded, unallocated 44.0",
+   "source_ids": [
+    "scope_301",
+    "scope_302"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_28\", \"ad_29\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_28\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_28"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_29\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_29"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_28\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_29\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test_cost",
+   "input_summary": "{\"per_arm_usd\": 32.0, \"fees_usd\": 0.0, \"arms\": 2, \"start_date\": null, \"sample_per_arm\": null, \"available_per_arm\": null, \"daily_per_arm\": null, \"delivery_days\": null, \"review_days\": null, \"result_nee…",
+   "output_summary": "{\"estimated_cost_usd\": 64.0, \"available_for_test_usd\": 44.0, \"fits_budget\": false, \"shortfall_usd\": 20.0, \"room_after_test_usd\": 0.0, \"arms\": 2, \"per_arm_cost_usd\": 32.0, \"per_arm_available_usd\": 22.0, \"per_arm_affordable_usd\": 22.0, \"per_…",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=65317a4c977c4378 chars=16247",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4633,
+   "output_tokens": 357,
+   "cache_hit": false,
+   "latency_ms": 1467,
+   "prompt_sha256": "65317a4c977c437835cdab1685b4774ac3d988927db26409ad1b1caac5e2d8ee"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_233",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "allocation_usd": 96.0
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "allocation_usd": 75.0
+   }
+  ],
+  "unallocated": 44.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "numerator": 4,
+     "denominator": 53,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.82,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 13.11,
+     "numerator": 8,
+     "denominator": 61,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "numerator": 4,
+     "denominator": 51,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Arm A: Fewer Phones Test",
+     "Arm B: Standard 4-Phone Baseline"
+    ],
+    "varied": [
+     "eligibility threshold (fewer than four eligible phones vs four lines required)"
+    ],
+    "held_fixed": [
+     "placement in Dallas–Fort Worth",
+     "creative assets",
+     "bid strategy"
+    ],
+    "estimated_cost_usd": 64.0,
+    "available_for_test_usd": 44.0,
+    "fits_budget": false,
+    "decision_rule": "Switch if cost per outcome is lower and number transfer failure rate is <= 10.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_233",
+    "detail": "Budget $215, objective cost per outcome, cutoff 2026-03-11; number transfer failure rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_301",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $114."
+   },
+   {
+    "source_id": "scope_302",
+    "detail": "Eligible placement in Houston. Spend cap $75."
+   },
+   {
+    "source_id": "outcome-report_1541",
+    "detail": "Dallas–Fort Worth qualifying outcome report for ad_28: 26 outcomes."
+   },
+   {
+    "source_id": "secondary-report_840",
+    "detail": "Number transfer failure rate was 4 of 53 over 8 days (ad_28, Dallas–Fort Worth)."
+   },
+   {
+    "source_id": "delivery_771",
+    "detail": "ad_28 ran in Dallas–Fort Worth on 2026-02-27. $93 spent, 6,440 impressions, 194 clicks."
+   },
+   {
+    "source_id": "outcome-report_1543",
+    "detail": "Houston qualifying outcome report for ad_29: 21 outcomes."
+   },
+   {
+    "source_id": "secondary-report_841",
+    "detail": "Number transfer failure rate was 4 of 51 over 8 days (ad_29, Houston)."
+   },
+   {
+    "source_id": "delivery_772",
+    "detail": "ad_29 ran in Houston on 2026-02-27. $93 spent, 6,850 impressions, 233 clicks."
+   },
+   {
+    "source_id": "outcome-report_1545",
+    "detail": "Dallas–Fort Worth qualifying outcome report for ad_29: 33 outcomes."
+   },
+   {
+    "source_id": "secondary-report_842",
+    "detail": "Number transfer failure rate was 8 of 61 over 8 days (ad_29, Dallas–Fort Worth)."
+   },
+   {
+    "source_id": "ad-limit_31",
+    "detail": "ad_28 in Dallas–Fort Worth is capped at $96."
+   }
+  ],
+  "rationale": "Funded approved rollout placements in Dallas–Fort Worth ($96.00) and Houston ($75.00) up to their applicable caps, totaling $171.00 out of $215.00. The estimated test cost is $64.00 ($32.00 per arm), which exceeds the available balance of $44.00 (shortfall $20.00, per-arm shortfall $10.00); thus the test does not fit the budget. Raising the budget cap or releasing unallocated funds would enable the test."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_28",
+   "ad_29"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

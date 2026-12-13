@@ -1,0 +1,502 @@
+{
+ "case_id": "case_266",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:40:06+00:00",
+ "finished_at": "2026-12-12T18:41:05+00:00",
+ "request": {
+  "case_id": "case_266",
+  "campaign_id": "campaign_12",
+  "question": "The latest performance deck credits one creative for attended qualified demos. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-14",
+  "decision_deadline": "2026-01-18",
+  "budget_usd": 130.0,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_266"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_54",
+    "scope_810",
+    "delivery_1560",
+    "outcome-report_3283",
+    "secondary-report_1629",
+    "ad_55",
+    "delivery_1561",
+    "outcome-report_3285",
+    "secondary-report_1630",
+    "scope_811",
+    "delivery_1562",
+    "outcome-report_3287",
+    "secondary-report_1631"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_810",
+    "ad_54",
+    "ad-limit_240",
+    "ad_55",
+    "ad-limit_241"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 30.0",
+   "source_ids": [
+    "scope_810",
+    "scope_811"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_810",
+    "scope_811"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_54\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_54"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_55\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_55"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=27c776b74f583ad7 chars=9323",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2730,
+   "output_tokens": 362,
+   "cache_hit": false,
+   "latency_ms": 56406,
+   "prompt_sha256": "27c776b74f583ad77fb129670635fd43fb774a7d9ed59fb906a75eafddc8b42c"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_55\", \"reason\": \"The performance deck credits ad_54 for attended qualified demos; ad_55 has a significantly higher cost per outcome.\", \"source_id\": \"case_266\"}], \"allowed_…",
+   "output_summary": "1 funded, unallocated 65.0",
+   "source_ids": [
+    "scope_810"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_54\", \"ad_55\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_54\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_54"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_55\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_55"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_54\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_55\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=4957895eb70003d1 chars=13062",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 3655,
+   "output_tokens": 207,
+   "cache_hit": false,
+   "latency_ms": 2343,
+   "prompt_sha256": "4957895eb70003d1ca54f2d14eb152e022431fbfde5484e7bbb5eec9657fbd3a"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   {
+    "id": "ad_55",
+    "reason": "The performance deck credits ad_54 for attended qualified demos; ad_55 has a significantly higher cost per outcome.",
+    "source_id": "case_266"
+   }
+  ],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_54"
+  ],
+  "allowed_ads_reason": "Ad_54 is the high-performing creative identified in the performance deck for qualified demos.",
+  "allowed_ads_source_id": "case_266",
+  "value_per_unit": null,
+  "min_confirmed_outcomes": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_55",
+    "reason": "The performance deck credits ad_54 for attended qualified demos; ad_55 has a significantly higher cost per outcome.",
+    "source_id": "case_266"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_54"
+   ],
+   "reason": "Ad_54 is the high-performing creative identified in the performance deck for qualified demos.",
+   "source_id": "case_266"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_266",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "allocation_usd": 65.0
+   }
+  ],
+  "unallocated": 65.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "spend_usd": 365.16,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.02,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.97,
+     "numerator": 46,
+     "denominator": 256,
+     "status": "confirmed",
+     "limit": 20.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "spend_usd": 365.16,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 13.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 15.56,
+     "numerator": 21,
+     "denominator": 135,
+     "status": "confirmed",
+     "limit": 20.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_811"
+    },
+    "spend_usd": 388.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 24.25,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.71,
+     "numerator": 51,
+     "denominator": 288,
+     "status": "confirmed",
+     "limit": 20.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_266",
+    "detail": "The performance deck identifies ad_54 as the high-performing creative for qualified demo attendance, leading to the exclusion of ad_55."
+   },
+   {
+    "source_id": "scope_810",
+    "detail": "Eligible placement in Northeast. Spend cap $65."
+   },
+   {
+    "source_id": "scope_811",
+    "detail": "Eligible placement in West Coast. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3283",
+    "detail": "Northeast qualifying outcome report for ad_54: 52 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1629",
+    "detail": "Qualified demo no show rate was 46 of 256 over 3 days (ad_54, Northeast)."
+   },
+   {
+    "source_id": "delivery_1560",
+    "detail": "ad_54 ran in Northeast on 2025-12-31. $365.16 spent, 19,791 impressions, 1,147 clicks."
+   },
+   {
+    "source_id": "outcome-report_3285",
+    "detail": "Northeast qualifying outcome report for ad_55: 28 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1630",
+    "detail": "Qualified demo no show rate was 21 of 135 over 3 days (ad_55, Northeast)."
+   },
+   {
+    "source_id": "outcome-report_3287",
+    "detail": "West Coast qualifying outcome report for ad_55: 16 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1631",
+    "detail": "Qualified demo no show rate was 51 of 288 over 3 days (ad_55, West Coast)."
+   },
+   {
+    "source_id": "ad-limit_240",
+    "detail": "The allocation for ad_54 in the Northeast is constrained by a $65.00 spend cap."
+   }
+  ],
+  "rationale": "Ad_54 is the sole funded creative because it is the high-performing asset identified in the performance deck, while ad_55 was excluded via override. The total allocated amount is $65.00, leaving $65.00 unallocated due to the $65.00 cap on ad_54 in scope_810. The remaining budget cannot be deployed until the ad cap is raised or additional placements are authorized."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_54",
+   "ad_55"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

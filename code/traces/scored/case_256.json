@@ -1,0 +1,516 @@
+{
+ "case_id": "case_256",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:39:04+00:00",
+ "finished_at": "2026-12-12T18:40:06+00:00",
+ "request": {
+  "case_id": "case_256",
+  "campaign_id": "campaign_19",
+  "question": "The latest performance deck credits one creative for first paid delivered eligible app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-18",
+  "decision_deadline": "2026-11-21",
+  "budget_usd": 120.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_256"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_85",
+    "scope_800",
+    "delivery_1546",
+    "outcome-report_3250",
+    "secondary-report_1615",
+    "ad_86",
+    "delivery_1545",
+    "outcome-report_3248",
+    "secondary-report_1614",
+    "scope_801",
+    "delivery_1547",
+    "outcome-report_3252",
+    "secondary-report_1616"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_800",
+    "ad_85",
+    "ad-limit_231",
+    "ad_86",
+    "ad-limit_230"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 25.0",
+   "source_ids": [
+    "scope_800",
+    "scope_801"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_800",
+    "scope_801"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_85\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_85"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_86\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_86"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=657dd7b05bc273c9 chars=9398",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2792,
+   "output_tokens": 406,
+   "cache_hit": false,
+   "latency_ms": 57639,
+   "prompt_sha256": "657dd7b05bc273c9712fefcdf6a542b7bb584131306230eaf7a5fa3c2a247867"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_85\", \"reason\": \"ad_86 is the higher performing creative for first paid delivered eligible app orders based on cost_per_outcome.\", \"source_id\": \"case_256\"}], \"allowed_ads\"…",
+   "output_summary": "2 funded, unallocated 25.0",
+   "source_ids": [
+    "scope_800",
+    "scope_801"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_85\", \"ad_86\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_85\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_85"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_86\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_86"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_85\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_86\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=f9623558c2938896 chars=12667",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 3626,
+   "output_tokens": 310,
+   "cache_hit": false,
+   "latency_ms": 4171,
+   "prompt_sha256": "f9623558c2938896246a69a14cdd05074f34af661072bea3f9f78687cca26264"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   {
+    "id": "ad_85",
+    "reason": "ad_86 is the higher performing creative for first paid delivered eligible app orders based on cost_per_outcome.",
+    "source_id": "case_256"
+   }
+  ],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_86"
+  ],
+  "allowed_ads_reason": "ad_86 demonstrates superior performance in cost_per_outcome compared to ad_85.",
+  "allowed_ads_source_id": "case_256",
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_85",
+    "reason": "ad_86 is the higher performing creative for first paid delivered eligible app orders based on cost_per_outcome.",
+    "source_id": "case_256"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_86"
+   ],
+   "reason": "ad_86 demonstrates superior performance in cost_per_outcome compared to ad_85.",
+   "source_id": "case_256"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_256",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "allocation_usd": 60.0
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_801"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated": 25.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "spend_usd": 1027.56,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.71,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.65,
+     "numerator": 156,
+     "denominator": 2040,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "spend_usd": 1027.56,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.08,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "numerator": 120,
+     "denominator": 1680,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_801"
+    },
+    "spend_usd": 1091.88,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "numerator": 72,
+     "denominator": 972,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_256",
+    "detail": "Ad_86 is the higher performing creative for first paid delivered eligible app orders based on cost_per_outcome."
+   },
+   {
+    "source_id": "scope_800",
+    "detail": "Eligible placement in Hyderabad. Spend cap $60."
+   },
+   {
+    "source_id": "scope_801",
+    "detail": "Eligible placement in Pune. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3248",
+    "detail": "Hyderabad qualifying outcome report for ad_86: 252 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1614",
+    "detail": "First order delivery failure rate was 7.14% (120 of 1680) for ad_86 in Hyderabad."
+   },
+   {
+    "source_id": "delivery_1545",
+    "detail": "ad_86 ran in Hyderabad on 2026-02-07. $1027.56 spent, 192,842 impressions, 6,311 clicks."
+   },
+   {
+    "source_id": "outcome-report_3252",
+    "detail": "Pune qualifying outcome report for ad_86: 144 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1616",
+    "detail": "First order delivery failure rate was 7.41% (72 of 972) for ad_86 in Pune."
+   },
+   {
+    "source_id": "delivery_1547",
+    "detail": "ad_86 ran in Pune on 2026-02-07. $1091.88 spent, 220,503 impressions, 7,644 clicks."
+   },
+   {
+    "source_id": "outcome-report_3250",
+    "detail": "Hyderabad qualifying outcome report for ad_85: 180 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1615",
+    "detail": "First order delivery failure rate was 156 of 2040 over 3 days (ad_85, Hyderabad)."
+   },
+   {
+    "source_id": "ad-limit_230",
+    "detail": "ad_86 in Hyderabad is capped at $60."
+   }
+  ],
+  "rationale": "Ad_86 is funded as the primary creative because it achieved a lower cost_per_outcome compared to ad_85 while maintaining a delivery failure rate below the 10% limit. The allocation is constrained by a $60 cap in Hyderabad and $35 in Pune, totaling $95.00 of the $120.00 budget; the remaining $25.00 unallocated balance would be released if these placement caps were raised."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_85",
+   "ad_86"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

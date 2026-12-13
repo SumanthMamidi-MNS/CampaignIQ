@@ -1,0 +1,560 @@
+{
+ "case_id": "case_627",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:18:03+00:00",
+ "finished_at": "2026-12-13T08:19:03+00:00",
+ "request": {
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-13",
+  "decision_deadline": "2026-11-16",
+  "budget_usd": 130.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_627"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_202",
+    "scope_1377",
+    "delivery_2369",
+    "outcome-report_5240",
+    "secondary-report_2380",
+    "ad_203",
+    "delivery_2370",
+    "outcome-report_5241",
+    "secondary-report_2381",
+    "ad_141",
+    "scope_1378",
+    "delivery_2371",
+    "outcome-report_4978",
+    "secondary-report_2382"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1377",
+    "ad_202",
+    "ad-limit_837",
+    "ad-limit_833",
+    "ad_203",
+    "ad-limit_838",
+    "ad-limit_835"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_627",
+    "ad_202",
+    "scope_1377",
+    "delivery_2369",
+    "outcome-report_5240",
+    "secondary-report_2380",
+    "ad_203",
+    "delivery_2370",
+    "outcome-report_5241",
+    "secondary-report_2381"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1377"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1377",
+    "scope_1378"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_141\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_141"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_202\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_202"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_203\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_203"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_202",
+    "delivery_2369",
+    "scope_1377",
+    "video-segment_573",
+    "video-segment_574",
+    "video-segment_575",
+    "ad_203",
+    "delivery_2370",
+    "video-segment_576",
+    "video-segment_577",
+    "video-segment_578"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=cba84057298a1f67 chars=14326",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4086,
+   "output_tokens": 343,
+   "cache_hit": false,
+   "latency_ms": 2015,
+   "prompt_sha256": "cba84057298a1f670a56432b7b6a7cc6c8f6a1ef4e64b940fd056ad950b9cf3b"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1377"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_202\", \"ad_203\"], \"comparisons_to_analyze\": [\"ab-test_627\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_202\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_202"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_203\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_203"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_202\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_202",
+    "delivery_2369",
+    "scope_1377",
+    "video-segment_573",
+    "video-segment_574",
+    "video-segment_575"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_203\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_203",
+    "delivery_2370",
+    "scope_1377",
+    "video-segment_576",
+    "video-segment_577",
+    "video-segment_578"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=436e9fade8de0874 chars=26472",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 7978,
+   "output_tokens": 1015,
+   "cache_hit": false,
+   "latency_ms": 57750,
+   "prompt_sha256": "436e9fade8de0874b466561bb445c90e80cf980d0b957d9582ed9adaa79e369e"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_627",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_202",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 47,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 8.2,
+     "numerator": 25,
+     "denominator": 305,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 8.16,
+     "numerator": 24,
+     "denominator": 294,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_203",
+    "element": "release notes draft display",
+    "reference": "00:10-00:12, 'Release notes draft - August 17-21, 2026'",
+    "proposed_change": "Maintain the release notes draft view while tightening the final segment transition to emphasize the August 17-21, 2026 highlights.",
+    "reason": "This segment successfully drove higher outcomes and lower cost per outcome while keeping the workflow verification failure rate well within the limit.",
+    "source_id": "video-segment_578"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_627",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation (full cut)"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_202, Northeast) cost $8.92 per outcome (47 outcomes on $419.46); workflow verification failure rate 8.20% (25/305), which meets the <= 12% limit. arm_02 (ad_203, Northeast) cost $6.55 per outcome (64 outcomes on $419.46); workflow verification failure rate 8.16% (24/294), which meets the <= 12% limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Rollout Baseline",
+     "Tightened Cut"
+    ],
+    "varied": [
+     "final segment presentation duration"
+    ],
+    "held_fixed": [
+     "approved cue",
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if cost per outcome is lower and workflow verification failure rate remains <= 12.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_627",
+    "detail": "Budget $130, objective cost per outcome, cutoff 2026-11-13; workflow verification failure rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1377",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_5241",
+    "detail": "Northeast qualifying outcome report for ad_203: 64 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2381",
+    "detail": "Workflow verification failure rate was 24 of 294 over 3 days (ad_203, Northeast)."
+   },
+   {
+    "source_id": "delivery_2370",
+    "detail": "ad_203 ran in Northeast on 2026-10-27. $419.46 spent, 32,470 impressions, 1,002 clicks."
+   },
+   {
+    "source_id": "outcome-report_5240",
+    "detail": "Northeast qualifying outcome report for ad_202: 47 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2380",
+    "detail": "Workflow verification failure rate was 25 of 305 over 3 days (ad_202, Northeast)."
+   },
+   {
+    "source_id": "ad-limit_838",
+    "detail": "ad_203 in Northeast is capped at $130."
+   },
+   {
+    "source_id": "ad-limit_837",
+    "detail": "ad_202 in Northeast is capped at $130."
+   },
+   {
+    "source_id": "ab-test_627",
+    "detail": "Completed comparison of arm_01, arm_02: presentation (full cut)."
+   },
+   {
+    "source_id": "video-segment_578",
+    "detail": "ad_203 segment 00:10.8–00:11.6: 4630 playbacks at start, 4107 at end, 40 CTA clicks."
+   }
+  ],
+  "rationale": "Ad_203 is funded with $130.0 under scope_1377 because it achieved a lower cost per outcome ($6.55) while satisfying the secondary limit of 8.16% against the <= 12.0% requirement. Total allocated is $130.0 with $0.0 unallocated, bound by the ad cap. Releasing additional funds requires raising the scope or ad cap."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_202",
+   "ad_203"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_627"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

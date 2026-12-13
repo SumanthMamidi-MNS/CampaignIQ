@@ -1,0 +1,639 @@
+{
+ "case_id": "case_13",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:09+00:00",
+ "finished_at": "2026-12-13T08:42:11+00:00",
+ "request": {
+  "case_id": "case_13",
+  "campaign_id": "campaign_12",
+  "question": "Ramp needs a signed media plan before the demo-buy deadline. Explain separately what blocks the Northeast and West Coast. Find one pending Northeast candidate the buyer could revisit before the deadline and state what it would need to clear. Give the amount that can be committed today. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-19",
+  "decision_deadline": "2026-01-22",
+  "budget_usd": 200.0,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 15.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_13"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "16 items",
+   "source_ids": [
+    "ad_54",
+    "scope_25",
+    "delivery_209",
+    "outcome-report_418",
+    "secondary-report_233",
+    "ad_55",
+    "delivery_210",
+    "outcome-report_420",
+    "secondary-report_234",
+    "ad_56",
+    "delivery_211",
+    "outcome-report_422",
+    "secondary-report_235",
+    "ad_57",
+    "delivery_212",
+    "outcome-report_424",
+    "secondary-report_237",
+    "scope_60",
+    "delivery_206",
+    "outcome-report_412",
+    "secondary-report_230",
+    "delivery_208",
+    "outcome-report_416",
+    "secondary-report_232",
+    "delivery_205",
+    "outcome-report_410",
+    "secondary-report_229",
+    "delivery_207",
+    "outcome-report_414",
+    "secondary-report_231",
+    "scope_105",
+    "delivery_204",
+    "outcome-report_408",
+    "secondary-report_228",
+    "delivery_202",
+    "outcome-report_404",
+    "secondary-report_225",
+    "delivery_203",
+    "outcome-report_406",
+    "secondary-report_226"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "0 funded, unallocated 200.0",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "scope_25",
+    "scope_60",
+    "scope_105",
+    "scope_112"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_54\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_54"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_55\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_55"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_56\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_56"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_57\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_57"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=84c5e14137df191e chars=15677",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
+   "prompt_sha256": "84c5e14137df191e776736f77d04adf381404946ceb8704891034321031bc8f5"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "0 funded, unallocated 200.0",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_56\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_56\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_56"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_56\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v5 sha256=1dd6d97e301aa017 chars=18488",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 5049,
+   "output_tokens": 209,
+   "cache_hit": false,
+   "latency_ms": 1687,
+   "prompt_sha256": "1dd6d97e301aa017e353812c45ad5ce6f05c9d25d7d54fbc36a2f40a57054251"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_13",
+  "allocations": [],
+  "unallocated": 200.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 79.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.64,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 15.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 79.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 15.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_56",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 72.0,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 15.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_57",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 55.0,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.86,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 15.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 60.0,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 25.0,
+     "numerator": 2,
+     "denominator": 8,
+     "status": "confirmed",
+     "limit": 15.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 77.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 28.57,
+     "numerator": 4,
+     "denominator": 14,
+     "status": "confirmed",
+     "limit": 15.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_56",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 65.0,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 15.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_57",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 75.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.69,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 25.0,
+     "numerator": 5,
+     "denominator": 20,
+     "status": "confirmed",
+     "limit": 15.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_13",
+    "detail": "Default detail for case_13."
+   },
+   {
+    "source_id": "scope_25",
+    "detail": "Eligible placement in West Coast. Spend cap $85."
+   },
+   {
+    "source_id": "scope_105",
+    "detail": "Eligible placement in Northeast. Spend cap $69."
+   },
+   {
+    "source_id": "outcome-report_418",
+    "detail": "West Coast qualifying outcome report for ad_54: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_233",
+    "detail": "Qualified demo no show rate for ad_54 in West Coast is pending. Expected 2026-01-23."
+   },
+   {
+    "source_id": "outcome-report_420",
+    "detail": "West Coast qualifying outcome report for ad_55: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_234",
+    "detail": "Qualified demo no show rate for ad_55 in West Coast is pending. Expected 2026-01-23."
+   },
+   {
+    "source_id": "outcome-report_422",
+    "detail": "West Coast qualifying outcome report for ad_56: 9 outcomes."
+   },
+   {
+    "source_id": "secondary-report_235",
+    "detail": "Qualified demo no show rate for ad_56 in West Coast is pending. Expected 2026-01-23."
+   },
+   {
+    "source_id": "outcome-report_424",
+    "detail": "West Coast qualifying outcome report for ad_57: 7 outcomes."
+   },
+   {
+    "source_id": "secondary-report_237",
+    "detail": "Qualified demo no show rate for ad_57 in West Coast is pending. Expected 2026-01-23."
+   },
+   {
+    "source_id": "outcome-report_408",
+    "detail": "Northeast qualifying outcome report for ad_54: 7 outcomes."
+   },
+   {
+    "source_id": "secondary-report_228",
+    "detail": "Qualified demo no show rate was 2 of 8 over 3 days (ad_54, Northeast)."
+   },
+   {
+    "source_id": "outcome-report_404",
+    "detail": "Northeast qualifying outcome report for ad_55: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_225",
+    "detail": "Qualified demo no show rate was 4 of 14 over 3 days (ad_55, Northeast)."
+   },
+   {
+    "source_id": "outcome-report_406",
+    "detail": "Northeast qualifying outcome report for ad_56: 8 outcomes."
+   },
+   {
+    "source_id": "secondary-report_226",
+    "detail": "Qualified demo no show rate for ad_56 in Northeast is pending. Expected 2026-01-20."
+   },
+   {
+    "source_id": "outcome-report_402",
+    "detail": "Northeast qualifying outcome report for ad_57: 16 outcomes."
+   },
+   {
+    "source_id": "secondary-report_224",
+    "detail": "Qualified demo no show rate was 5 of 20 over 3 days (ad_57, Northeast)."
+   }
+  ],
+  "rationale": "West Coast is blocked because all secondary metrics are pending and expected on 2026-01-23, past the decision deadline of 2026-01-22. Northeast is blocked because confirmed secondary rates (ad_54 at 25.0%, ad_55 at 28.57%, ad_57 at 25.0%) miss the required limit of <= 15%. ad_56 is the pending Northeast candidate, which needs its secondary report expected on 2026-01-20 to clear the limit. Total allocated today is $0, leaving $200.0 unallocated, which is released if pending metrics clear or caps/deadlines change."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_56"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

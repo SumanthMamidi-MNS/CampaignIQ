@@ -1,0 +1,7 @@
+pytest>=8.0
+ruff>=0.5
+python-dotenv>=1.0
+google-genai>=3.9
+groq>=1.7
+imageio-ffmpeg>=0.8
+Pillow>=11

@@ -1,0 +1,749 @@
+{
+ "case_id": "case_19",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:11+00:00",
+ "finished_at": "2026-12-13T08:43:02+00:00",
+ "request": {
+  "case_id": "case_19",
+  "campaign_id": "campaign_18",
+  "question": "Amazon Grocery is out of Chicago delivery slots. Atlanta has one candidate with a cheaper fulfilled basket and an unfinished substitution review. Commit the dollars that can be backed now, then explain whether that pending candidate would be worth revisiting if its rate cleared. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-07",
+  "decision_deadline": "2026-07-10",
+  "budget_usd": 182.0,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 7.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_19"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "16 items",
+   "source_ids": [
+    "ad_81",
+    "scope_28",
+    "delivery_309",
+    "outcome-report_618",
+    "secondary-report_345",
+    "ad_82",
+    "delivery_310",
+    "outcome-report_620",
+    "secondary-report_346",
+    "ad_83",
+    "delivery_312",
+    "outcome-report_624",
+    "secondary-report_349",
+    "ad_84",
+    "delivery_311",
+    "outcome-report_622",
+    "secondary-report_347",
+    "scope_43",
+    "delivery_306",
+    "outcome-report_612",
+    "secondary-report_342",
+    "delivery_308",
+    "outcome-report_616",
+    "secondary-report_344",
+    "delivery_305",
+    "outcome-report_610",
+    "secondary-report_341",
+    "delivery_307",
+    "outcome-report_614",
+    "secondary-report_343",
+    "scope_72",
+    "delivery_315",
+    "outcome-report_630",
+    "secondary-report_352",
+    "delivery_316",
+    "outcome-report_632",
+    "secondary-report_353",
+    "delivery_313",
+    "outcome-report_626",
+    "secondary-report_350"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 101.0",
+   "source_ids": [
+    "scope_74"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "scope_28",
+    "scope_43",
+    "scope_72",
+    "scope_74"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_81\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_81"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_82\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_82"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_83\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_83"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_84\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_84"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "16 items",
+   "source_ids": [
+    "ad_81",
+    "delivery_309",
+    "scope_28",
+    "video-segment_219",
+    "video-segment_220",
+    "ad_82",
+    "delivery_310",
+    "video-segment_221",
+    "video-segment_222",
+    "ad_84",
+    "delivery_311",
+    "video-segment_223",
+    "video-segment_224",
+    "ad_83",
+    "delivery_312",
+    "video-segment_225",
+    "video-segment_226",
+    "delivery_305",
+    "scope_43",
+    "video-segment_211",
+    "video-segment_212",
+    "delivery_306",
+    "video-segment_213",
+    "video-segment_214",
+    "delivery_307",
+    "video-segment_215",
+    "video-segment_216",
+    "delivery_308",
+    "video-segment_217",
+    "video-segment_218",
+    "delivery_313",
+    "scope_72",
+    "video-segment_227",
+    "video-segment_228",
+    "delivery_314",
+    "video-segment_229",
+    "video-segment_230",
+    "delivery_315",
+    "video-segment_231",
+    "video-segment_232"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=bd87eb6d0edcea17 chars=17150",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
+   "prompt_sha256": "bd87eb6d0edcea1779609135f6164ee24a3507b158c92a70d609df1b337d9a2a"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_scopes\": [{\"id\": \"scope_28\", \"reason\": \"Chicago is out of delivery slots\", \"source_id\": \"case_19\"}]}",
+   "output_summary": "1 funded, unallocated 101.0",
+   "source_ids": [
+    "scope_74"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_84\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_84\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_84"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_82\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_82"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_84\"}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_84",
+    "delivery_311",
+    "scope_28",
+    "video-segment_223",
+    "video-segment_224",
+    "delivery_307",
+    "scope_43",
+    "video-segment_215",
+    "video-segment_216",
+    "delivery_314",
+    "scope_72",
+    "video-segment_229",
+    "video-segment_230",
+    "delivery_303",
+    "scope_74",
+    "video-segment_207",
+    "video-segment_208"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v5 sha256=adf33dbb22f6af98 chars=30178",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 9262,
+   "output_tokens": 216,
+   "cache_hit": false,
+   "latency_ms": 51203,
+   "prompt_sha256": "adf33dbb22f6af9855a6facb9f6bf69b99cc1815e998226230997f354ccf4f70"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [
+   {
+    "id": "scope_28",
+    "reason": "Chicago is out of delivery slots",
+    "source_id": "case_19"
+   }
+  ],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_scopes": [
+   {
+    "id": "scope_28",
+    "reason": "Chicago is out of delivery slots",
+    "source_id": "case_19"
+   }
+  ]
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_19",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_74"
+    },
+    "allocation_usd": 81.0
+   }
+  ],
+  "unallocated": 101.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_28"
+    },
+    "spend_usd": 58.0,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.64,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 18.52,
+     "numerator": 5,
+     "denominator": 27,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_28"
+    },
+    "spend_usd": 63.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 4.76,
+     "numerator": 1,
+     "denominator": 21,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_83",
+    "scope": {
+     "scope_id": "scope_28"
+    },
+    "spend_usd": 78.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "numerator": 1,
+     "denominator": 15,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_84",
+    "scope": {
+     "scope_id": "scope_28"
+    },
+    "spend_usd": 56.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_74"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.64,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 18.52,
+     "numerator": 5,
+     "denominator": 27,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_74"
+    },
+    "spend_usd": 69.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 4.76,
+     "numerator": 1,
+     "denominator": 21,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_83",
+    "scope": {
+     "scope_id": "scope_74"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.87,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "numerator": 1,
+     "denominator": 16,
+     "status": "confirmed",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_84",
+    "scope": {
+     "scope_id": "scope_74"
+    },
+    "spend_usd": 54.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "limit": 7.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_19",
+    "detail": "Budget $182, objective cost per outcome, cutoff 2026-07-07; substitution rate must be <= 7%."
+   },
+   {
+    "source_id": "scope_28",
+    "detail": "Eligible placement in Chicago. Spend cap $0."
+   },
+   {
+    "source_id": "scope_74",
+    "detail": "Eligible placement in Atlanta. Spend cap $81."
+   },
+   {
+    "source_id": "outcome-report_604",
+    "detail": "Atlanta qualifying outcome report for ad_82: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_337",
+    "detail": "Substitution rate was 1 of 21 over 3 days (ad_82, Atlanta)."
+   },
+   {
+    "source_id": "delivery_302",
+    "detail": "ad_82 ran in Atlanta on 2026-06-25. $69 spent, 3,188 impressions, 84 clicks."
+   },
+   {
+    "source_id": "outcome-report_618",
+    "detail": "Chicago qualifying outcome report for ad_81: 22 outcomes."
+   },
+   {
+    "source_id": "secondary-report_345",
+    "detail": "Substitution rate was 5 of 27 over 3 days (ad_81, Chicago)."
+   },
+   {
+    "source_id": "outcome-report_620",
+    "detail": "Chicago qualifying outcome report for ad_82: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_346",
+    "detail": "Substitution rate was 1 of 21 over 3 days (ad_82, Chicago)."
+   },
+   {
+    "source_id": "outcome-report_624",
+    "detail": "Chicago qualifying outcome report for ad_83: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_349",
+    "detail": "Substitution rate was 1 of 15 over 3 days (ad_83, Chicago)."
+   },
+   {
+    "source_id": "outcome-report_622",
+    "detail": "Chicago qualifying outcome report for ad_84: 16 outcomes."
+   },
+   {
+    "source_id": "secondary-report_347",
+    "detail": "Substitution rate for ad_84 in Chicago is pending. Expected 2026-07-08."
+   },
+   {
+    "source_id": "outcome-report_602",
+    "detail": "Atlanta qualifying outcome report for ad_81: 22 outcomes."
+   },
+   {
+    "source_id": "secondary-report_336",
+    "detail": "Substitution rate was 5 of 27 over 3 days (ad_81, Atlanta)."
+   },
+   {
+    "source_id": "outcome-report_608",
+    "detail": "Atlanta qualifying outcome report for ad_83: 15 outcomes."
+   },
+   {
+    "source_id": "secondary-report_340",
+    "detail": "Substitution rate was 1 of 16 over 3 days (ad_83, Atlanta)."
+   },
+   {
+    "source_id": "outcome-report_606",
+    "detail": "Atlanta qualifying outcome report for ad_84: 17 outcomes."
+   },
+   {
+    "source_id": "secondary-report_338",
+    "detail": "Substitution rate for ad_84 in Atlanta is pending. Expected 2026-07-08."
+   }
+  ],
+  "rationale": "Committed $81.0 to ad_82 in scope_74 (Atlanta) under the $182.0 budget and scope cap, while Chicago placement scope_28 is excluded due to lack of delivery slots. Ad_84 in Atlanta has a cheaper fulfilled basket but cannot be funded today because its substitution rate is pending. If ad_84 clears the <= 7% substitution rate limit once its result clears, it would be worth revisiting for funding."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_84"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}
