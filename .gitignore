@@ -19,3 +19,6 @@ code/.cache/
 /submission-stage/
 code/artifacts/sample_run.csv
 /submission/
+
+# Private notes (not part of the submission)
+/INTERVIEW_PREP.md
