@@ -1,4 +1,4 @@
-# Campaign Budget Agent — HackerRank Orchestrate (December 2026)
+# CampaignIQ — Campaign Budget Agent (HackerRank Orchestrate, December 2026)
 
 An agent that decides where each client's remaining campaign budget should go. For each of the 500 marketing requests it picks the ads to fund, the eligible placements (scopes) and the amounts, while respecting the client's secondary-metric limit, spend caps and the evidence cutoff (`as_of`). Unsupported money is left unallocated, and the plan explains what would release it. Where a request calls for it, the agent also recommends creative edits, explains completed A/B tests, and proposes follow-up tests with costs and timing.
 

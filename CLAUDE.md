@@ -1,4 +1,4 @@
-# Project Instructions — Campaign Budget Agent (HackerRank Orchestrate Dec 2026)
+# Project Instructions — CampaignIQ — Campaign Budget Agent (HackerRank Orchestrate Dec 2026)
 
 Before starting work, read:
 

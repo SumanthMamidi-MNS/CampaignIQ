@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo === Campaign Budget Agent ===
+echo === CampaignIQ - Campaign Budget Agent ===
 
 where python >nul 2>nul || (echo [X] Python 3.12+ not found on PATH. Install it from python.org, then rerun. & pause & exit /b 1)
 

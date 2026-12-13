@@ -1,6 +1,6 @@
 # HackerRank Orchestrate - December 2026
 
-> **Solution:** this repository contains a campaign budget agent and its evaluator in [`code/`](./code/). See the [solution README](./code/README.md) for setup, the single reproduce command, the design and the evaluation. Run `start.bat` for a one-click setup and full run. Project docs (PRD, architecture, decisions, phases) are in [`docs/`](./docs/). The challenge description below is the original, unchanged.
+> **Solution — CampaignIQ:** this repository contains a campaign budget agent and its evaluator in [`code/`](./code/). See the [solution README](./code/README.md) for setup, the single reproduce command, the design and the evaluation. Run `start.bat` for a one-click setup and full run. Project docs (PRD, architecture, decisions, phases) are in [`docs/`](./docs/). The challenge description below is the original, unchanged.
 
 ## Are the Campaigns Working?
 

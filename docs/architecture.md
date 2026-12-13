@@ -1,4 +1,4 @@
-# Architecture — HackerRank Orchestrate Dec 2026: Campaign Budget Agent
+# Architecture — HackerRank Orchestrate Dec 2026: CampaignIQ (Campaign Budget Agent)
 
 ## Tech stack
 

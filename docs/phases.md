@@ -1,4 +1,4 @@
-# Phases — HackerRank Orchestrate Dec 2026: Campaign Budget Agent
+# Phases — HackerRank Orchestrate Dec 2026: CampaignIQ (Campaign Budget Agent)
 
 Living plan, focused on completion. Results are announced 2026-12-15.
 
