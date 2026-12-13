@@ -16,3 +16,4 @@
 - 2026-12-13: **Dashboard reads only shipped artifacts** (output.csv, traces, evaluation.json, dataset). It works from a fresh clone or from code.zip, with no ledger or cache needed.
 - 2026-12-13: **Dashboard uses the Python standard library and vanilla JS, with no build step or CDN.** No new dependencies, it works offline, and it binds to 127.0.0.1 and is read-only.
 - 2026-12-13: **GitHub keeps a single `main` branch** (user request). New work happens on a local feature branch, is fast-forward merged into main locally, and only main is pushed.
+- 2026-12-13: **Dashboard v2 follows a written, research-backed spec** (docs/dashboard_design.md): the dataviz method (hero figure, no donut, thin same-ramp bars, status never color-only, table view per chart) plus dashboard-UX guidance (inverted pyramid, 12-column grid, one type and spacing scale).
