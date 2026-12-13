@@ -2,7 +2,7 @@
 [--ledger PATH] [--llm-judge] [--judge-limit N]
 
 Scores a run on the samples, checks every scored case (evidence, reasoning, decision), and writes
-evaluation.md and usage_report.md next to this file.
+evaluation.md, usage_report.md and evaluation.json (for the dashboard) next to this file.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ import json
 import re
 import sys
 from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
 
 CODE_DIR = Path(__file__).resolve().parents[1]
@@ -72,6 +73,65 @@ def evaluate_run(store: DataStore, rows: list[dict], traces: dict[str, dict], ca
     ]
 
 
+def check_stats(results: list[CaseResult]) -> dict[tuple[str, str], Counter]:
+    stats: dict[tuple[str, str], Counter] = {}
+    for r in results:
+        for c in r.checks:
+            stats.setdefault((c.group, c.name), Counter())[c.status] += 1
+    return stats
+
+
+def _sample_value(text: str) -> float | str | None:
+    """'85.0%' -> 85.0, 'n/a' -> None, '12/12' stays a string."""
+    t = text.strip()
+    if t == "n/a":
+        return None
+    try:
+        return float(t[:-1]) if t.endswith("%") else float(t)
+    except ValueError:
+        return t
+
+
+def build_json(
+    results: list[CaseResult],
+    sample_info: tuple[str, list[tuple[str, str, str]]] | None,
+    run_id: str | None,
+    usage_json: dict | None,
+    usage_note: str | None,
+) -> dict:
+    """Machine-readable twin of evaluation.md (+ usage), consumed by the dashboard."""
+    vc = Counter(r.verdict for r in results)
+    stats = check_stats(results)
+    rates = [
+        {"group": g, "name": n, "pass": cnt[PASS], "warn": cnt[WARN], "fail": cnt[FAIL], "skip": cnt[SKIP]}
+        for g in GROUPS
+        for (grp, n), cnt in sorted(stats.items())
+        if grp == g
+    ]
+    return {
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "run_id": run_id,
+        "counts": {"cases": len(results), "PASS": vc["PASS"], "WARN": vc["WARN"], "FAIL": vc["FAIL"]},
+        "check_rates": rates,
+        "cases": {
+            r.case_id: {
+                "verdict": r.verdict,
+                "reason": r.reason,
+                "checks": [{"group": c.group, "name": c.name, "status": c.status, "msg": c.msg} for c in r.checks],
+                "judge": r.judge,
+            }
+            for r in results
+        },
+        "sample_scoring": (
+            [{"measure": m, "value": _sample_value(v), "text": v, "detail": d} for m, v, d in sample_info[1]]
+            if sample_info
+            else None
+        ),
+        "usage": usage_json,
+        "usage_note": usage_note,
+    }
+
+
 def render_evaluation(
     results: list[CaseResult],
     sample_info: tuple[str, list[tuple[str, str, str]]] | None,
@@ -97,10 +157,7 @@ def render_evaluation(
         L += ["Run notes:", ""] + [f"- {n}" for n in run_notes] + [""]
 
     # check pass rates
-    stats: dict[tuple[str, str], Counter] = {}
-    for r in results:
-        for c in r.checks:
-            stats.setdefault((c.group, c.name), Counter())[c.status] += 1
+    stats = check_stats(results)
     L += [
         "## Check pass rates",
         "",
@@ -290,13 +347,28 @@ def main(argv: list[str] | None = None) -> int:
             if isinstance(v, int) and v > 0:
                 n_req = v
                 break
-    (report_dir / "usage_report.md").write_text(
-        usage.render(usage.summarize(run_rows, settings, n_req), settings, note, manifest), encoding="utf-8", newline="\n"
+    usage_path = report_dir / "usage_report.md"
+    usage_json, usage_note = None, None
+    if not ledger_rows and usage_path.is_file():
+        # No ledger on this machine (e.g. code.zip): keep the committed report and take the numbers from it.
+        usage_json = usage.parse_report(usage_path.read_text(encoding="utf-8"))
+        usage_note = "ledger missing; usage parsed from the committed usage_report.md" if usage_json else "ledger missing and usage_report.md could not be parsed"
+    else:
+        usage_summary = usage.summarize(run_rows, settings, n_req)
+        usage_path.write_text(usage.render(usage_summary, settings, note, manifest), encoding="utf-8", newline="\n")
+        usage_json = usage.to_json(usage_summary, (manifest or {}).get("run_id"))
+    if usage_json is None and usage_note is None:
+        usage_note = "usage unavailable"
+    run_id = (manifest or {}).get("run_id") or next((t.get("run_id") for t in traces.values() if t.get("run_id")), None)
+    (report_dir / "evaluation.json").write_text(
+        json.dumps(build_json(results, sample_info, run_id, usage_json, usage_note), indent=1, ensure_ascii=False, default=str) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
     vc = Counter(r.verdict for r in results)
     print(f"Cases: {len(results)}  PASS {vc['PASS']}  WARN {vc['WARN']}  FAIL {vc['FAIL']}")
-    print(f"Wrote {report_dir / 'evaluation.md'} and {report_dir / 'usage_report.md'}")
+    print(f"Wrote {report_dir / 'evaluation.md'}, {usage_path} and {report_dir / 'evaluation.json'}")
     return 0
 
 

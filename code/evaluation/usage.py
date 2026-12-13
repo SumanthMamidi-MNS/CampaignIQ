@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -187,3 +188,100 @@ def render(summary: dict, settings, source_note: str, manifest: dict | None) -> 
         "",
     ]
     return "\n".join(L)
+
+
+def to_json(summary: dict, run_id: str | None) -> dict:
+    """The dashboard's view of ``summarize`` output (same numbers as the markdown report)."""
+    t = summary["total"]
+    return {
+        "run_id": run_id,
+        "requests": summary["n_requests"],
+        "calls": t["calls"],
+        "live_calls": t["live"],
+        "cache_hits": t["cache_hits"],
+        "failed_calls": t["errors"],
+        "input_tokens": t["input"],
+        "output_tokens": t["output"],
+        "total_tokens": t["total"],
+        "avg_tokens_per_request": round(summary["avg_total"], 1),
+        "actual_cost_usd": round(t["actual_cost"], 6),
+        "list_cost_usd": round(t["list_cost"], 6),
+        "list_cost_per_request_usd": round(summary["list_per_request"], 6),
+        "per_model": [
+            {
+                "provider": m["provider"],
+                "model": m["model"],
+                "calls": m["calls"],
+                "live": m["live"],
+                "cache_hits": m["cache_hits"],
+                "input_tokens": m["input"],
+                "output_tokens": m["output"],
+                "list_cost_usd": round(m["list_cost"], 6),
+            }
+            for m in summary["models"]
+        ],
+        "by_task": [
+            {"task": name, "calls": v["calls"], "input_tokens": v["input"], "output_tokens": v["output"]}
+            for name, v in summary["tasks"].items()
+        ],
+        "source": "ledger",
+    }
+
+
+def _to_num(text: str) -> float:
+    return float(text.replace("$", "").replace(",", "").strip())
+
+
+def parse_report(md: str) -> dict | None:
+    """Rebuild the ``to_json`` dict from a rendered usage_report.md (used when the ledger is absent)."""
+    totals: dict[str, str] = {}
+    for m in re.finditer(r"^\| ([^|]+?) \| ([^|]+?) \|$", md, re.M):
+        totals[m.group(1)] = m.group(2)
+    if "Model calls (all)" not in totals:
+        return None
+    run = re.search(r"Run id: `([^`]+)`", md)
+    reqs = re.search(r"Requests in the run: (\d+)", md)
+
+    def val(key: str) -> float:
+        return _to_num(totals[key]) if key in totals else 0.0
+
+    per_model, by_task = [], []
+    section = ""
+    for line in md.splitlines():
+        if line.startswith("## "):
+            section = line[3:].strip()
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+        if section == "Per-model breakdown" and len(cells) == 10 and cells[2].isdigit() and not cells[0].startswith("**"):
+            per_model.append(
+                {
+                    "provider": cells[0],
+                    "model": cells[1],
+                    "calls": int(cells[2]),
+                    "live": int(cells[3]),
+                    "cache_hits": int(cells[4]),
+                    "input_tokens": int(_to_num(cells[5])),
+                    "output_tokens": int(_to_num(cells[6])),
+                    "list_cost_usd": _to_num(cells[9]),
+                }
+            )
+        elif section == "By task" and len(cells) == 4 and cells[1].isdigit():
+            by_task.append({"task": cells[0], "calls": int(cells[1]), "input_tokens": int(_to_num(cells[2])), "output_tokens": int(_to_num(cells[3]))})
+    return {
+        "run_id": run.group(1) if run else None,
+        "requests": int(reqs.group(1)) if reqs else 0,
+        "calls": int(val("Model calls (all)")),
+        "live_calls": int(val("Live calls (billed)")),
+        "cache_hits": int(val("Cache hits (0 tokens)")),
+        "failed_calls": int(val("Failed calls")),
+        "input_tokens": int(val("Input tokens")),
+        "output_tokens": int(val("Output tokens")),
+        "total_tokens": int(val("Total tokens")),
+        "avg_tokens_per_request": val("Average total tokens per request"),
+        "actual_cost_usd": val("Actual cost (price settings, free tier = $0)"),
+        "list_cost_usd": val("Estimated cost at paid list prices"),
+        "list_cost_per_request_usd": val("Estimated cost per request at list prices"),
+        "per_model": per_model,
+        "by_task": by_task,
+        "source": "usage_report.md",
+    }

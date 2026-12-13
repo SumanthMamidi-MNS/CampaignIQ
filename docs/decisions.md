@@ -13,3 +13,6 @@
 - 2026-12-13: **Re-plan instead of a full rerun after fixes.** Free-tier daily quotas cannot afford about 1,100 calls per iteration, so trap fixes were applied with targeted --redo runs under one run id; traces record the per-case prompt hash.
 - 2026-12-13: **Keep the case_412 evaluator WARN.** Reviewed and judged a false positive (valid randomized control of the refill trap); not tuned away, to keep the evaluator honest.
 - 2026-12-13: **Root README is the CampaignIQ project README.** The challenge docs moved to docs/challenge/ with links fixed. AGENTS.md stays at the root because the rules require log.txt beside it. The dataset path is configurable via CAMPAIGNIQ_DATASET_DIR for graders who extract code.zip elsewhere.
+- 2026-12-13: **Dashboard reads only shipped artifacts** (output.csv, traces, evaluation.json, dataset). It works from a fresh clone or from code.zip, with no ledger or cache needed.
+- 2026-12-13: **Dashboard uses the Python standard library and vanilla JS, with no build step or CDN.** No new dependencies, it works offline, and it binds to 127.0.0.1 and is read-only.
+- 2026-12-13: **GitHub keeps a single `main` branch** (user request). New work happens on a local feature branch, is fast-forward merged into main locally, and only main is pushed.
