@@ -1,0 +1,390 @@
+{
+ "case_id": "case_597",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:15:02+00:00",
+ "finished_at": "2026-12-13T08:15:04+00:00",
+ "request": {
+  "case_id": "case_597",
+  "campaign_id": "campaign_02",
+  "question": "Can we commit the last $125 today? The client needs net fulfilled featured Apple units and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125.0,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_597"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_09",
+    "scope_642",
+    "delivery_1293",
+    "outcome-report_2720",
+    "ad_11",
+    "delivery_1294",
+    "outcome-report_2719",
+    "secondary-report_1363"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_642",
+    "ad_11",
+    "ad-limit_125"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 63.0",
+   "source_ids": [
+    "scope_642"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_642"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_09\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_09"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_11\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_11"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=0066cc20b1e92362 chars=10957",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3092,
+   "output_tokens": 271,
+   "cache_hit": false,
+   "latency_ms": 1171,
+   "prompt_sha256": "0066cc20b1e9236246cbc224878d73b5e4e7e648c76a677aee3d217e1e0c29e6"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"min_confirmed_outcomes\": {\"value\": 10, \"source_id\": \"case_597\"}}",
+   "output_summary": "1 funded, unallocated 63.0",
+   "source_ids": [
+    "scope_642"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_11\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_11"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=7b0ed8715030ad41 chars=11774",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3135,
+   "output_tokens": 366,
+   "cache_hit": false,
+   "latency_ms": 1467,
+   "prompt_sha256": "7b0ed8715030ad41bba9c46a0e0c7f12e67139e105f14883e4ef843809bd47c8"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": 10,
+  "min_confirmed_outcomes_source_id": "case_597",
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "min_confirmed_outcomes": {
+   "value": 10,
+   "source_id": "case_597"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_597",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "allocation_usd": 62.0
+   }
+  ],
+  "unallocated": 63.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "spend_usd": 87.76,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "limit": 6.0,
+     "operator": "<=",
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "spend_usd": 87.76,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.54,
+     "numerator": 4,
+     "denominator": 113,
+     "status": "confirmed",
+     "limit": 6.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_597",
+    "detail": "Budget $125, objective max confirmed outcomes, cutoff 2026-12-16; late gift fulfillment rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_642",
+    "detail": "Eligible placement in Twin Cities. Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_2719",
+    "detail": "Twin Cities qualifying outcome report for ad_11: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1363",
+    "detail": "Late gift fulfillment rate was 4 of 113 over 3 days (ad_11, Twin Cities)."
+   },
+   {
+    "source_id": "delivery_1294",
+    "detail": "ad_11 ran in Twin Cities on 2026-12-05. $87.76 spent, 7,336 impressions, 304 clicks."
+   },
+   {
+    "source_id": "outcome-report_2720",
+    "detail": "Twin Cities qualifying outcome for ad_09 is pending (settles 2026-12-20)."
+   },
+   {
+    "source_id": "ad-limit_125",
+    "detail": "ad_11 in Twin Cities is capped at $62."
+   }
+  ],
+  "rationale": "We cannot commit the full $125 today because ad_11 is capped at $62.00, leaving $63.00 unallocated. Unallocated funds would be released if the ad cap were raised. ad_09 cannot be funded today because its primary result is pending until 2026-12-20."
+ },
+ "interpret_needs": {
+  "creative_inspection": [],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

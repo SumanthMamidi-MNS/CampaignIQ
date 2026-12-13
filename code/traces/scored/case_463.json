@@ -1,0 +1,509 @@
+{
+ "case_id": "case_463",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T19:01:03+00:00",
+ "finished_at": "2026-12-12T19:02:02+00:00",
+ "request": {
+  "case_id": "case_463",
+  "campaign_id": "campaign_20",
+  "question": "The latest performance deck credits one creative for retained eligible Air Monarch IV orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-24",
+  "decision_deadline": "2026-09-27",
+  "budget_usd": 125.0,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_463"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_92",
+    "scope_940",
+    "delivery_1753",
+    "outcome-report_3684",
+    "secondary-report_1822",
+    "ad_93",
+    "delivery_1754",
+    "outcome-report_3686",
+    "secondary-report_1823",
+    "scope_941",
+    "delivery_1755",
+    "outcome-report_3688",
+    "secondary-report_1824"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_940",
+    "ad_92",
+    "ad-limit_358",
+    "ad_93",
+    "ad-limit_359"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 28.0",
+   "source_ids": [
+    "scope_940",
+    "scope_941"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_940",
+    "scope_941"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_92\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_92"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_93\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_93"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=431d306ce499a158 chars=9088",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2709,
+   "output_tokens": 398,
+   "cache_hit": false,
+   "latency_ms": 1952,
+   "prompt_sha256": "431d306ce499a158671ec7bc2ad8e28bbe4d885195f1e2efc9ce7eb8273ba753"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_pairs\": [{\"ad_id\": \"ad_93\", \"scope_id\": \"scope_940\", \"reason\": \"ad_92 is the higher performing creative for retained orders in California\", \"source_id\": \"case_463\"}]}",
+   "output_summary": "2 funded, unallocated 28.0",
+   "source_ids": [
+    "scope_940",
+    "scope_941"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_92\", \"ad_93\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_92\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_92"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_93\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_93"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_92\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_93\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=2f358c9e1a624e6f chars=12236",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 3516,
+   "output_tokens": 190,
+   "cache_hit": false,
+   "latency_ms": 56500,
+   "prompt_sha256": "2f358c9e1a624e6f6c6486475c784b390da67462e741130cbb19bcdfa3e27107"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_940",
+    "reason": "ad_92 is the higher performing creative for retained orders in California",
+    "source_id": "case_463"
+   }
+  ],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_pairs": [
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_940",
+    "reason": "ad_92 is the higher performing creative for retained orders in California",
+    "source_id": "case_463"
+   }
+  ]
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_463",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_940"
+    },
+    "allocation_usd": 62.0
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_941"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated": 28.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_940"
+    },
+    "spend_usd": 662.3,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.31,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "numerator": 16,
+     "denominator": 240,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_940"
+    },
+    "spend_usd": 662.3,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.5,
+     "numerator": 33,
+     "denominator": 440,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_941"
+    },
+    "spend_usd": 703.7,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 4.76,
+     "numerator": 9,
+     "denominator": 189,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_463",
+    "detail": "The campaign objective is to minimize cost per retained Air Monarch IV order while maintaining a return rate below 10%."
+   },
+   {
+    "source_id": "scope_940",
+    "detail": "Eligible placement in California. Spend cap $62."
+   },
+   {
+    "source_id": "scope_941",
+    "detail": "Eligible placement in New York. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3684",
+    "detail": "California qualifying outcome report for ad_92: 200 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1822",
+    "detail": "Eligible air monarch iv return rate was 16 of 240 over 7 days (ad_92, California)."
+   },
+   {
+    "source_id": "delivery_1753",
+    "detail": "ad_92 ran in California on 2025-12-16. $662.30 spent, 54,212 impressions, 1,177 clicks."
+   },
+   {
+    "source_id": "outcome-report_3688",
+    "detail": "New York qualifying outcome report for ad_93: 110 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1824",
+    "detail": "Eligible air monarch iv return rate was 9 of 189 over 7 days (ad_93, New York)."
+   },
+   {
+    "source_id": "delivery_1755",
+    "detail": "ad_93 ran in New York on 2025-12-16. $703.70 spent, 55,711 impressions, 1,030 clicks."
+   },
+   {
+    "source_id": "outcome-report_3686",
+    "detail": "California qualifying outcome report for ad_93: 140 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1823",
+    "detail": "Eligible air monarch iv return rate was 33 of 440 over 7 days (ad_93, California)."
+   },
+   {
+    "source_id": "ad-limit_358",
+    "detail": "The allocation for ad_92 in California is constrained by a $62.00 cap."
+   }
+  ],
+  "rationale": "Ad_92 is the preferred creative for California due to its lower cost per outcome compared to ad_93, while ad_93 is funded in New York where it meets the return rate limit. The total allocated amount is $97.00, leaving $28.00 unallocated due to existing ad and scope caps. The plan remains fixed as all current placements meet the 10% return rate limit."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_92",
+   "ad_93"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

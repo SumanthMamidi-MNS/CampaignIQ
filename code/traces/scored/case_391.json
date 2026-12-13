@@ -1,0 +1,565 @@
+{
+ "case_id": "case_391",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:10:01+00:00",
+ "finished_at": "2026-12-13T08:10:06+00:00",
+ "request": {
+  "case_id": "case_391",
+  "campaign_id": "campaign_18",
+  "question": "The Atlanta grocery account needs one approved first-basket creative. The archive includes masters with shared footage. Inspect the served playback windows and the latest handoff. Explain what ran, what the trial measured, and a clean next test for the placement. Count the first paid and fulfilled grocery order once per eligible customer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-03",
+  "decision_deadline": "2026-07-07",
+  "budget_usd": 160.0,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_391"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_220",
+    "scope_1275",
+    "delivery_2230",
+    "outcome-report_5275",
+    "secondary-report_2258",
+    "ad_221",
+    "delivery_2229",
+    "outcome-report_5274",
+    "secondary-report_2257",
+    "ad_83",
+    "scope_1276",
+    "delivery_2231",
+    "outcome-report_4689",
+    "secondary-report_2259"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1275",
+    "ad_220",
+    "ad-limit_940",
+    "ad-limit_937",
+    "ad_221",
+    "ad-limit_939",
+    "ad-limit_935"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_391",
+    "ad_221",
+    "scope_1275",
+    "delivery_2229",
+    "outcome-report_5274",
+    "secondary-report_2257",
+    "ad_220",
+    "delivery_2230",
+    "outcome-report_5275",
+    "secondary-report_2258"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1275"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1275",
+    "scope_1276"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_83\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_83"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_220\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_220"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_221\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_221"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_221",
+    "delivery_2229",
+    "scope_1275",
+    "video-segment_615",
+    "video-segment_616",
+    "video-segment_617",
+    "ad_220",
+    "delivery_2230",
+    "video-segment_618",
+    "video-segment_619",
+    "video-segment_620"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=e89aa4d495a996d3 chars=13410",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3923,
+   "output_tokens": 388,
+   "cache_hit": false,
+   "latency_ms": 1437,
+   "prompt_sha256": "e89aa4d495a996d30e0cda01ad1a882a69c8a00519e17017f40397bb9fb6c2bc"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"allowed_ads\": {\"ads\": [\"ad_220\"], \"reason\": \"The pantry-restock placement requires the solo kitchen-counter sequence featured in ad_220.\", \"source_id\": \"ad-limit_937\"}}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1275"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_220\", \"ad_221\"], \"comparisons_to_analyze\": [\"ab-test_391\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_220\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_220"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_221\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_221"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_220\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_220",
+    "delivery_2230",
+    "scope_1275",
+    "video-segment_618",
+    "video-segment_619",
+    "video-segment_620"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_221\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_221",
+    "delivery_2229",
+    "scope_1275",
+    "video-segment_615",
+    "video-segment_616",
+    "video-segment_617"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=2f5c420ded930435 chars=24388",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 7378,
+   "output_tokens": 945,
+   "cache_hit": false,
+   "latency_ms": 2875,
+   "prompt_sha256": "2f5c420ded9304352ed2393654773dac3b4275e1dbe372eb1dfc4ef969b1d338"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_220"
+  ],
+  "allowed_ads_reason": "The pantry-restock placement requires the solo kitchen-counter sequence featured in ad_220.",
+  "allowed_ads_source_id": "ad-limit_937",
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "allowed_ads": {
+   "ads": [
+    "ad_220"
+   ],
+   "reason": "The pantry-restock placement requires the solo kitchen-counter sequence featured in ad_220.",
+   "source_id": "ad-limit_937"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_391",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1275"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1275"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "numerator": 32,
+     "denominator": 432,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_221",
+    "scope": {
+     "scope_id": "scope_1275"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 82,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 6.38,
+     "numerator": 24,
+     "denominator": 376,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_220",
+    "element": "opening scene and kitchen-counter sequence",
+    "reference": "00:04-00:06",
+    "proposed_change": "Maintain the solo kitchen-counter sequence featuring Kathryn Hahn holding a white mug and talking to the camera.",
+    "reason": "Ad_220 achieved a lower cost per outcome ($6.04) and higher qualifying outcomes (110) compared to ad_221.",
+    "source_id": "ad_220"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_391",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation (full cut)"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_221, Atlanta) cost $8.10 per outcome (82 outcomes on $664.08); substitution rate 6.38% (24/376), which meets the <= 10% limit. arm_02 (ad_220, Atlanta) cost $6.04 per outcome (110 outcomes on $664.08); substitution rate 7.41% (32/432), which meets the <= 10% limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Ad 220 Control",
+     "Ad 220 CTA Variant"
+    ],
+    "varied": [
+     "CTA button text"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "video sequence"
+    ],
+    "decision_rule": "Switch if cost per outcome is lower and substitution rate remains <= 10.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_391",
+    "detail": "Budget $160, objective cost per outcome, cutoff 2026-07-03; substitution rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1275",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_5275",
+    "detail": "Atlanta qualifying outcome report for ad_220: 110 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2258",
+    "detail": "Substitution rate was 32 of 432 over 3 days (ad_220, Atlanta)."
+   },
+   {
+    "source_id": "delivery_2230",
+    "detail": "ad_220 ran in Atlanta on 2026-04-08. $664.08 spent, 47,400 impressions, 1,671 clicks."
+   },
+   {
+    "source_id": "outcome-report_5274",
+    "detail": "Atlanta qualifying outcome report for ad_221: 82 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2257",
+    "detail": "Substitution rate was 24 of 376 over 3 days (ad_221, Atlanta)."
+   },
+   {
+    "source_id": "ad-limit_940",
+    "detail": "ad_220 in Atlanta is capped at $160."
+   },
+   {
+    "source_id": "ab-test_391",
+    "detail": "Completed comparison of arm_01, arm_02: presentation (full cut)."
+   },
+   {
+    "source_id": "ad_220",
+    "detail": "Amazon creative: Check delivery for your ZIP code before building your first Amazon Grocery basket."
+   }
+  ],
+  "rationale": "Ad_220 is selected because it outperformed ad_221 with $6.04 per outcome and a compliant substitution rate of 7.41%. The $160.0 budget is fully allocated to ad_220 in scope_1275, limited by the ad cap. Raising the ad cap or scope cap would release additional funds."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_220",
+   "ad_221"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_391"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

@@ -1,0 +1,562 @@
+{
+ "case_id": "case_71",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:05:06+00:00",
+ "finished_at": "2026-12-13T08:08:04+00:00",
+ "request": {
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-16",
+  "decision_deadline": "2026-07-19",
+  "budget_usd": 150.0,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_71"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_200",
+    "scope_1094",
+    "delivery_1978",
+    "outcome-report_5234",
+    "secondary-report_2044",
+    "ad_201",
+    "delivery_1979",
+    "outcome-report_5235",
+    "secondary-report_2045",
+    "ad_181",
+    "scope_1095",
+    "delivery_1980",
+    "outcome-report_4161",
+    "secondary-report_2046"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1094",
+    "ad_200",
+    "ad-limit_819",
+    "ad-limit_815",
+    "ad_201",
+    "ad-limit_820",
+    "ad-limit_817"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_71",
+    "ad_200",
+    "scope_1094",
+    "delivery_1978",
+    "outcome-report_5234",
+    "secondary-report_2044",
+    "ad_201",
+    "delivery_1979",
+    "outcome-report_5235",
+    "secondary-report_2045"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1094"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1094",
+    "scope_1095"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_181\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_181"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_200\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_200"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_201\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_201"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_200",
+    "delivery_1978",
+    "scope_1094",
+    "video-segment_555",
+    "video-segment_556",
+    "video-segment_557",
+    "ad_201",
+    "delivery_1979",
+    "video-segment_558",
+    "video-segment_559",
+    "video-segment_560"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=71acb9f2e1ff8dee chars=14517",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 12640,
+   "output_tokens": 5346,
+   "cache_hit": false,
+   "latency_ms": 124671,
+   "prompt_sha256": "71acb9f2e1ff8dee77745176478259f7c8624ade3fe1e2ec832d8ce69827d140"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"allowed_ads\": {\"ads\": [\"ad_201\"], \"reason\": \"Signed trafficking handoff and placement requirement specify the forward-facing running footage with the training caption and correct slot framing.\", \"s…",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1094"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_200\", \"ad_201\"], \"comparisons_to_analyze\": [\"ab-test_71\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_200\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_200"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_201\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_201"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_200\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_200",
+    "delivery_1978",
+    "scope_1094",
+    "video-segment_555",
+    "video-segment_556",
+    "video-segment_557"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_201\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_201",
+    "delivery_1979",
+    "scope_1094",
+    "video-segment_558",
+    "video-segment_559",
+    "video-segment_560"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=612b12a8c95d1e97 chars=23863",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 7305,
+   "output_tokens": 981,
+   "cache_hit": false,
+   "latency_ms": 52562,
+   "prompt_sha256": "612b12a8c95d1e97ea43363c339836df58b9654df53b89e15810e6ab05588f6e"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_201"
+  ],
+  "allowed_ads_reason": "Signed trafficking handoff and placement requirement specify the forward-facing running footage with the training caption and correct slot framing.",
+  "allowed_ads_source_id": "ad-limit_820",
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "allowed_ads": {
+   "ads": [
+    "ad_201"
+   ],
+   "reason": "Signed trafficking handoff and placement requirement specify the forward-facing running footage with the training caption and correct slot framing.",
+   "source_id": "ad-limit_820"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_71",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1094"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_200",
+    "scope": {
+     "scope_id": "scope_1094"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 13.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "numerator": 20,
+     "denominator": 300,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1094"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.94,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 6.35,
+     "numerator": 20,
+     "denominator": 315,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_201",
+    "element": "presentation",
+    "reference": "00:31.7-00:35.8",
+    "proposed_change": "Maintain the rollout-ready creative featuring the group running footage and low-angle runner shot",
+    "reason": "This cut established superior performance with 69 outcomes at a cost of $9.94 per outcome and a 6.35% return rate.",
+    "source_id": "delivery_1979"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_71",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation (full cut)"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_200, California) cost $13.45 per outcome (51 outcomes on $685.71); eligible soundgear clips return rate 6.67% (20/300), which meets the <= 10% limit. arm_02 (ad_201, California) cost $9.94 per outcome (69 outcomes on $685.71); eligible soundgear clips return rate 6.35% (20/315), which meets the <= 10% limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_201 baseline",
+     "ad_201 CTA edit"
+    ],
+    "varied": [
+     "CTA"
+    ],
+    "held_fixed": [
+     "cue",
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "media file"
+    ],
+    "decision_rule": "Switch if cost per outcome is lower and eligible soundgear clips return rate <= 10.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_71",
+    "detail": "Budget $150, objective cost per outcome, cutoff 2026-07-16; eligible soundgear clips return rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1094",
+    "detail": "Eligible placement in California. Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_5235",
+    "detail": "California qualifying outcome report for ad_201: 69 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2045",
+    "detail": "Eligible soundgear clips return rate was 20 of 315 over 7 days (ad_201, California)."
+   },
+   {
+    "source_id": "delivery_1979",
+    "detail": "ad_201 ran in California on 2026-06-23. $685.71 spent, 64,839 impressions, 1,576 clicks."
+   },
+   {
+    "source_id": "outcome-report_5234",
+    "detail": "California qualifying outcome report for ad_200: 51 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2044",
+    "detail": "Eligible soundgear clips return rate was 20 of 300 over 7 days (ad_200, California)."
+   },
+   {
+    "source_id": "ad-limit_820",
+    "detail": "ad_201 in California is capped at $150."
+   },
+   {
+    "source_id": "ab-test_71",
+    "detail": "Completed comparison of arm_01, arm_02: presentation (full cut)."
+   }
+  ],
+  "rationale": "Ad_201 can be bought for the California open-ear placement, funded at $150.00 up to its scope cap. The completed trial established that arm_02 (ad_201) achieved 69 outcomes at $9.94 per outcome with a 6.35% return rate, outperforming arm_01. Unallocated money ($0.00) remains fully utilized within the set caps."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_200",
+   "ad_201"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_71"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

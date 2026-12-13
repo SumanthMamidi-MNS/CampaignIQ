@@ -1,0 +1,532 @@
+{
+ "case_id": "case_407",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:54:05+00:00",
+ "finished_at": "2026-12-12T18:55:04+00:00",
+ "request": {
+  "case_id": "case_407",
+  "campaign_id": "campaign_11",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Country Home play-focused creative. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125.0,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26.0,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_407"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_50",
+    "scope_1279",
+    "delivery_2235",
+    "outcome-report_4697",
+    "secondary-report_2263",
+    "ad_51",
+    "delivery_2236",
+    "outcome-report_4699",
+    "secondary-report_2264",
+    "ad_53",
+    "scope_1280",
+    "delivery_2237",
+    "outcome-report_4701",
+    "secondary-report_2265"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1279"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1279",
+    "scope_1280"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_50\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_50"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_51\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_51"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_53\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_53"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=25861da4b783dafd chars=9230",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2635,
+   "output_tokens": 396,
+   "cache_hit": false,
+   "latency_ms": 56983,
+   "prompt_sha256": "25861da4b783dafd2eb33f88d29ff78fc3ee228cce45ea81ae396437710dedd8"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_50\", \"reason\": \"Placement approval requires the Country Home playset creative; ad_50 features the Cozy Cottage.\", \"source_id\": \"case_407\"}], \"allowed_ads\": {\"ads\": [\"ad_5…",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1279"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_50\", \"ad_51\", \"ad_53\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": true}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_50\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_50"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_51\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_51"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_53\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_53"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_50\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_51\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_53\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=da4d869c5b3c5b1f chars=16831",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 4699,
+   "output_tokens": 427,
+   "cache_hit": false,
+   "latency_ms": 1983,
+   "prompt_sha256": "da4d869c5b3c5b1f5e2de52b92bf629817951bde4537f3a489130e3f284fceb4"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": null,
+  "excluded_ads": [
+   {
+    "id": "ad_50",
+    "reason": "Placement approval requires the Country Home playset creative; ad_50 features the Cozy Cottage.",
+    "source_id": "case_407"
+   }
+  ],
+  "excluded_pairs": null,
+  "allowed_ads": [
+   "ad_51",
+   "ad_53"
+  ],
+  "allowed_ads_reason": "Placement approval requires Country Home play-focused creative. ad_51 and ad_53 feature the Country Home playset.",
+  "allowed_ads_source_id": "case_407",
+  "value_per_unit": null,
+  "min_confirmed_outcomes": null,
+  "extra_caps": null,
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_50",
+    "reason": "Placement approval requires the Country Home playset creative; ad_50 features the Cozy Cottage.",
+    "source_id": "case_407"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_51",
+    "ad_53"
+   ],
+   "reason": "Placement approval requires Country Home play-focused creative. ad_51 and ad_53 feature the Country Home playset.",
+   "source_id": "case_407"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_407",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "spend_usd": 686.49,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 1315.51,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.77,
+     "numerator": 21,
+     "denominator": 364,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "spend_usd": 686.49,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 1315.51,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 4.92,
+     "numerator": 21,
+     "denominator": 427,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_51",
+    "element": "Call to action",
+    "reference": "00:12-00:15, animal critters carry wrapped presents into the living room.",
+    "proposed_change": "Add a delivery promise callout to the existing CTA.",
+    "reason": "The current creative shows gift-giving, which aligns with late holiday shopping; a delivery promise may improve the secondary metric of late gift delivery rate.",
+    "source_id": "ad_51"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (ad_51)",
+     "Delivery Promise (ad_51-variant)"
+    ],
+    "varied": [
+     "CTA text"
+    ],
+    "held_fixed": [
+     "Creative video content",
+     "Placement",
+     "Audience"
+    ],
+    "decision_rule": "Switch to the variant if the late gift delivery rate is <= 8.0% and net value is maintained."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_407",
+    "detail": "Budget $125, objective net value, cutoff 2026-12-18; late gift delivery rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1279",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_4699",
+    "detail": "Northeast qualifying outcome report for ad_51: 77 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2264",
+    "detail": "Late gift delivery rate was 21 of 427 over 3 days (ad_51, Northeast)."
+   },
+   {
+    "source_id": "delivery_2236",
+    "detail": "ad_51 ran in Northeast on 2026-12-05. $686.49 spent, 43,875 impressions, 1,160 clicks."
+   },
+   {
+    "source_id": "outcome-report_4697",
+    "detail": "Northeast qualifying outcome report for ad_50: 77 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2263",
+    "detail": "Late gift delivery rate was 21 of 364 over 3 days (ad_50, Northeast)."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "Features the Country Home playset, meeting placement requirements."
+   }
+  ],
+  "rationale": "Ad_51 is funded for $125.00, exhausting the scope_1279 cap. Ad_50 was excluded as it features the Cozy Cottage rather than the required Country Home playset. The plan is fully allocated; additional funding would require a raised scope cap."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_50",
+   "ad_51",
+   "ad_53"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": true
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": true
+ },
+ "required_outputs_missing": []
+}

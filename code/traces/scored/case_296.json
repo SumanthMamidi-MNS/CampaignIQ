@@ -1,0 +1,431 @@
+{
+ "case_id": "case_296",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:43:03+00:00",
+ "finished_at": "2026-12-12T18:44:01+00:00",
+ "request": {
+  "case_id": "case_296",
+  "campaign_id": "campaign_26",
+  "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $18 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-17",
+  "decision_deadline": "2026-06-20",
+  "budget_usd": 155.0,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_296",
+    "ad_123",
+    "ad_124"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_123",
+    "scope_1402",
+    "delivery_2402",
+    "outcome-report_5040",
+    "secondary-report_2413",
+    "ad_124",
+    "delivery_2403",
+    "outcome-report_5042",
+    "secondary-report_2414"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1402"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_1402"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_123\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_123"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_124\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_124"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=2cdd7c15865466c8 chars=8554",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2439,
+   "output_tokens": 238,
+   "cache_hit": false,
+   "latency_ms": 1483,
+   "prompt_sha256": "2cdd7c15865466c89d6e0cddd122fee0d068acf614787fad8248454d1cdacaf0"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"value_per_unit\": {\"values\": {\"ad_123\": 18.0, \"ad_124\": 25.0}, \"source_id\": \"case_296\"}}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1402"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_123\", \"ad_124\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_123\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_123"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_124\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_124"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_123\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_124\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=7c8d22957d31d3f6 chars=12579",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 3528,
+   "output_tokens": 231,
+   "cache_hit": false,
+   "latency_ms": 56764,
+   "prompt_sha256": "7c8d22957d31d3f6f9e805a4af1a5a877dd3f5cb5380579bc9e50363a1d810fd"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "value_per_unit": {
+   "ad_123": 18.0,
+   "ad_124": 25.0
+  },
+  "value_per_unit_source_id": "case_296"
+ },
+ "overrides_applied": {
+  "value_per_unit": {
+   "values": {
+    "ad_123": 18.0,
+    "ad_124": 25.0
+   },
+   "source_id": "case_296"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_296",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "spend_usd": 1090.08,
+    "qualifying_outcomes": 240,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3229.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.13,
+     "numerator": 48,
+     "denominator": 936,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "spend_usd": 1090.08,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3709.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.17,
+     "numerator": 28,
+     "denominator": 672,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_296",
+    "detail": "The net value per qualifying unit is $18 for ad_123 and $25 for ad_124."
+   },
+   {
+    "source_id": "scope_1402",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "outcome-report_5042",
+    "detail": "New York qualifying outcome report for ad_124: 192 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2414",
+    "detail": "The return rate for ad_124 is 4.17%, which is below the 8% limit."
+   },
+   {
+    "source_id": "delivery_2403",
+    "detail": "ad_124 ran in New York on 2026-06-05. $1090.08 spent, 71,044 impressions, 2,003 clicks."
+   },
+   {
+    "source_id": "outcome-report_5040",
+    "detail": "New York qualifying outcome report for ad_123: 240 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2413",
+    "detail": "The return rate for ad_123 is 5.13%, which is below the 8% limit."
+   }
+  ],
+  "rationale": "Ad_124 was selected for the $155 budget block because it yields a higher net contribution of $25 per qualifying unit compared to $18 for ad_123. Both ads meet the secondary return rate limit of 8%. The allocation is constrained by the $155 scope cap for scope_1402, leaving no unallocated budget."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_123",
+   "ad_124"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

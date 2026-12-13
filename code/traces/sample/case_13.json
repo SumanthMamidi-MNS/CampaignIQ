@@ -1,8 +1,8 @@
 {
  "case_id": "case_13",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:29+00:00",
- "finished_at": "2026-12-13T08:22:03+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:09+00:00",
+ "finished_at": "2026-12-13T08:42:11+00:00",
  "request": {
   "case_id": "case_13",
   "campaign_id": "campaign_12",
@@ -239,10 +239,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4496,
-   "output_tokens": 336,
-   "cache_hit": false,
-   "latency_ms": 93016,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "84c5e14137df191e776736f77d04adf381404946ceb8704891034321031bc8f5"
   },
   {
@@ -302,16 +302,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=5308271caf7695fe chars=16511",
+   "input_summary": "prompt compose-v5 sha256=1dd6d97e301aa017 chars=18488",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4600,
-   "output_tokens": 181,
+   "input_tokens": 5049,
+   "output_tokens": 209,
    "cache_hit": false,
-   "latency_ms": 1171,
-   "prompt_sha256": "5308271caf7695feb7a550bccff65506da5e20e214fcf6bb541939ed31b508e5"
+   "latency_ms": 1687,
+   "prompt_sha256": "1dd6d97e301aa017e353812c45ad5ce6f05c9d25d7d54fbc36a2f40a57054251"
   },
   {
    "type": "validator",
@@ -545,7 +545,7 @@
   "evidence_refs": [
    {
     "source_id": "case_13",
-    "detail": "Budget $200, objective cost per outcome, cutoff 2026-01-19; qualified demo no show rate must be <= 15%."
+    "detail": "Default detail for case_13."
    },
    {
     "source_id": "scope_25",
@@ -620,7 +620,7 @@
     "detail": "Qualified demo no show rate was 5 of 20 over 3 days (ad_57, Northeast)."
    }
   ],
-  "rationale": "The West Coast is blocked because all secondary metrics are pending, and the Northeast is blocked because confirmed candidates miss the secondary limit. Ad_56 is the pending Northeast candidate that could be revisited if its pending secondary metric clears the limit. The committable budget today is $0."
+  "rationale": "West Coast is blocked because all secondary metrics are pending and expected on 2026-01-23, past the decision deadline of 2026-01-22. Northeast is blocked because confirmed secondary rates (ad_54 at 25.0%, ad_55 at 28.57%, ad_57 at 25.0%) miss the required limit of <= 15%. ad_56 is the pending Northeast candidate, which needs its secondary report expected on 2026-01-20 to clear the limit. Total allocated today is $0, leaving $200.0 unallocated, which is released if pending metrics clear or caps/deadlines change."
  },
  "interpret_needs": {
   "creative_inspection": [

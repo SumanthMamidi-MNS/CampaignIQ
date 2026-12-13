@@ -1,0 +1,444 @@
+{
+ "case_id": "case_255",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:39:03+00:00",
+ "finished_at": "2026-12-12T18:40:03+00:00",
+ "request": {
+  "case_id": "case_255",
+  "campaign_id": "campaign_13",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified two-channel cross-posts? Explain which breakdown matters. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-10",
+  "decision_deadline": "2026-04-13",
+  "budget_usd": 135.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_255"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "6 items",
+   "source_ids": [
+    "ad_58",
+    "scope_797",
+    "delivery_1539",
+    "outcome-report_3236",
+    "secondary-report_1608",
+    "ad_61",
+    "delivery_1540",
+    "outcome-report_3238",
+    "secondary-report_1609",
+    "scope_798",
+    "delivery_1541",
+    "outcome-report_3240",
+    "secondary-report_1610",
+    "delivery_1542",
+    "outcome-report_3242",
+    "secondary-report_1611",
+    "scope_799",
+    "delivery_1543",
+    "outcome-report_3244",
+    "secondary-report_1612",
+    "delivery_1544",
+    "outcome-report_3246",
+    "secondary-report_1613"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_798"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "scope_797",
+    "scope_798",
+    "scope_799"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_58\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_58"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_61\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_61"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=55c452b420697a12 chars=9177",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2718,
+   "output_tokens": 332,
+   "cache_hit": false,
+   "latency_ms": 57688,
+   "prompt_sha256": "55c452b420697a124b1b2e132f59cb1fbff2018a42e9adfa5102cbeaac8f5753"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_798"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_58\", \"ad_61\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_58\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_58"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_61\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_61"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_58\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_61\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=8f0336961524df46 chars=9746",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2685,
+   "output_tokens": 324,
+   "cache_hit": false,
+   "latency_ms": 2077,
+   "prompt_sha256": "8f0336961524df463a6e75254e803cedc06fe4db00185fee37815a9d559dfdf2"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_255",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "spend_usd": 256.68,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.42,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.38,
+     "numerator": 24,
+     "denominator": 256,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "spend_usd": 256.68,
+    "qualifying_outcomes": 92,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.88,
+     "numerator": 32,
+     "denominator": 324,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_255",
+    "detail": "Budget $135, objective cost per outcome, cutoff 2026-04-10; two channel publication failure rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_798",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_3242",
+    "detail": "US Eastern qualifying outcome report for ad_61: 92 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1611",
+    "detail": "Two channel publication failure rate was 32 of 324 over 3 days (ad_61, US Eastern)."
+   },
+   {
+    "source_id": "delivery_1542",
+    "detail": "ad_61 ran in US Eastern on 2026-03-23. $256.68 spent, 21,717 impressions, 732 clicks."
+   },
+   {
+    "source_id": "outcome-report_3240",
+    "detail": "US Eastern qualifying outcome report for ad_58: 40 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1610",
+    "detail": "Two channel publication failure rate was 24 of 256 over 3 days (ad_58, US Eastern)."
+   }
+  ],
+  "rationale": "Ad_61 was selected for the $135 allocation in scope_798 because it achieved a lower cost per outcome of $2.79 compared to $6.42 for ad_58. Both ads met the secondary failure rate limit of 12%. The budget is fully exhausted, and further spend would require an increased cap for scope_798."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_58",
+   "ad_61"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

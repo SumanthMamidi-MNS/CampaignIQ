@@ -1,0 +1,508 @@
+{
+ "case_id": "case_638",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:19:02+00:00",
+ "finished_at": "2026-12-13T08:20:02+00:00",
+ "request": {
+  "case_id": "case_638",
+  "campaign_id": "campaign_16",
+  "question": "The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account’s production rule before authorizing spend. A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged. No other asset changes are approved. What can go live, and what did the historical test isolate? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": 150.0,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_638"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_71",
+    "scope_1453",
+    "delivery_2468",
+    "outcome-report_5172",
+    "secondary-report_2479",
+    "ad_188",
+    "delivery_2469",
+    "delivery_2470",
+    "outcome-report_5174",
+    "outcome-report_5176",
+    "secondary-report_2480",
+    "secondary-report_2481",
+    "ad_72",
+    "scope_1454",
+    "delivery_2471",
+    "outcome-report_5178",
+    "secondary-report_2482"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_638",
+    "ad_71",
+    "scope_1453",
+    "delivery_2468",
+    "outcome-report_5172",
+    "secondary-report_2479",
+    "ad_188",
+    "delivery_2469",
+    "delivery_2470",
+    "outcome-report_5174",
+    "outcome-report_5176",
+    "secondary-report_2480",
+    "secondary-report_2481"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1453"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1453",
+    "scope_1454"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_71\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_71"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_72\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_72"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_188\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_188"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=fc8db211a9ca2b7d chars=12407",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3573,
+   "output_tokens": 309,
+   "cache_hit": false,
+   "latency_ms": 1358,
+   "prompt_sha256": "fc8db211a9ca2b7d4785b590237a5d4cecdf8ce319aa2fc7748a58b91b59e619"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1453"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_71\", \"ad_188\"], \"comparisons_to_analyze\": [\"ab-test_638\"], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_71\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_71"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_188\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_188"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_71\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_188\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=d39b196e5918941d chars=18065",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 5104,
+   "output_tokens": 801,
+   "cache_hit": false,
+   "latency_ms": 58655,
+   "prompt_sha256": "d39b196e5918941d9805c81033c085fccee6633741a65afd17d8c14505efbd5a"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_638",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.23,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 9.17,
+     "numerator": 10,
+     "denominator": 109,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.41,
+     "numerator": 9,
+     "denominator": 107,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_638",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language from English to Marathi"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "destination",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "arm_01 (ad_71, Nashik) cost $7.23 per outcome (16 outcomes on $115.62); invalid campaign code rate 9.17% (10/109), which meets the <= 10% limit. arm_02 (ad_188, Nashik) cost $4.28 per outcome (27 outcomes on $115.62); invalid campaign code rate 8.41% (9/107), which meets the <= 10% limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_638",
+    "detail": "Budget $150, objective cost per outcome, cutoff 2026-05-22; invalid campaign code rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1453",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_5174",
+    "detail": "Nashik qualifying outcome report for ad_188: 8 outcomes."
+   },
+   {
+    "source_id": "outcome-report_5176",
+    "detail": "Nashik qualifying outcome report for ad_188: 19 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2480",
+    "detail": "Invalid campaign code rate was 5 of 60 over 3 days (ad_188, Nashik)."
+   },
+   {
+    "source_id": "secondary-report_2481",
+    "detail": "Invalid campaign code rate was 4 of 47 over 3 days (ad_188, Nashik)."
+   },
+   {
+    "source_id": "delivery_2469",
+    "detail": "ad_188 ran in Nashik on 2026-05-11. $69.37 spent, 8,874 impressions, 488 clicks."
+   },
+   {
+    "source_id": "delivery_2470",
+    "detail": "ad_188 ran in Nashik on 2026-05-11. $46.25 spent, 5,916 impressions, 407 clicks."
+   },
+   {
+    "source_id": "outcome-report_5172",
+    "detail": "Nashik qualifying outcome report for ad_71: 16 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2479",
+    "detail": "Invalid campaign code rate was 10 of 109 over 3 days (ad_71, Nashik)."
+   },
+   {
+    "source_id": "ab-test_638",
+    "detail": "Completed comparison of arm_01, arm_02: Primary ad copy language from English to Marathi."
+   }
+  ],
+  "rationale": "Ad_188 is funded with $150.00, achieving 27 outcomes at $4.28 per outcome and an invalid campaign code rate of 8.41%, which meets the <= 10.0% limit. Ad_71 is skipped as scope spend room is fully used. No funds remain unallocated."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_71",
+   "ad_188"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_638"
+  ],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

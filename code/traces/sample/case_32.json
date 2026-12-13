@@ -1,8 +1,8 @@
 {
  "case_id": "case_32",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:24:02+00:00",
- "finished_at": "2026-12-13T08:25:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:02+00:00",
+ "finished_at": "2026-12-13T08:44:03+00:00",
  "request": {
   "case_id": "case_32",
   "campaign_id": "campaign_22",
@@ -188,10 +188,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3293,
-   "output_tokens": 364,
-   "cache_hit": false,
-   "latency_ms": 1812,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 15,
    "prompt_sha256": "1b45e9c4c7ae655096b1b26e3518144c6410c5427b67343eb73fa23927fa5f60"
   },
   {
@@ -281,16 +281,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=22bad95916178032 chars=16693",
+   "input_summary": "prompt compose-v5 sha256=eda521d3f13bfcf2 chars=18670",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4616,
-   "output_tokens": 903,
+   "input_tokens": 5065,
+   "output_tokens": 701,
    "cache_hit": false,
-   "latency_ms": 58485,
-   "prompt_sha256": "22bad95916178032cc2ae4570b88bda537a7625044f5a02eeb32a8379b8154d2"
+   "latency_ms": 60843,
+   "prompt_sha256": "eda521d3f13bfcf2f42eebaab4cff829b6c5128fa84c0f1257b804bec1cfaae8"
   },
   {
    "type": "validator",
@@ -391,10 +391,10 @@
    {
     "ad_variant_id": "ad_102",
     "element": "cup composition and featured flavor",
-    "reference": "Textured off-white paper background",
-    "proposed_change": "Isolate the single-cup framing by keeping the flavor constant and comparing single-cup vs two-cup presentation.",
-    "reason": "The completed test changed both cup count and featured flavor simultaneously, preventing an isolated attribution of the framing.",
-    "source_id": "ab-test_32"
+    "reference": "Textured off-white paper background, single cup of milk tea in polaroid frame",
+    "proposed_change": "Isolate the single-cup framing by keeping the Da Hong Pao tea and scrapbook aesthetic constant while changing only the cup count (1 cup vs 2 cups).",
+    "reason": "The completed test changed both cup count and flavor simultaneously, so a follow-up is needed to isolate the single-cup framing claim.",
+    "source_id": "ad_102"
    }
   ],
   "comparisons": [
@@ -421,19 +421,19 @@
     "comparison_id": null,
     "arms": [
      "Single-Cup Framing",
-     "Multi-Cup Framing"
+     "Two-Cup Framing"
     ],
     "varied": [
-     "cup composition with identical featured flavor"
+     "cup count (1 cup vs 2 cups)"
     ],
     "held_fixed": [
      "audience",
      "placement",
      "caption",
      "total arm spend",
-     "featured flavor"
+     "Da Hong Pao tea flavor"
     ],
-    "decision_rule": "Switch if cost_per_outcome is lower and secondary_metric <= 8.0% after both arms settle."
+    "decision_rule": "Switch to single-cup framing if cost per outcome is lower and paid pickup cancellation rate remains <= 8.0% after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -468,9 +468,13 @@
    {
     "source_id": "ab-test_32",
     "detail": "Completed comparison of arm_01, arm_02: The product image changed in both cup composition and featured flavor."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "CHAGEE creative: Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop."
    }
   ],
-  "rationale": "Allocate the remaining $40 budget entirely to ad_102 in scope_123 because it achieved a lower cost per outcome ($2.00) while keeping the cancellation rate at 2.0%, satisfying the <= 8% limit. Because the completed test varied both cup composition and flavor, a follow-up test isolating the single-cup framing is required. Unallocated funds remain at $0.00 due to the scope cap."
+  "rationale": "Ad_102 is chosen for the remaining $40 allocation in scope_123 ($40.0 total allocated, $0.0 unallocated) because it achieved a lower cost per outcome of $2 compared to ad_101's $3 while meeting the cancellation limit. The finished test changed both cup composition and featured flavor, so a follow-up test isolating the single-cup framing is proposed. Unallocated funds would be released by raising the scope cap."
  },
  "interpret_needs": {
   "creative_inspection": [

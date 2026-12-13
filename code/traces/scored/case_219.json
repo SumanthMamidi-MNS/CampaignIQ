@@ -1,0 +1,550 @@
+{
+ "case_id": "case_219",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:41:31+00:00",
+ "finished_at": "2026-12-13T08:41:45+00:00",
+ "request": {
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": 130.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_219"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_13",
+    "scope_137",
+    "delivery_539",
+    "outcome-report_1134",
+    "secondary-report_629",
+    "ad_146",
+    "delivery_540",
+    "outcome-report_1136",
+    "secondary-report_630",
+    "ad_12",
+    "scope_138",
+    "delivery_542",
+    "outcome-report_1140",
+    "secondary-report_632",
+    "scope_139",
+    "delivery_541",
+    "outcome-report_1138",
+    "secondary-report_631"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_219",
+    "ad_13",
+    "scope_137",
+    "delivery_539",
+    "outcome-report_1134",
+    "secondary-report_629",
+    "ad_146",
+    "delivery_540",
+    "delivery_541",
+    "outcome-report_1136",
+    "outcome-report_1138",
+    "secondary-report_630",
+    "secondary-report_631",
+    "scope_139"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_137"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "scope_137",
+    "scope_138",
+    "scope_139"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_12\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_12"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_13\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_13"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_146\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_146"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=e5611fc89c3089da chars=12612",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
+   "prompt_sha256": "e5611fc89c3089da0b8b7c7523708ea5b12f7f954482ac924b6c23225a94490c"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_137"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_13\", \"ad_146\"], \"comparisons_to_analyze\": [\"ab-test_219\"], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "assignment_issue",
+   "input_summary": "non-randomized delivery in ab-test_219",
+   "output_summary": "delivery_541 was not randomly assigned (refill / audience expansion outside the original assignment roster, recorded in a different scope), so pooling it into its arm confounds the comparison; only the randomized blocks are comparable. Rer…",
+   "source_ids": [
+    "ab-test_219",
+    "delivery_541"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_13\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_13"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_146\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_146"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_13\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_146\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v5 sha256=2ceeaf57668bcbd7 chars=24503",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 6905,
+   "output_tokens": 763,
+   "cache_hit": false,
+   "latency_ms": 13516,
+   "prompt_sha256": "2ceeaf57668bcbd7610755e07032fcb84a6bc098b8bd9517de3a0000ef6128c3"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_219",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.73,
+     "numerator": 88,
+     "denominator": 1008,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "spend_usd": 528.08,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "numerator": 32,
+     "denominator": 400,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_219",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence"
+    ],
+    "held_fixed": [
+     "offer",
+     "CTA",
+     "same media",
+     "original body copy",
+     "same market",
+     "channel",
+     "delivery dates"
+    ],
+    "finding": "Randomized blocks only: arm_01 (ad_13, Seattle) cost $8.46 per outcome (104 outcomes on $880.16); seven day uninstall rate 8.73% (88/1008), which meets the <= 10% limit. arm_02 (ad_146, Seattle) cost $11 per outcome (48 outcomes on $528.08); seven day uninstall rate 8% (32/400), which meets the <= 10% limit. delivery_541 (scope scope_139) is excluded because it was not randomly assigned: refill batch, the record says: After the first treatment block, automatic audience expansion replenished the edit from the general Seattle install pool. The late delivery never used the first-install assignment roster. The retained part of the treatment was also paced to the high-intent pickup audience after assignment. The pooled lift is therefore not credited to the tested element. On the randomized blocks alone arm_02 is not ahead of arm_01, so no lift shows; do not credit the changed element or promote it, and rerun with random assignment from the original assignment roster (no audience expansion)."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence"
+    ],
+    "held_fixed": [
+     "random assignment from the original assignment roster (no audience expansion)",
+     "audience",
+     "placement",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if arm_02 achieves a lower cost per outcome than arm_01 and its seven day uninstall rate remains <= 10.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_219",
+    "detail": "Budget $130, objective cost per outcome, cutoff 2026-06-05; seven day uninstall rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_137",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_1134",
+    "detail": "Seattle qualifying outcome report for ad_13: 104 outcomes."
+   },
+   {
+    "source_id": "secondary-report_629",
+    "detail": "Seven day uninstall rate was 88 of 1008 over 7 days (ad_13, Seattle)."
+   },
+   {
+    "source_id": "delivery_539",
+    "detail": "ad_13 ran in Seattle on 2025-12-04. $880.16 spent, 65,041 impressions, 3,190 clicks."
+   },
+   {
+    "source_id": "outcome-report_1136",
+    "detail": "Seattle qualifying outcome report for ad_146: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_630",
+    "detail": "Seven day uninstall rate was 32 of 400 over 7 days (ad_146, Seattle)."
+   },
+   {
+    "source_id": "outcome-report_1138",
+    "detail": "Seattle qualifying outcome report for ad_146: 144 outcomes."
+   },
+   {
+    "source_id": "secondary-report_631",
+    "detail": "Seven day uninstall rate was 32 of 320 over 7 days (ad_146, Seattle)."
+   },
+   {
+    "source_id": "ab-test_219",
+    "detail": "Completed comparison of arm_01, arm_02: The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence."
+   }
+  ],
+  "rationale": "We cannot credit the new opening or promote ad_146 because delivery_541 was not randomly assigned and the randomized blocks alone show no lift. The allocation funded ad_13/scope_137 with $130.0 under the $130.0 scope cap, leaving $0.0 unallocated. To change the plan and promote a new version, a new test must use random assignment from the original assignment roster with no audience expansion."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_13",
+   "ad_146"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_219"
+  ],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "assignment_issue": [
+  {
+   "summary": "delivery_541 was not randomly assigned (refill / audience expansion outside the original assignment roster, recorded in a different scope), so pooling it into its arm confounds the comparison; only the randomized blocks are comparable.",
+   "main_scope": "scope_137",
+   "excluded_delivery_ids": [
+    "delivery_541"
+   ],
+   "compare": "use each arm's randomized_only metrics; do not credit the changed element from the pooled lift"
+  }
+ ],
+ "required_outputs_missing": []
+}

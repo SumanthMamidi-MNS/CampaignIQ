@@ -1,0 +1,490 @@
+{
+ "case_id": "case_550",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T19:22:21+00:00",
+ "finished_at": "2026-12-12T19:27:36+00:00",
+ "request": {
+  "case_id": "case_550",
+  "campaign_id": "campaign_02",
+  "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125.0,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_550"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_09",
+    "scope_131",
+    "delivery_529",
+    "outcome-report_1114",
+    "secondary-report_618",
+    "ad_145",
+    "delivery_530",
+    "outcome-report_1116",
+    "secondary-report_619",
+    "ad_11",
+    "scope_132",
+    "delivery_531",
+    "outcome-report_1118",
+    "secondary-report_620"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_550",
+    "ad_09",
+    "scope_131",
+    "delivery_529",
+    "outcome-report_1114",
+    "secondary-report_618",
+    "ad_145",
+    "delivery_530",
+    "outcome-report_1116",
+    "secondary-report_619"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_131"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_131",
+    "scope_132"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_09\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_09"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_11\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_11"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_145\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_145"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=e0d56abecc3e62f1 chars=10512",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 2801,
+   "output_tokens": 1088,
+   "cache_hit": false,
+   "latency_ms": 115828,
+   "prompt_sha256": "e0d56abecc3e62f1db8955b60fefc95289548605f65377cb0d53e679b73f4652"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_131"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_145\", \"ad_09\"], \"comparisons_to_analyze\": [\"ab-test_550\"], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_145\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_145"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_09\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_09"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_145\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_09\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=348cc86bcee8023c chars=14854",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "groq",
+   "model": "qwen/qwen3.8-27b",
+   "input_tokens": 4033,
+   "output_tokens": 431,
+   "cache_hit": false,
+   "latency_ms": 198812,
+   "prompt_sha256": "348cc86bcee8023c05093cb966da28795c8599ae4f00a11694fcf9ce864d7ac5"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_550",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "spend_usd": 864.64,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 5.49,
+     "numerator": 35,
+     "denominator": 637,
+     "status": "confirmed",
+     "limit": 6.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "spend_usd": 864.64,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 154,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 5.36,
+     "numerator": 42,
+     "denominator": 784,
+     "status": "confirmed",
+     "limit": 6.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_550",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "arm_01 (ad_09, Twin Cities) had 91 outcomes on $864.64; late gift fulfillment rate 5.49% (35/637), which meets the <= 6% limit. arm_02 (ad_145, Twin Cities) had 154 outcomes on $864.64; late gift fulfillment rate 5.36% (42/784), which meets the <= 6% limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_550",
+    "detail": "Budget $125, objective max confirmed outcomes, cutoff 2026-12-19; late gift fulfillment rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_131",
+    "detail": "Eligible placement in Twin Cities. Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_1116",
+    "detail": "Twin Cities qualifying outcome report for ad_145: 154 outcomes."
+   },
+   {
+    "source_id": "secondary-report_619",
+    "detail": "Late gift fulfillment rate was 42 of 784 over 3 days (ad_145, Twin Cities)."
+   },
+   {
+    "source_id": "delivery_530",
+    "detail": "ad_145 ran in Twin Cities on 2026-12-07. $864.64 spent, 57,641 impressions, 2,013 clicks."
+   },
+   {
+    "source_id": "outcome-report_1114",
+    "detail": "Twin Cities qualifying outcome report for ad_09: 91 outcomes."
+   },
+   {
+    "source_id": "secondary-report_618",
+    "detail": "Late gift fulfillment rate was 35 of 637 over 3 days (ad_09, Twin Cities)."
+   },
+   {
+    "source_id": "ab-test_550",
+    "detail": "Completed comparison of arm_01, arm_02: Added an opening line to the existing ad copy."
+   }
+  ],
+  "rationale": "The team can apply the proposed creative edit in Twin Cities because arm_02 (ad_145) achieved 154 confirmed outcomes with a cost per outcome of $5.61, outperforming arm_01's 91 outcomes at $9.50. Both arms met the secondary limit of <= 6% for late gift fulfillment rate, with arm_02 at 5.36% and arm_01 at 5.49%. The full $125 budget is allocated to ad_145 in scope_131, confirming the decision to proceed with the treatment variant."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_145",
+   "ad_09"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_550"
+  ],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

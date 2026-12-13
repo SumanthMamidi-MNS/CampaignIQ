@@ -1,0 +1,411 @@
+{
+ "case_id": "case_423",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:57:02+00:00",
+ "finished_at": "2026-12-12T18:58:03+00:00",
+ "request": {
+  "case_id": "case_423",
+  "campaign_id": "campaign_14",
+  "question": "Which additional spend can we actually use for eligible attributed first app opens before the next operating cutoff? Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-16",
+  "decision_deadline": "2026-09-18",
+  "budget_usd": 140.0,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_423"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_63",
+    "scope_908",
+    "delivery_1705",
+    "outcome-report_3584",
+    "secondary-report_1774",
+    "ad_64",
+    "scope_909",
+    "delivery_1706",
+    "outcome-report_3586",
+    "secondary-report_1775"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_908",
+    "ad_63",
+    "ad-limit_335",
+    "ad-limit_334",
+    "ad-limit_336",
+    "scope_909",
+    "ad_64",
+    "ad-limit_337"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 70.0",
+   "source_ids": [
+    "scope_909"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_908",
+    "scope_909"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_63\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_63"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_64\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_64"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=9e83807be0d2653d chars=8986",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2679,
+   "output_tokens": 280,
+   "cache_hit": false,
+   "latency_ms": 1547,
+   "prompt_sha256": "9e83807be0d2653d7d418ca449f2e34899f90d226c111bb0c0000f6e2cee3f40"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 70.0",
+   "source_ids": [
+    "scope_909"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_64\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_64"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=eb5c016afb5bd91a chars=11857",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 3393,
+   "output_tokens": 245,
+   "cache_hit": false,
+   "latency_ms": 59186,
+   "prompt_sha256": "eb5c016afb5bd91a57671c92cb50fade71642149c9233203f40391e4f95c86b8"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_423",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_909"
+    },
+    "allocation_usd": 70.0
+   }
+  ],
+  "unallocated": 70.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_908"
+    },
+    "spend_usd": 486.0,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.86,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.54,
+     "numerator": 18,
+     "denominator": 708,
+     "status": "confirmed",
+     "limit": 5.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_909"
+    },
+    "spend_usd": 486.0,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 1.92,
+     "numerator": 12,
+     "denominator": 624,
+     "status": "confirmed",
+     "limit": 5.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_423",
+    "detail": "The campaign budget is $140.00 with a primary objective of cost per outcome and a secondary metric limit of 5% for install eligibility rejection rate."
+   },
+   {
+    "source_id": "scope_908",
+    "detail": "Eligible placement in designated area A. Spend cap n/a."
+   },
+   {
+    "source_id": "scope_909",
+    "detail": "Eligible placement in designated area B. Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_3586",
+    "detail": "designated area B qualifying outcome report for ad_64: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1775",
+    "detail": "Install eligibility rejection rate was 12 of 624 over 3 days (ad_64, designated area B)."
+   },
+   {
+    "source_id": "delivery_1706",
+    "detail": "ad_64 ran in designated area B on 2026-09-03. $486 spent, 44,432 impressions, 2,290 clicks."
+   },
+   {
+    "source_id": "outcome-report_3584",
+    "detail": "designated area A qualifying outcome report for ad_63: 126 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1774",
+    "detail": "Install eligibility rejection rate was 18 of 708 over 3 days (ad_63, designated area A)."
+   },
+   {
+    "source_id": "ad-limit_335",
+    "detail": "Ad_63 in designated area A is currently capped at $0.00, preventing any spend in this scope."
+   },
+   {
+    "source_id": "ad-limit_336",
+    "detail": "ad_63 in designated area A is capped at $140. Effective 2026-09-19, after the cutoff, so not applied."
+   },
+   {
+    "source_id": "ad-limit_337",
+    "detail": "Ad_64 in designated area B is currently capped at $70.00, which limits the total allocation for this ad."
+   }
+  ],
+  "rationale": "The total allocated budget is $70.00, leaving $70.00 unallocated. The unallocated funds cannot be deployed because ad_64 is restricted by a $70.00 cap (ad-limit_337) and ad_63 is restricted by a $0.00 cap (ad-limit_335). Raising these caps would be required to utilize the remaining budget."
+ },
+ "interpret_needs": {
+  "creative_inspection": [],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

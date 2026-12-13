@@ -1,8 +1,8 @@
 {
  "case_id": "case_06",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:09+00:00",
- "finished_at": "2026-12-13T08:20:29+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:41:48+00:00",
+ "finished_at": "2026-12-13T08:42:09+00:00",
  "request": {
   "case_id": "case_06",
   "campaign_id": "campaign_05",
@@ -242,10 +242,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4605,
-   "output_tokens": 302,
-   "cache_hit": false,
-   "latency_ms": 18514,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 15,
    "prompt_sha256": "7dabe5451f76ca7df301a12d43fc6c68bcf5af1c031cb638aaac0f6c371e603e"
   },
   {
@@ -308,16 +308,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=a0ef89f787f85926 chars=17443",
+   "input_summary": "prompt compose-v5 sha256=2725304a714ab674 chars=19420",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4994,
-   "output_tokens": 207,
+   "input_tokens": 5443,
+   "output_tokens": 225,
    "cache_hit": false,
-   "latency_ms": 1578,
-   "prompt_sha256": "a0ef89f787f85926ef236c7f8c066869a84d67202d230c898df891343bd15f64"
+   "latency_ms": 20531,
+   "prompt_sha256": "2725304a714ab6743530c37229bf4342717e7a88d1abe20420d12cfeedb400a7"
   },
   {
    "type": "validator",
@@ -655,7 +655,7 @@
     "detail": "Guide delivery failure rate was 5 of 25 over 3 days (ad_26, Canada)."
    }
   ],
-  "rationale": "Ad_27 is funded across the United States ($74.0) and Canada ($86.0) because it meets the guide delivery failure rate limit of <= 7% in both markets. The total allocated budget is $160.0 with $0.0 unallocated, respecting the respective market scope caps. Unallocated funds would be released only if caps were raised or additional compliant deliveries cleared."
+  "rationale": "Ad_27 is funded across both markets with $74.00 allocated to scope_02 and $86.00 allocated to scope_104, fully utilizing the $160.00 budget. Both markets met the guide delivery failure rate limit of <= 7% (5.26% in the United States and 5.0% in Canada). Unallocated funds remain at $0.00 and would be released by raising scope caps or budget."
  },
  "interpret_needs": {
   "creative_inspection": [

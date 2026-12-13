@@ -1,0 +1,538 @@
+{
+ "case_id": "case_409",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:54:27+00:00",
+ "finished_at": "2026-12-12T18:55:05+00:00",
+ "request": {
+  "case_id": "case_409",
+  "campaign_id": "campaign_01",
+  "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "budget_usd": 120.0,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_409"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_212",
+    "scope_1281",
+    "delivery_2239",
+    "outcome-report_5261",
+    "secondary-report_2267",
+    "ad_213",
+    "delivery_2238",
+    "outcome-report_5260",
+    "secondary-report_2266",
+    "ad_02",
+    "scope_1282",
+    "delivery_2240",
+    "outcome-report_4707",
+    "secondary-report_2268"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1281",
+    "ad_212",
+    "ad-limit_898",
+    "ad-limit_895",
+    "ad_213",
+    "ad-limit_897",
+    "ad-limit_893"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_409",
+    "ad_213",
+    "scope_1281",
+    "delivery_2238",
+    "outcome-report_5260",
+    "secondary-report_2266",
+    "ad_212",
+    "delivery_2239",
+    "outcome-report_5261",
+    "secondary-report_2267"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1281"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1281",
+    "scope_1282"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_02\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_02"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_212\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_212"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_213\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_213"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=91846aa1c3d88f76 chars=10586",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 3122,
+   "output_tokens": 374,
+   "cache_hit": false,
+   "latency_ms": 34735,
+   "prompt_sha256": "91846aa1c3d88f76095eb362234f0cd18561dac1c3186b974e020dc9c6c97c97"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"allowed_ads\": {\"ads\": [\"ad_213\"], \"reason\": \"Ad 213 is the high-performing variant in the existing comparison (ab-test_409) and aligns with the safety-focused creative requirements.\", \"source_id\": …",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1281"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_212\", \"ad_213\"], \"comparisons_to_analyze\": [\"ab-test_409\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_212\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_212"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_213\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_213"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_212\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_213\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=fd666335d8bf842d chars=15711",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 4333,
+   "output_tokens": 682,
+   "cache_hit": false,
+   "latency_ms": 3110,
+   "prompt_sha256": "fd666335d8bf842dc131896475ba007a34268cb3725948ba6cd71253a9e5c3d9"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_213"
+  ],
+  "allowed_ads_reason": "Ad 213 is the high-performing variant in the existing comparison (ab-test_409) and aligns with the safety-focused creative requirements.",
+  "allowed_ads_source_id": "ab-test_409",
+  "value_per_unit": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "allowed_ads": {
+   "ads": [
+    "ad_213"
+   ],
+   "reason": "Ad 213 is the high-performing variant in the existing comparison (ab-test_409) and aligns with the safety-focused creative requirements.",
+   "source_id": "ab-test_409"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_409",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 19.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.8,
+     "numerator": 35,
+     "denominator": 357,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 49,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 14.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 8.82,
+     "numerator": 42,
+     "denominator": 476,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "visual context",
+    "reference": "On-image text: 'Anchoring furniture' and 'keeps homes safer'",
+    "proposed_change": "Incorporate the 'Anchoring furniture keeps homes safer' text overlay into the primary image area to reinforce the safety message.",
+    "reason": "The current ad_213 performs better than ad_212, and adding explicit safety text may further improve kit eligibility and user understanding.",
+    "source_id": "ad_213"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_409",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_213) achieved 49 outcomes at $14.07 per outcome with an 8.82% rejection rate. arm_02 (ad_212) achieved 36 outcomes at $19.15 per outcome with a 9.80% rejection rate. Both arms met the <= 12% secondary limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control",
+     "Text-Overlay"
+    ],
+    "varied": [
+     "on-image text overlay"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch to Text-Overlay if cost_per_outcome is lower and kit_eligibility_rejection_rate <= 12.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_409",
+    "detail": "Budget $120, objective cost per outcome, cutoff 2026-01-29; kit eligibility rejection rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1281",
+    "detail": "Eligible placement in New York City. Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_5260",
+    "detail": "New York City qualifying outcome report for ad_213: 49 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2266",
+    "detail": "Kit eligibility rejection rate was 42 of 476 over 3 days (ad_213, New York City)."
+   },
+   {
+    "source_id": "delivery_2238",
+    "detail": "ad_213 ran in New York City on 2026-01-02. $689.43 spent, 61,055 impressions, 1,192 clicks."
+   },
+   {
+    "source_id": "outcome-report_5261",
+    "detail": "New York City qualifying outcome report for ad_212: 36 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2267",
+    "detail": "Kit eligibility rejection rate was 35 of 357 over 3 days (ad_212, New York City)."
+   },
+   {
+    "source_id": "ad-limit_897",
+    "detail": "ad_213 in New York City is capped at $120."
+   },
+   {
+    "source_id": "ab-test_409",
+    "detail": "Completed comparison of arm_01 and arm_02 showing ad_213 outperformed ad_212."
+   },
+   {
+    "source_id": "ad_213",
+    "detail": "IKEA creative: Check your dresser model before you request IKEA’s free wall-anchoring kit."
+   }
+  ],
+  "rationale": "Ad_213 is selected for the $120 allocation as it is the high-performing variant from ab-test_409 with a lower cost per outcome of $14.07. The budget is fully utilized at $120.00, and no further funds are available for allocation. Future performance improvements depend on testing the proposed text-overlay creative."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_212",
+   "ad_213"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_409"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

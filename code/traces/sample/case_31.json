@@ -1,8 +1,8 @@
 {
  "case_id": "case_31",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:24:02+00:00",
- "finished_at": "2026-12-13T08:25:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:02+00:00",
+ "finished_at": "2026-12-13T08:44:02+00:00",
  "request": {
   "case_id": "case_31",
   "campaign_id": "campaign_30",
@@ -283,10 +283,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5416,
-   "output_tokens": 282,
-   "cache_hit": false,
-   "latency_ms": 1266,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "ced2dc7c1bd4997fb31f3591019677bf4826933d4abc3e94b0a8b30bae013970"
   },
   {
@@ -336,16 +336,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=9a864d67eb260f0c chars=21441",
+   "input_summary": "prompt compose-v5 sha256=6be9ad3452b6cb11 chars=23418",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 6390,
-   "output_tokens": 399,
+   "input_tokens": 6839,
+   "output_tokens": 206,
    "cache_hit": false,
-   "latency_ms": 58718,
-   "prompt_sha256": "9a864d67eb260f0c23bba8e5c2e4c63082f9c5d1e6be0cd8db8bf8049638b2d3"
+   "latency_ms": 60000,
+   "prompt_sha256": "6be9ad3452b6cb11052b4fc112cc86a5e31aaa602dab3ddc558a4292d35a2f71"
   },
   {
    "type": "validator",
@@ -683,7 +683,7 @@
     "detail": "Workflow verification failure rate for ad_142 in Northeast is pending. Expected 2026-11-27."
    }
   ],
-  "rationale": "Ad 139 is funded in both the West Coast ($72.0) and Northeast ($79.0) cohorts, achieving a cost per outcome of $3.75 in the West Coast (16 outcomes) and $3.06 in the Northeast (17 outcomes). Both funded cohorts meet the secondary limit with workflow verification failure rates of 5.88% and 5.56% respectively. The Northeast booking can still expand by $0.0 to reach its cap of $79.0, while the West Coast booking is limited by the remaining budget ($151.0 total allocated), which would be released if the overall budget cap were raised."
+  "rationale": "Ad_139 was fully funded in both scopes with total allocated $151.0 ($79.0 in Northeast at $3.06 per verified workflow and $72.0 in West Coast at $3.75 per verified workflow). No money stays unallocated, so no current bookings can expand today. Releasing additional funds requires raising scope caps or clearing pending results for alternative ads."
  },
  "interpret_needs": {
   "creative_inspection": [],

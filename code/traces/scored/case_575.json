@@ -1,0 +1,516 @@
+{
+ "case_id": "case_575",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:13:03+00:00",
+ "finished_at": "2026-12-13T08:14:02+00:00",
+ "request": {
+  "case_id": "case_575",
+  "campaign_id": "campaign_07",
+  "question": "The latest performance deck credits one creative for retained eligible case orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-14",
+  "decision_deadline": "2026-05-16",
+  "budget_usd": 150.0,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_575"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_33",
+    "scope_1029",
+    "delivery_1878",
+    "outcome-report_3948",
+    "secondary-report_1947",
+    "ad_34",
+    "delivery_1877",
+    "outcome-report_3946",
+    "secondary-report_1946",
+    "scope_1030",
+    "delivery_1879",
+    "outcome-report_3950",
+    "secondary-report_1948"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1029",
+    "ad_33",
+    "ad-limit_451",
+    "ad_34",
+    "ad-limit_450"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 40.0",
+   "source_ids": [
+    "scope_1029",
+    "scope_1030"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1029",
+    "scope_1030"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_33\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_33"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_34\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_34"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=a15e8ead33ac61f0 chars=11217",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3274,
+   "output_tokens": 369,
+   "cache_hit": false,
+   "latency_ms": 1484,
+   "prompt_sha256": "a15e8ead33ac61f0cd0069bbb0869b574aa966f0ebe9abbfeffa556b19852f02"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_33\", \"reason\": \"Latest performance deck credits ad_34 as the successful creative for retained eligible case orders.\", \"source_id\": \"case_575\"}], \"allowed_ads\": {\"ads\": [\"…",
+   "output_summary": "2 funded, unallocated 40.0",
+   "source_ids": [
+    "scope_1029",
+    "scope_1030"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_33\", \"ad_34\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_33\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_33"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_34\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_34"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_33\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_34\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=3a815b54e51f2fea chars=20039",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 5469,
+   "output_tokens": 577,
+   "cache_hit": false,
+   "latency_ms": 57327,
+   "prompt_sha256": "3a815b54e51f2fea4b60781e682ecfd375fa301f14c1aa66132a2512148d7964"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   {
+    "id": "ad_33",
+    "reason": "Latest performance deck credits ad_34 as the successful creative for retained eligible case orders.",
+    "source_id": "case_575"
+   }
+  ],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_34"
+  ],
+  "allowed_ads_reason": "Performance deck credits one creative for retained eligible case orders.",
+  "allowed_ads_source_id": "case_575",
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_33",
+    "reason": "Latest performance deck credits ad_34 as the successful creative for retained eligible case orders.",
+    "source_id": "case_575"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_34"
+   ],
+   "reason": "Performance deck credits one creative for retained eligible case orders.",
+   "source_id": "case_575"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_575",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1029"
+    },
+    "allocation_usd": 75.0
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1030"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated": 40.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1029"
+    },
+    "spend_usd": 521.36,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.66,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "numerator": 80,
+     "denominator": 1060,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1029"
+    },
+    "spend_usd": 521.36,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.26,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 8.51,
+     "numerator": 32,
+     "denominator": 376,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1030"
+    },
+    "spend_usd": 553.92,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.76,
+     "numerator": 108,
+     "denominator": 1392,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_575",
+    "detail": "Budget $150, objective cost per outcome, cutoff 2026-05-14; eligible case return rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1029",
+    "detail": "Eligible placement in Mumbai. Spend cap $75."
+   },
+   {
+    "source_id": "scope_1030",
+    "detail": "Eligible placement in Delhi NCR. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3946",
+    "detail": "Mumbai qualifying outcome report for ad_34: 160 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1946",
+    "detail": "Eligible case return rate was 32 of 376 over 7 days (ad_34, Mumbai)."
+   },
+   {
+    "source_id": "delivery_1877",
+    "detail": "ad_34 ran in Mumbai on 2025-11-10. $521.36 spent, 98,755 impressions, 3,254 clicks."
+   },
+   {
+    "source_id": "outcome-report_3950",
+    "detail": "Delhi NCR qualifying outcome report for ad_34: 88 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1948",
+    "detail": "Eligible case return rate was 108 of 1392 over 7 days (ad_34, Delhi NCR)."
+   },
+   {
+    "source_id": "delivery_1879",
+    "detail": "ad_34 ran in Delhi NCR on 2025-11-10. $553.92 spent, 152,272 impressions, 5,428 clicks."
+   },
+   {
+    "source_id": "outcome-report_3948",
+    "detail": "Mumbai qualifying outcome report for ad_33: 112 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1947",
+    "detail": "Eligible case return rate was 80 of 1060 over 7 days (ad_33, Mumbai)."
+   },
+   {
+    "source_id": "ad-limit_450",
+    "detail": "ad_34 in Mumbai is capped at $75."
+   }
+  ],
+  "rationale": "Funded ad_34 with $110.0 total ($75.0 in Mumbai and $35.0 in Delhi NCR) as credited by the performance deck and permitted by market caps, keeping $40.0 unallocated due to ad and scope limits. Releasing the $40.0 unallocated budget requires raising the cap on scope_1029 or scope_1030. Ad ad_33 was excluded by override."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_33",
+   "ad_34"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

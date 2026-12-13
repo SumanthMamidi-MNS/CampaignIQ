@@ -1,8 +1,8 @@
 {
  "case_id": "case_18",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:22:02+00:00",
- "finished_at": "2026-12-13T08:23:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:10+00:00",
+ "finished_at": "2026-12-13T08:43:02+00:00",
  "request": {
   "case_id": "case_18",
   "campaign_id": "campaign_17",
@@ -242,10 +242,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4608,
-   "output_tokens": 331,
-   "cache_hit": false,
-   "latency_ms": 1625,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "24777bc67145161f3aee2731569d6513f8cd46891cb0321798328f120e2fd472"
   },
   {
@@ -392,16 +392,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=7d95657222d15f4f chars=20306",
+   "input_summary": "prompt compose-v5 sha256=4f8265832720815a chars=22283",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5755,
-   "output_tokens": 444,
+   "input_tokens": 6204,
+   "output_tokens": 177,
    "cache_hit": false,
-   "latency_ms": 58453,
-   "prompt_sha256": "7d95657222d15f4f44595f90ac155b874f7a4c696ad7116691db4f498502d1e4"
+   "latency_ms": 51453,
+   "prompt_sha256": "4f8265832720815a76a211e5e8238d66a4acc097e251c10b8ba4b72dd7b584eb"
   },
   {
    "type": "validator",
@@ -739,7 +739,7 @@
     "detail": "Dealer no show rate was 4 of 20 over 3 days (ad_80, Greater London)."
    }
   ],
-  "rationale": "Funded ad_76 in West Midlands with $78.0 and ad_75 in Greater London with $68.0, totaling $146.0 allocated against the $200.0 budget with $54.0 unallocated. Both funded ads met the secondary limit of a dealer no-show rate <= 18.0%. Raising scope caps or clearing pending secondary reports would release unallocated funds."
+  "rationale": "Allocated $146.00 across ad_76 in West Midlands and ad_75 in Greater London based on confirmed outcomes and secondary limit compliance. The remaining $54.00 is unallocated due to pending secondary metrics or missed limits across other scopes. Releasing the unallocated budget requires the pending reports to clear."
  },
  "interpret_needs": {
   "creative_inspection": [

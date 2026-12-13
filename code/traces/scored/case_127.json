@@ -1,0 +1,559 @@
+{
+ "case_id": "case_127",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:07:06+00:00",
+ "finished_at": "2026-12-13T08:08:10+00:00",
+ "request": {
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": 145.0,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_127"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_196",
+    "scope_1122",
+    "delivery_2018",
+    "outcome-report_5226",
+    "secondary-report_2080",
+    "ad_197",
+    "delivery_2019",
+    "outcome-report_5227",
+    "secondary-report_2081",
+    "ad_151",
+    "scope_1123",
+    "delivery_2020",
+    "outcome-report_4244",
+    "secondary-report_2082"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1122",
+    "ad_196",
+    "ad-limit_795",
+    "ad-limit_791",
+    "ad_197",
+    "ad-limit_796",
+    "ad-limit_793"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_127",
+    "ad_196",
+    "scope_1122",
+    "delivery_2018",
+    "outcome-report_5226",
+    "secondary-report_2080",
+    "ad_197",
+    "delivery_2019",
+    "outcome-report_5227",
+    "secondary-report_2081"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1122"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1122",
+    "scope_1123"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_151\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_151"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_196\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_196"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_197\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_197"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_196",
+    "delivery_2018",
+    "scope_1122",
+    "video-segment_531",
+    "video-segment_532",
+    "video-segment_533",
+    "ad_197",
+    "delivery_2019",
+    "video-segment_534",
+    "video-segment_535",
+    "video-segment_536"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=638e067f69a1621e chars=14169",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash",
+   "input_tokens": 4097,
+   "output_tokens": 1975,
+   "cache_hit": false,
+   "latency_ms": 61562,
+   "prompt_sha256": "638e067f69a1621e62dae3624dc0db6ddc2414e73bb65f4459d368eae9c243bd"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1122"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_196\", \"ad_197\"], \"comparisons_to_analyze\": [\"ab-test_127\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_196\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_196"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_197\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_197"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_196\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_196",
+    "delivery_2018",
+    "scope_1122",
+    "video-segment_531",
+    "video-segment_532",
+    "video-segment_533"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_197\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_197",
+    "delivery_2019",
+    "scope_1122",
+    "video-segment_534",
+    "video-segment_535",
+    "video-segment_536"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=0f7f7a8043db8d27 chars=22316",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 6823,
+   "output_tokens": 804,
+   "cache_hit": false,
+   "latency_ms": 2625,
+   "prompt_sha256": "0f7f7a8043db8d2705649aee4da18eb0a1961268549f3f991d1d509f357eb755"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_127",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 31.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.35,
+     "numerator": 25,
+     "denominator": 340,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 23.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 6.45,
+     "numerator": 24,
+     "denominator": 372,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "call to action",
+    "reference": "Shop Now",
+    "proposed_change": "retain the 'Shop Now' CTA",
+    "reason": "ad_197 outperformed ad_196 by delivering 26 outcomes at a lower cost per outcome of $23.07 while maintaining a transfer failure rate of 6.45%.",
+    "source_id": "ad_197"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_127",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation (full cut)"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_196, Dallas–Fort Worth) cost $31.57 per outcome (19 outcomes on $599.76); number transfer failure rate 7.35% (25/340), which meets the <= 10% limit. arm_02 (ad_197, Dallas–Fort Worth) cost $23.07 per outcome (26 outcomes on $599.76); number transfer failure rate 6.45% (24/372), which meets the <= 10% limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Shop Now CTA",
+     "Learn More CTA"
+    ],
+    "varied": [
+     "CTA button text"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "media file"
+    ],
+    "decision_rule": "Switch if Shop Now achieves a lower cost per outcome and a number transfer failure rate <= 10.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_127",
+    "detail": "Budget $145, objective cost per outcome, cutoff 2026-03-13; number transfer failure rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1122",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $145."
+   },
+   {
+    "source_id": "outcome-report_5227",
+    "detail": "Dallas–Fort Worth qualifying outcome report for ad_197: 26 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2081",
+    "detail": "Number transfer failure rate was 24 of 372 over 3 days (ad_197, Dallas–Fort Worth)."
+   },
+   {
+    "source_id": "delivery_2019",
+    "detail": "ad_197 ran in Dallas–Fort Worth on 2025-07-13. $599.76 spent, 54,460 impressions, 1,336 clicks."
+   },
+   {
+    "source_id": "outcome-report_5226",
+    "detail": "Dallas–Fort Worth qualifying outcome report for ad_196: 19 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2080",
+    "detail": "Number transfer failure rate was 25 of 340 over 3 days (ad_196, Dallas–Fort Worth)."
+   },
+   {
+    "source_id": "ad-limit_796",
+    "detail": "ad_197 in Dallas–Fort Worth is capped at $145."
+   },
+   {
+    "source_id": "ad-limit_795",
+    "detail": "ad_196 in Dallas–Fort Worth is capped at $145."
+   },
+   {
+    "source_id": "ab-test_127",
+    "detail": "Completed comparison of arm_01, arm_02: presentation (full cut)."
+   },
+   {
+    "source_id": "ad_197",
+    "detail": "AT&T creative: Check which of your household’s unlocked phones qualify before transferring four lines."
+   }
+  ],
+  "rationale": "Ad_197 is funded for $145.00 in Dallas–Fort Worth as it achieved a lower cost per outcome of $23.07 and a passing secondary failure rate of 6.45%. Unallocated funds remain at $0.00 and no money is left unallocated. Reopening or raising scope_1122 spend caps would release additional budget."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_196",
+   "ad_197"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_127"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

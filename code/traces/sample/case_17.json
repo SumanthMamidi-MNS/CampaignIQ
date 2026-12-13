@@ -1,8 +1,8 @@
 {
  "case_id": "case_17",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:22:02+00:00",
- "finished_at": "2026-12-13T08:23:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:10+00:00",
+ "finished_at": "2026-12-13T08:42:11+00:00",
  "request": {
   "case_id": "case_17",
   "campaign_id": "campaign_16",
@@ -251,10 +251,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4844,
-   "output_tokens": 308,
-   "cache_hit": false,
-   "latency_ms": 1514,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "3abaa483b87a830c578f2b84dd5887fdbb996fc5d147c2928897f080c0f98a29"
   },
   {
@@ -401,16 +401,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=e3b1395ddc293b5a chars=21613",
+   "input_summary": "prompt compose-v5 sha256=e5c2a8845a6d2301 chars=23590",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 6280,
-   "output_tokens": 175,
+   "input_tokens": 6729,
+   "output_tokens": 169,
    "cache_hit": false,
-   "latency_ms": 58703,
-   "prompt_sha256": "e3b1395ddc293b5ae841ef5f81a939211418a2a61203bd12d1d80766e3a9e5dc"
+   "latency_ms": 1375,
+   "prompt_sha256": "e5c2a8845a6d2301307ad9f7e1fcaf7f222c71746c7e543bc03b24a8d3bbeaeb"
   },
   {
    "type": "validator",
@@ -752,7 +752,7 @@
     "detail": "ad_74 in Parbhani is capped at $0."
    }
   ],
-  "rationale": "Allocated $128.0 total across Nashik ($59.0 for ad_71) and Parbhani ($69.0 for ad_73) meeting the budget limits and secondary metric constraints. Ads with location-specific copy such as ad_71 and ad_74 referencing Nashik have hard stops when shifted to other city slots due to mismatched address details on graphics. Transportable messaging requires removing precise local street addresses and naming."
+  "rationale": "Ad ad_73 was funded $69 in Parbhani and ad_71 was funded $59 in Nashik based on confirmed outcomes and meeting the secondary limit of <= 12% rejection rate. Messages containing specific local addresses like Panchvati, Nashik or Vidya Nagar, Parbhani cannot travel between parlours due to location specificity. Unallocated funds of $0.0 are fully deployed up to scope caps."
  },
  "interpret_needs": {
   "creative_inspection": [

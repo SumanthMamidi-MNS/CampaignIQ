@@ -1,8 +1,8 @@
 {
  "case_id": "case_34",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:24:02+00:00",
- "finished_at": "2026-12-13T08:25:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:03+00:00",
+ "finished_at": "2026-12-13T08:44:02+00:00",
  "request": {
   "case_id": "case_34",
   "campaign_id": "campaign_03",
@@ -164,10 +164,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 2867,
-   "output_tokens": 289,
-   "cache_hit": false,
-   "latency_ms": 1500,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 46,
    "prompt_sha256": "4ee7b04632f6a10472c313a55d869ebfb6e5d7b71c782326c98bc65be5ec7cb6"
   },
   {
@@ -235,16 +235,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=af67068b6d0c5415 chars=16032",
+   "input_summary": "prompt compose-v5 sha256=a83e27c27bb19aa2 chars=18009",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4685,
-   "output_tokens": 544,
+   "input_tokens": 5134,
+   "output_tokens": 519,
    "cache_hit": false,
-   "latency_ms": 58297,
-   "prompt_sha256": "af67068b6d0c5415dd0ae5dd12976db8db620ef0b113efe5ae57a34eca3b8092"
+   "latency_ms": 59031,
+   "prompt_sha256": "a83e27c27bb19aa2b8a0a23533b15ece748e9529e267918c000363f891898434"
   },
   {
    "type": "validator",
@@ -311,11 +311,11 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_13",
-    "element": "video opening segment",
-    "reference": "00:03-00:07",
-    "proposed_change": "Lead with the pickup-time selector app interface instead of the woman holding a green drink.",
-    "reason": "The pickup-time selector segment drives higher engagement with 5.28 CTA clicks per 100 start playbacks compared to 0.71 at the start.",
-    "source_id": "video-segment_473"
+    "element": "opening scene",
+    "reference": "00:00-00:03",
+    "proposed_change": "Move the pickup-time app interface view to the opening 00:00-00:03 segment to compare against the current woman smiling and holding a green Starbucks drink opening.",
+    "reason": "The current opening has 7 CTA clicks (0.71 clicks per 100 start playbacks) whereas the pickup-time app interface segment at 00:04-00:07.8 reaches 29 CTA clicks (5.28 clicks per 100 start playbacks).",
+    "source_id": "video-segment_443"
    }
   ],
   "comparisons": [
@@ -324,18 +324,18 @@
     "comparison_id": null,
     "arms": [
      "Arm A: Current Opening",
-     "Arm B: Pickup-Time Selector Opening"
+     "Arm B: App Interface Opening"
     ],
     "varied": [
-     "video opening segment"
+     "opening segment (00:00-00:03 woman smiling vs. pickup-time app interface)"
     ],
     "held_fixed": [
+     "audience in Seattle",
      "placement",
-     "audience",
      "offer",
-     "spend"
+     "spend per arm"
     ],
-    "decision_rule": "Switch if cost per first fulfilled attributed app order is lower and seven-day uninstall rate is <= 10.0% after both arms settle."
+    "decision_rule": "Switch if cost per fulfilled first paid order from new customers is lower and the seven day uninstall rate is <= 10.0% after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -356,11 +356,11 @@
     "detail": "Seven day uninstall rate was 3 of 42 over 7 days (ad_13, Seattle)."
    },
    {
-    "source_id": "video-segment_473",
-    "detail": "ad_13 segment 00:04–00:07.8: 549 playbacks at start, 301 at end, 29 CTA clicks."
+    "source_id": "video-segment_443",
+    "detail": "Supports CTA clicks and playbacks for the 00:00-00:03 opening segment of ad_13."
    }
   ],
-  "rationale": "Seattle has already assigned the Starbucks spend, leaving total allocated $0 and unallocated $0.0 with scope spend room already used. The current opening (00:00-00:03) records 0.71 CTA clicks per 100 start playbacks, while the later pickup-time selector (00:04-00:07.8) achieves 5.28. The plan would change if spend caps were raised or funds were allocated to test the opening edit."
+  "rationale": "Seattle spend is already assigned with a $0 budget cap, leaving no funds to allocate. The opening segment shows lower CTA clicks (0.71 per 100 playbacks) compared to the later pickup-time app interface segment (5.28 per 100 playbacks at 00:04-00:07.8), motivating a future test. Raising budget caps or reopening placements would release unallocated funds."
  },
  "interpret_needs": {
   "creative_inspection": [

@@ -1,0 +1,562 @@
+{
+ "case_id": "case_435",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:11:02+00:00",
+ "finished_at": "2026-12-13T08:12:03+00:00",
+ "request": {
+  "case_id": "case_435",
+  "campaign_id": "campaign_18",
+  "question": "The Atlanta grocery account needs one approved first-basket creative. The archive includes masters with shared footage. Inspect the served playback windows and the latest handoff. Explain what ran, what the trial measured, and a clean next test for the placement. Count the first paid and fulfilled grocery order once per eligible customer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-03",
+  "decision_deadline": "2026-07-07",
+  "budget_usd": 160.0,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_435"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_220",
+    "scope_1289",
+    "delivery_2250",
+    "outcome-report_5277",
+    "secondary-report_2276",
+    "ad_221",
+    "delivery_2249",
+    "outcome-report_5276",
+    "secondary-report_2275",
+    "ad_83",
+    "scope_1290",
+    "delivery_2251",
+    "outcome-report_4731",
+    "secondary-report_2277"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1289",
+    "ad_220",
+    "ad-limit_946",
+    "ad-limit_943",
+    "ad_221",
+    "ad-limit_945",
+    "ad-limit_941"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_435",
+    "ad_221",
+    "scope_1289",
+    "delivery_2249",
+    "outcome-report_5276",
+    "secondary-report_2275",
+    "ad_220",
+    "delivery_2250",
+    "outcome-report_5277",
+    "secondary-report_2276"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1289"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1289",
+    "scope_1290"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_83\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_83"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_220\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_220"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_221\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_221"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_221",
+    "delivery_2249",
+    "scope_1289",
+    "video-segment_621",
+    "video-segment_622",
+    "video-segment_623",
+    "ad_220",
+    "delivery_2250",
+    "video-segment_624",
+    "video-segment_625",
+    "video-segment_626"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=72b88c94c5ecff62 chars=13350",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3915,
+   "output_tokens": 393,
+   "cache_hit": false,
+   "latency_ms": 1844,
+   "prompt_sha256": "72b88c94c5ecff62b1bddefec7904aa42a890656b8ef579615d9e28ebec067da"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"allowed_ads\": {\"ads\": [\"ad_220\"], \"reason\": \"The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen and matches the signed handoff requiremen…",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1289"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_220\", \"ad_221\"], \"comparisons_to_analyze\": [\"ab-test_435\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_220\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_220"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_221\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_221"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_220\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_220",
+    "delivery_2250",
+    "scope_1289",
+    "video-segment_624",
+    "video-segment_625",
+    "video-segment_626"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_221\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_221",
+    "delivery_2249",
+    "scope_1289",
+    "video-segment_621",
+    "video-segment_622",
+    "video-segment_623"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=d4105cfc2daabd4d chars=24429",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 7380,
+   "output_tokens": 717,
+   "cache_hit": false,
+   "latency_ms": 58171,
+   "prompt_sha256": "d4105cfc2daabd4d1d6603a48964c8c0fdcd02615d5f60aee1399eac82a0dd60"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_220"
+  ],
+  "allowed_ads_reason": "The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen and matches the signed handoff requirement.",
+  "allowed_ads_source_id": "ad-limit_943",
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "allowed_ads": {
+   "ads": [
+    "ad_220"
+   ],
+   "reason": "The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen and matches the signed handoff requirement.",
+   "source_id": "ad-limit_943"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_435",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "numerator": 32,
+     "denominator": 432,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_221",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 82,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 6.38,
+     "numerator": 24,
+     "denominator": 376,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_220",
+    "element": "opening scene and presentation",
+    "reference": "00:04-00:06, Kathryn Hahn sits inside at a wooden table holding a white mug and talking to the camera.",
+    "proposed_change": "Maintain the currently approved cue, audience, placement, offer, destination, and CTA while testing a tighter 3-second opening frame.",
+    "reason": "The winning ad_220 secured 110 outcomes at $6.04 per outcome while keeping the substitution rate at 7.41%, safely below the 10.0% limit.",
+    "source_id": "ab-test_435"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_435",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation (full cut)"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_221, Atlanta) cost $8.10 per outcome (82 outcomes on $664.08); substitution rate 6.38% (24/376), which meets the <= 10% limit. arm_02 (ad_220, Atlanta) cost $6.04 per outcome (110 outcomes on $664.08); substitution rate 7.41% (32/432), which meets the <= 10% limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Cut",
+     "Tightened Opening"
+    ],
+    "varied": [
+     "opening duration"
+    ],
+    "held_fixed": [
+     "approved cue",
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if cost_per_outcome decreases and substitution_rate remains <= 10.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_435",
+    "detail": "Budget $160, objective cost per outcome, cutoff 2026-07-03; substitution rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1289",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_5277",
+    "detail": "Atlanta qualifying outcome report for ad_220: 110 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2276",
+    "detail": "Substitution rate was 32 of 432 over 3 days (ad_220, Atlanta)."
+   },
+   {
+    "source_id": "delivery_2250",
+    "detail": "ad_220 ran in Atlanta on 2026-04-08. $664.08 spent, 47,400 impressions, 1,671 clicks."
+   },
+   {
+    "source_id": "outcome-report_5276",
+    "detail": "Atlanta qualifying outcome report for ad_221: 82 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2275",
+    "detail": "Substitution rate was 24 of 376 over 3 days (ad_221, Atlanta)."
+   },
+   {
+    "source_id": "ad-limit_946",
+    "detail": "ad_220 in Atlanta is capped at $160."
+   },
+   {
+    "source_id": "ab-test_435",
+    "detail": "Completed comparison of arm_01, arm_02: presentation (full cut)."
+   }
+  ],
+  "rationale": "ad_220 is funded at $160.0, fully exhausting the $160.0 scope cap with $0.0 unallocated, meeting the cost per outcome objective. The completed A/B test confirms ad_220 outperforms ad_221 with $6.04 per outcome and a 7.41% substitution rate. Raising the scope cap or placement limit would release additional unallocated funds."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_220",
+   "ad_221"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_435"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

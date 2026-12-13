@@ -1,8 +1,8 @@
 {
  "case_id": "case_12",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:28+00:00",
- "finished_at": "2026-12-13T08:22:03+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:09+00:00",
+ "finished_at": "2026-12-13T08:42:10+00:00",
  "request": {
   "case_id": "case_12",
   "campaign_id": "campaign_11",
@@ -283,10 +283,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5418,
-   "output_tokens": 300,
-   "cache_hit": false,
-   "latency_ms": 93109,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "d522ac8216d445ec4d1a21e2fa3fe40be66399bd18fde0fe7fae33873e2938a5"
   },
   {
@@ -336,22 +336,22 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=1fbbf47bbd80b8a0 chars=21829",
+   "input_summary": "prompt compose-v5 sha256=13886b3ac9e6db8e chars=23806",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 6580,
-   "output_tokens": 353,
+   "input_tokens": 7029,
+   "output_tokens": 256,
    "cache_hit": false,
-   "latency_ms": 1625,
-   "prompt_sha256": "1fbbf47bbd80b8a09ad330f532b402eced037c23a9c8e7904665d7a14d76a49b"
+   "latency_ms": 1250,
+   "prompt_sha256": "13886b3ac9e6db8e91b510bdcdf0c48b7d4018e9fb24e69d32905d011f1a7ab7"
   },
   {
    "type": "validator",
    "name": "compose_sanitize",
    "input_summary": "",
-   "output_summary": "[{\"field\": \"rationale\", \"item\": \"Ad 53 is the bookable winner meeting the return rate limit in both regions, yiel\", \"reason\": \"sentence with numbers not in the evidence pack removed: ['4.70', '5.39']\"}]",
+   "output_summary": "[{\"field\": \"rationale\", \"item\": \"Ad 53 is the bookable winner meeting the return rate limit (5.88% in Northeast a\", \"reason\": \"sentence with numbers not in the evidence pack removed: ['4.70', '4.70']\"}]",
    "source_ids": [],
    "provider": null,
    "model": null,
@@ -696,7 +696,7 @@
     "detail": "Playset return rate for ad_52 in Midwest is pending. Expected 2026-12-17."
    }
   ],
-  "rationale": "Reserve Midwest inventory first ($75 funded), then Northeast inventory ($50 funded) to fully exhaust the $125 budget. Unallocated funds are $0.00."
+  "rationale": "Ad 53 is the bookable winner meeting the return rate limit (5.88% in Northeast and 6.25% in Midwest) and is reserved first in Midwest ($75) then Northeast ($50) to exhaust the $125 budget. Ad 51 misses the secondary limit, ad 52 is pending, and ad 50 is skipped due to budget and scope constraints."
  },
  "interpret_needs": {
   "creative_inspection": [],

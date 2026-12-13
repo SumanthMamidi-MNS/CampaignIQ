@@ -1,0 +1,524 @@
+{
+ "case_id": "case_598",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:15:02+00:00",
+ "finished_at": "2026-12-13T08:16:03+00:00",
+ "request": {
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "question": "DailyObjects wants buyers to check their phone model before picking a colour. What A/B test would show whether leading with compatibility helps? Use the mature evidence to fund the approved rollout placements in Mumbai and Delhi NCR up to their applicable caps. Assess a separate test slot in Mumbai using the balance after those rollout allocations. A useful comparison requires at least $20 of media per arm plus a one-time $16 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-13",
+  "decision_deadline": "2026-05-15",
+  "budget_usd": 207.0,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_598"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_33",
+    "scope_303",
+    "delivery_774",
+    "outcome-report_1547",
+    "secondary-report_843",
+    "ad_34",
+    "delivery_776",
+    "outcome-report_1551",
+    "secondary-report_845",
+    "scope_304",
+    "delivery_775",
+    "outcome-report_1549",
+    "secondary-report_844"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_303",
+    "ad_33",
+    "ad-limit_34",
+    "ad-limit_33"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 65.0",
+   "source_ids": [
+    "scope_303",
+    "scope_304"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_303",
+    "scope_304"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_33\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_33"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_34\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_34"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=04062d307b2b51f3 chars=11397",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3266,
+   "output_tokens": 413,
+   "cache_hit": false,
+   "latency_ms": 1687,
+   "prompt_sha256": "04062d307b2b51f3e57e9061972df8a3899435647fe5a3ea9a6d6798dd1f00a2"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "2 funded, unallocated 65.0",
+   "source_ids": [
+    "scope_303",
+    "scope_304"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_33\", \"ad_34\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_33\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_33"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_34\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_34"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_33\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_34\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test_cost",
+   "input_summary": "{\"per_arm_usd\": 20.0, \"fees_usd\": 16.0, \"arms\": 2, \"start_date\": null, \"sample_per_arm\": null, \"available_per_arm\": null, \"daily_per_arm\": null, \"delivery_days\": null, \"review_days\": null, \"result_ne…",
+   "output_summary": "{\"estimated_cost_usd\": 56.0, \"available_for_test_usd\": 65.0, \"fits_budget\": true, \"shortfall_usd\": 0.0, \"room_after_test_usd\": 9.0, \"arms\": 2, \"per_arm_cost_usd\": 20.0, \"per_arm_available_usd\": 32.5, \"per_arm_affordable_usd\": 24.5, \"per_ar…",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=f5b3bb79a8ec8885 chars=20558",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 11306,
+   "output_tokens": 553,
+   "cache_hit": false,
+   "latency_ms": 59969,
+   "prompt_sha256": "f5b3bb79a8ec8885a8b7052de077ab47ecc2aa8f6746a8854ec9d7898281f6ff"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_598",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "allocation_usd": 60.0
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_304"
+    },
+    "allocation_usd": 82.0
+   }
+  ],
+  "unallocated": 65.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 6.38,
+     "numerator": 3,
+     "denominator": 47,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.7,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 12.73,
+     "numerator": 7,
+     "denominator": 55,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_304"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 6.82,
+     "numerator": 3,
+     "denominator": 44,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Compatibility First",
+     "Color First"
+    ],
+    "varied": [
+     "Headline leading with phone model compatibility vs color choice"
+    ],
+    "held_fixed": [
+     "Stack Leatherette case offer and imagery"
+    ],
+    "estimated_cost_usd": 56.0,
+    "available_for_test_usd": 65.0,
+    "fits_budget": true,
+    "decision_rule": "Switch if cost per outcome is lower and eligible case return rate is <= 10.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_598",
+    "detail": "Budget $207, objective cost per outcome, cutoff 2026-05-13; eligible case return rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_303",
+    "detail": "Eligible placement in Mumbai. Spend cap $106."
+   },
+   {
+    "source_id": "scope_304",
+    "detail": "Eligible placement in Delhi NCR. Spend cap $82."
+   },
+   {
+    "source_id": "outcome-report_1547",
+    "detail": "Mumbai qualifying outcome report for ad_33: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_843",
+    "detail": "Eligible case return rate was 3 of 47 over 7 days (ad_33, Mumbai)."
+   },
+   {
+    "source_id": "delivery_774",
+    "detail": "ad_33 ran in Mumbai on 2026-05-02. $100 spent, 6,655 impressions, 198 clicks."
+   },
+   {
+    "source_id": "outcome-report_1549",
+    "detail": "Delhi NCR qualifying outcome report for ad_34: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_844",
+    "detail": "Eligible case return rate was 3 of 44 over 7 days (ad_34, Delhi NCR)."
+   },
+   {
+    "source_id": "delivery_775",
+    "detail": "ad_34 ran in Delhi NCR on 2026-05-02. $100 spent, 7,065 impressions, 237 clicks."
+   },
+   {
+    "source_id": "outcome-report_1551",
+    "detail": "Mumbai qualifying outcome report for ad_34: 27 outcomes."
+   },
+   {
+    "source_id": "secondary-report_845",
+    "detail": "Eligible case return rate was 7 of 55 over 7 days (ad_34, Mumbai)."
+   },
+   {
+    "source_id": "ad-limit_34",
+    "detail": "ad_33 in Mumbai is capped at $60."
+   }
+  ],
+  "rationale": "Funded approved rollout placements in Mumbai (ad_33 at $60) and Delhi NCR (ad_34 at $82) up to their applicable caps. The remaining balance of $65 fully supports the proposed test slot in Mumbai with $20 per arm plus a $16 setup fee ($56 estimated cost), leaving $9 room after the test. The test fits the budget."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_33",
+   "ad_34"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

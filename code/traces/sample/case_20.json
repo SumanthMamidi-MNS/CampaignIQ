@@ -1,8 +1,8 @@
 {
  "case_id": "case_20",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:22:03+00:00",
- "finished_at": "2026-12-13T08:23:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:11+00:00",
+ "finished_at": "2026-12-13T08:43:04+00:00",
  "request": {
   "case_id": "case_20",
   "campaign_id": "campaign_19",
@@ -257,10 +257,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4993,
-   "output_tokens": 293,
-   "cache_hit": false,
-   "latency_ms": 1344,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "0a7571c87955c08cd632b952c6ea0f28bc8f471fbb4f1e310ca7fef6f2ba8752"
   },
   {
@@ -379,16 +379,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=41282ecf19f53632 chars=20477",
+   "input_summary": "prompt compose-v5 sha256=dcb9c77434f18137 chars=22454",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5986,
-   "output_tokens": 348,
+   "input_tokens": 6435,
+   "output_tokens": 930,
    "cache_hit": false,
-   "latency_ms": 57797,
-   "prompt_sha256": "41282ecf19f53632ee219313197d980754250369d30cd14194e637af46c522a6"
+   "latency_ms": 52907,
+   "prompt_sha256": "dcb9c77434f18137c22d8793e3a7bdef21473ac6c49d3aba5622eab8c4fb0081"
   },
   {
    "type": "validator",
@@ -777,7 +777,7 @@
    },
    {
     "source_id": "outcome-report_640",
-    "detail": "Hyderabad qualifying outcome report for ad_89: 14 outcomes."
+    "detail": "Pune qualifying outcome report for ad_89: 14 outcomes."
    },
    {
     "source_id": "secondary-report_358",
@@ -792,7 +792,7 @@
     "detail": "First delivery failure rate was 5 of 28 over 3 days (ad_90, Hyderabad)."
    }
   ],
-  "rationale": "ad_87 was funded in scope_34 (Hyderabad) for $94.0 and scope_09 (Pune) for $74.0, totaling $168.0 allocated out of the $191.0 budget, leaving $23.0 unallocated due to scope spend limits. The pick meets the primary outcome objective while keeping the first delivery failure rate within the 11.0% secondary limit. Raising scope caps would release the remaining budget."
+  "rationale": "Ad_87 won in both Pune and Hyderabad, achieving $74.0 and $94.0 allocation respectively while meeting the secondary delivery failure limit. Total allocated spend is $168.0 out of $191.0 budget, leaving $23.0 unallocated due to scope spend room limits. Unallocated funds would be released if scope caps were raised."
  },
  "interpret_needs": {
   "creative_inspection": [

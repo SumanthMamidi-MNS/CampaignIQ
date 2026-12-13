@@ -1,0 +1,529 @@
+{
+ "case_id": "case_236",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:37:08+00:00",
+ "finished_at": "2026-12-12T18:38:06+00:00",
+ "request": {
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "question": "Seattle has one pickup slot left. Which existing version can we book under the latest placement approval? Use the clip itself and the video segment report to recommend what to bring into the opening of a later test. Count only first paid app orders from attributed installs once a participating store fulfills them.",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "budget_usd": 130.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_236"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_12",
+    "scope_1179",
+    "delivery_2098",
+    "outcome-report_4408",
+    "secondary-report_2147",
+    "ad_13",
+    "delivery_2097",
+    "outcome-report_4406",
+    "secondary-report_2146",
+    "ad_146",
+    "scope_1180",
+    "delivery_2099",
+    "outcome-report_4410",
+    "secondary-report_2148"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1179",
+    "ad_12",
+    "ad-limit_629",
+    "ad-limit_628",
+    "ad_13",
+    "ad-limit_626",
+    "ad-limit_625"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1179"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1179",
+    "scope_1180"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_12\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_12"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_13\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_13"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_146\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_146"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_13",
+    "delivery_2097",
+    "scope_1179",
+    "video-segment_449",
+    "video-segment_450",
+    "video-segment_451",
+    "video-segment_475"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=489b06ff0b4457cc chars=9951",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2939,
+   "output_tokens": 395,
+   "cache_hit": false,
+   "latency_ms": 54156,
+   "prompt_sha256": "489b06ff0b4457cca8efad40fcdff0782a0340f2c87f8c3bd0803d1576e71b8b"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_12\", \"reason\": \"Ad 13 is recommended for testing due to video engagement metrics and segment performance, requiring ad 12 to be excluded to allow ad 13 to be booked in th…",
+   "output_summary": "1 funded, unallocated 25.0",
+   "source_ids": [
+    "scope_1179"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_12\", \"ad_13\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_12\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_12"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_13\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_13"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_12\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_13\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_13",
+    "delivery_2097",
+    "scope_1179",
+    "video-segment_449",
+    "video-segment_450",
+    "video-segment_451",
+    "video-segment_475"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=592d7aafa6d30c5c chars=13039",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 3877,
+   "output_tokens": 498,
+   "cache_hit": false,
+   "latency_ms": 4110,
+   "prompt_sha256": "592d7aafa6d30c5c4f3a1cd0f0f44d464de7c6e464664e0dd528b5cf72b0407d"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   {
+    "id": "ad_12",
+    "reason": "Ad 13 is recommended for testing due to video engagement metrics and segment performance, requiring ad 12 to be excluded to allow ad 13 to be booked in the remaining Seattle slot.",
+    "source_id": "case_236"
+   }
+  ],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_13"
+  ],
+  "allowed_ads_reason": "Ad 13 features video content and segment data that provides better insights for future testing compared to the static ad 12.",
+  "allowed_ads_source_id": "case_236",
+  "value_per_unit": null,
+  "min_confirmed_outcomes": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_12",
+    "reason": "Ad 13 is recommended for testing due to video engagement metrics and segment performance, requiring ad 12 to be excluded to allow ad 13 to be booked in the remaining Seattle slot.",
+    "source_id": "case_236"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_13"
+   ],
+   "reason": "Ad 13 features video content and segment data that provides better insights for future testing compared to the static ad 12.",
+   "source_id": "case_236"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_236",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 105.0
+   }
+  ],
+  "unallocated": 25.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.41,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.52,
+     "numerator": 24,
+     "denominator": 368,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.41,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "numerator": 32,
+     "denominator": 408,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "CTA placement",
+    "reference": "00:04-00:07.8",
+    "proposed_change": "Shift the CTA earlier to the 00:04 mark",
+    "reason": "The segment 00:04-00:07.8 shows the highest CTA clicks per 100 starting playbacks at 3.6, suggesting users are most engaged when the app interface appears.",
+    "source_id": "video-segment_451"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current CTA Timing",
+     "Early CTA Timing"
+    ],
+    "varied": [
+     "CTA appearance timestamp"
+    ],
+    "held_fixed": [
+     "Creative assets",
+     "Placement",
+     "Audience"
+    ],
+    "decision_rule": "Switch to Early CTA Timing if cost_per_outcome is lower and seven_day_uninstall_rate <= 10.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_236",
+    "detail": "Budget $130, objective cost per outcome, cutoff 2026-06-04; seven day uninstall rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1179",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_4406",
+    "detail": "Seattle qualifying outcome report for ad_13: 104 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2146",
+    "detail": "Seven day uninstall rate was 32 of 408 over 7 days (ad_13, Seattle)."
+   },
+   {
+    "source_id": "delivery_2097",
+    "detail": "ad_13 ran in Seattle on 2026-04-21. $666.32 spent, 54,207 impressions, 1,683 clicks."
+   },
+   {
+    "source_id": "outcome-report_4408",
+    "detail": "Seattle qualifying outcome report for ad_12: 104 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2147",
+    "detail": "Seven day uninstall rate was 24 of 368 over 7 days (ad_12, Seattle)."
+   },
+   {
+    "source_id": "ad-limit_626",
+    "detail": "ad_13 in Seattle is capped at $105."
+   },
+   {
+    "source_id": "video-segment_451",
+    "detail": "Segment 00:04-00:07.8 shows peak engagement with 3.6 CTA clicks per 100 starting playbacks."
+   }
+  ],
+  "rationale": "Ad 13 is booked for the final Seattle slot at $105, as it meets the secondary metric limit of 10% with a 7.84% uninstall rate. The remaining $25 is unallocated due to the ad cap on ad 13. Future performance can be optimized by testing the CTA timing based on the high engagement observed in the 00:04-00:07.8 segment."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_12",
+   "ad_13"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

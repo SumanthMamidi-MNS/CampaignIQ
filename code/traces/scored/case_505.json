@@ -1,0 +1,468 @@
+{
+ "case_id": "case_505",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T19:05:06+00:00",
+ "finished_at": "2026-12-12T19:09:57+00:00",
+ "request": {
+  "case_id": "case_505",
+  "campaign_id": "campaign_25",
+  "question": "The latest performance deck credits one creative for retained Soundgear Clips orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-15",
+  "decision_deadline": "2026-07-18",
+  "budget_usd": 150.0,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_505"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_117",
+    "scope_975",
+    "delivery_1801",
+    "outcome-report_3783",
+    "secondary-report_1870",
+    "ad_118",
+    "delivery_1800",
+    "outcome-report_3781",
+    "secondary-report_1869",
+    "scope_976",
+    "delivery_1802",
+    "outcome-report_3785",
+    "secondary-report_1871"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_975",
+    "ad_117",
+    "ad-limit_397",
+    "ad_118",
+    "ad-limit_396"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 40.0",
+   "source_ids": [
+    "scope_975",
+    "scope_976"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_975",
+    "scope_976"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_117\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_117"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_118\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_118"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=9a93bf8f9b350bfe chars=9402",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 2602,
+   "output_tokens": 790,
+   "cache_hit": false,
+   "latency_ms": 90047,
+   "prompt_sha256": "9a93bf8f9b350bfecf6089b1820883d05c41ad9156cca9ae55d5aafd33bb973f"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "2 funded, unallocated 40.0",
+   "source_ids": [
+    "scope_975",
+    "scope_976"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_117\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_117"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_118\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_118"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=f6eca156df1d0cc3 chars=14863",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "groq",
+   "model": "qwen/qwen3.8-27b",
+   "input_tokens": 4243,
+   "output_tokens": 162,
+   "cache_hit": false,
+   "latency_ms": 201514,
+   "prompt_sha256": "f6eca156df1d0cc384e336c2bae97d3f26ef0ebd5bccd1974f916e267d78043b"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_505",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_975"
+    },
+    "allocation_usd": 75.0
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_976"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated": 40.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_975"
+    },
+    "spend_usd": 587.07,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 7.59,
+     "numerator": 33,
+     "denominator": 435,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_975"
+    },
+    "spend_usd": 587.07,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.44,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "numerator": 17,
+     "denominator": 255,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_976"
+    },
+    "spend_usd": 623.7,
+    "qualifying_outcomes": 81,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.7,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 7.28,
+     "numerator": 44,
+     "denominator": 604,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_505",
+    "detail": "Budget $150, objective cost per outcome, cutoff 2026-07-15; eligible soundgear clips return rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_975",
+    "detail": "Eligible placement in California. Spend cap $75."
+   },
+   {
+    "source_id": "scope_976",
+    "detail": "Eligible placement in Florida. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3783",
+    "detail": "California qualifying outcome report for ad_117: 162 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1870",
+    "detail": "Eligible soundgear clips return rate was 33 of 435 over 7 days (ad_117, California)."
+   },
+   {
+    "source_id": "delivery_1801",
+    "detail": "ad_117 ran in California on 2026-07-01. $587.07 spent, 52,224 impressions, 1,765 clicks."
+   },
+   {
+    "source_id": "outcome-report_3785",
+    "detail": "Florida qualifying outcome report for ad_118: 81 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1871",
+    "detail": "Eligible soundgear clips return rate was 44 of 604 over 7 days (ad_118, Florida)."
+   },
+   {
+    "source_id": "delivery_1802",
+    "detail": "ad_118 ran in Florida on 2026-07-01. $623.70 spent, 58,570 impressions, 2,436 clicks."
+   },
+   {
+    "source_id": "outcome-report_3781",
+    "detail": "California qualifying outcome report for ad_118: 108 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1869",
+    "detail": "Eligible soundgear clips return rate was 17 of 255 over 7 days (ad_118, California)."
+   },
+   {
+    "source_id": "ad-limit_397",
+    "detail": "ad_117 in California is capped at $75."
+   },
+   {
+    "source_id": "ad-limit_396",
+    "detail": "ad_118 in California is capped at $75."
+   }
+  ],
+  "rationale": "Fund ad_117 in California for $75 and ad_118 in Florida for $35, as these are the only placements with confirmed delivery-level results supporting the cost-per-outcome objective within the $150 budget. The $40 unallocated amount remains because ad_118 in California was skipped due to the scope spend room already being used by ad_117, and no other eligible placements exist in the pack. The plan would change if the California scope cap were raised or if ad_118's California results were re-evaluated to allow concurrent funding."
+ },
+ "interpret_needs": {
+  "creative_inspection": [],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

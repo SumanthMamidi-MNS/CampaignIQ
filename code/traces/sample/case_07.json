@@ -1,8 +1,8 @@
 {
  "case_id": "case_07",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:09+00:00",
- "finished_at": "2026-12-13T08:20:28+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:41:48+00:00",
+ "finished_at": "2026-12-13T08:42:09+00:00",
  "request": {
   "case_id": "case_07",
   "campaign_id": "campaign_06",
@@ -273,10 +273,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5101,
-   "output_tokens": 246,
-   "cache_hit": false,
-   "latency_ms": 18219,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "00e40f25e5e45d5247571ce7dfe7e15f9807cc1c917c82cebb35873349f1445c"
   },
   {
@@ -341,16 +341,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=fb58828a7e90f84c chars=20022",
+   "input_summary": "prompt compose-v5 sha256=9d01558f0ca81dcf chars=21999",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5813,
-   "output_tokens": 160,
+   "input_tokens": 6262,
+   "output_tokens": 222,
    "cache_hit": false,
-   "latency_ms": 1610,
-   "prompt_sha256": "fb58828a7e90f84c25b95aa0f7dac54f91af8d3a03fc3774e26f45467e1e9810"
+   "latency_ms": 20437,
+   "prompt_sha256": "9d01558f0ca81dcf2c506d71883289eab32290b12ff989901f25c0a01eb2d870"
   },
   {
    "type": "validator",
@@ -686,7 +686,7 @@
     "detail": "Port completion failure rate was 1 of 8 over 3 days (ad_30, Dallas–Fort Worth)."
    }
   ],
-  "rationale": "Approved Dallas–Fort Worth booking ad_31 ($65.0) and Houston booking ad_28 ($78.0) from the $200.0 budget, totaling $143.0 allocated with $57.0 unallocated. Unallocated funds remain due to scope and budget caps. Raising scope caps or clearing pending secondary results would release the remaining funds."
+  "rationale": "Approved ad_31 in Dallas–Fort Worth ($65) and ad_28 in Houston ($78) under the $200 budget after confirming their secondary port completion failure rates met the 14% limit. Total allocated is $143.00, leaving $57.00 unallocated due to scope room limits and secondary metric failures or pending status on other ads. Raising scope caps or clearing pending secondary reports would release the remaining funds."
  },
  "interpret_needs": {
   "creative_inspection": [],

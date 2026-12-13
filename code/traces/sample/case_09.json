@@ -1,8 +1,8 @@
 {
  "case_id": "case_09",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:28+00:00",
- "finished_at": "2026-12-13T08:22:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:09+00:00",
+ "finished_at": "2026-12-13T08:42:10+00:00",
  "request": {
   "case_id": "case_09",
   "campaign_id": "campaign_08",
@@ -242,10 +242,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4451,
-   "output_tokens": 297,
-   "cache_hit": false,
-   "latency_ms": 1266,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 16,
    "prompt_sha256": "7226d25197559a486b63a4aaba96f8b69daf7a56c24db1b9f6edf2ef07d3008f"
   },
   {
@@ -336,16 +336,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=462fb5a1bb4c1ac5 chars=17920",
+   "input_summary": "prompt compose-v5 sha256=646eaedcf6704fb9 chars=19897",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5145,
-   "output_tokens": 165,
+   "input_tokens": 5594,
+   "output_tokens": 172,
    "cache_hit": false,
-   "latency_ms": 92328,
-   "prompt_sha256": "462fb5a1bb4c1ac585c65bc39eb74b6eb0acdf241716566d25f031ada89100ec"
+   "latency_ms": 1141,
+   "prompt_sha256": "646eaedcf6704fb903fd8292d467180b46cb00ebd41650295fc9ae1a9a0e45a8"
   },
   {
    "type": "validator",
@@ -600,15 +600,15 @@
   "evidence_refs": [
    {
     "source_id": "case_09",
-    "detail": "Details the case requirements including budget, objective, cutoff, and secondary limit."
+    "detail": "Budget $200, objective cost per outcome, cutoff 2026-11-07; trade in estimate disqualification rate must be <= 12%."
    },
    {
     "source_id": "scope_90",
-    "detail": "Specifies New York placement and spend cap."
+    "detail": "Eligible placement in New York. Spend cap $66."
    },
    {
     "source_id": "scope_118",
-    "detail": "Specifies California placement and spend cap."
+    "detail": "Eligible placement in California. Spend cap $98."
    },
    {
     "source_id": "outcome-report_292",
@@ -683,7 +683,7 @@
     "detail": "Trade in estimate disqualification rate was 1 of 14 over 3 days (ad_40, California)."
    }
   ],
-  "rationale": "Ad 38 is selected for California with $98 allocated, emphasizing checking current iPhone trade-in estimates based on model and condition. Ad 40 is selected for New York with $66 allocated, emphasizing saving on a new iPhone 18 Pro by trading in. The remaining $36 stays unallocated due to scope spend caps."
+  "rationale": "Ad_38 was funded in California ($98) with a cost per outcome of $3.28 and a disqualification rate of 5.26%. Ad_40 was funded in New York ($66) with a cost per outcome of $4.29 and a disqualification rate of 5.56%. Both variants met the secondary limit of <= 12% and stayed within their respective scope caps."
  },
  "interpret_needs": {
   "creative_inspection": [

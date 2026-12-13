@@ -1,8 +1,8 @@
 {
  "case_id": "case_08",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:09+00:00",
- "finished_at": "2026-12-13T08:20:28+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:41:48+00:00",
+ "finished_at": "2026-12-13T08:42:09+00:00",
  "request": {
   "case_id": "case_08",
   "campaign_id": "campaign_07",
@@ -287,10 +287,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5283,
-   "output_tokens": 289,
-   "cache_hit": false,
-   "latency_ms": 18312,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "04f52bc1ea12cb205066402d88bf7927277a07cad1c4e916450671eeaf104124"
   },
   {
@@ -339,16 +339,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=c3d0aa70484bb139 chars=24648",
+   "input_summary": "prompt compose-v5 sha256=1b6f72af1f55abd7 chars=26625",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 7073,
-   "output_tokens": 285,
+   "input_tokens": 7522,
+   "output_tokens": 296,
    "cache_hit": false,
-   "latency_ms": 1358,
-   "prompt_sha256": "c3d0aa70484bb1398189bc8672a0f809c60a2a3f0b59acfe3437cfa0e5b75f39"
+   "latency_ms": 20827,
+   "prompt_sha256": "1b6f72af1f55abd7f42546d7bbf28150c4abd0e3b589c7ba9835f2a35e5b84b5"
   },
   {
    "type": "validator",
@@ -741,7 +741,7 @@
     "detail": "Compatible case return rate was 5 of 25 over 7 days (ad_35, Mumbai)."
    }
   ],
-  "rationale": "Ad_36 in Mumbai is funded at $82.00, meeting the secondary limit of <= 9.0% with a 6.25% return rate (1 of 16). Adding one additional return brings the rate to 12.5% (2 of 16), which misses the limit and would fail release approval. Unused dollars of $49.00 sit in unallocated funds due to scope caps and failing secondary metrics on alternative variants."
+  "rationale": "Ad 36 is the funded variant for Mumbai, allocating $82.0 out of the $131.0 budget, leaving $49.0 unallocated due to Delhi NCR's cap of $0.0. Under review, ad 36 has a compatible case return rate of 6.25% (numerator 1, denominator 16), meeting the <= 9% limit. Counting one additional return raises the return rate to 12.5% (numerator 2, denominator 16), which misses the limit and would fail release approval. Unused dollars sit in unallocated due to placement caps."
  },
  "interpret_needs": {
   "creative_inspection": [],

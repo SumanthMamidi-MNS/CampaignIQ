@@ -1,8 +1,8 @@
 {
  "case_id": "case_636",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:24:03+00:00",
- "finished_at": "2026-12-13T08:25:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:03+00:00",
+ "finished_at": "2026-12-13T08:44:02+00:00",
  "request": {
   "case_id": "case_636",
   "campaign_id": "campaign_30",
@@ -181,10 +181,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3027,
-   "output_tokens": 425,
-   "cache_hit": false,
-   "latency_ms": 1906,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "87088668f11a877e074975c7214918c3498dfc98360d0f95ba2daba38c90ba1b"
   },
   {
@@ -287,16 +287,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=129eba2ac9d9e746 chars=16257",
+   "input_summary": "prompt compose-v5 sha256=718954bd3adb3893 chars=18234",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4592,
-   "output_tokens": 569,
+   "input_tokens": 5041,
+   "output_tokens": 433,
    "cache_hit": false,
-   "latency_ms": 57796,
-   "prompt_sha256": "129eba2ac9d9e7467c08ee778289d1be17a0b48fd8559ac8511e034d426aeefc"
+   "latency_ms": 59000,
+   "prompt_sha256": "718954bd3adb3893f02f5ded41f90997962abbcc103d52092e961fc1fa84c045"
   },
   {
    "type": "validator",
@@ -396,10 +396,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_139",
-    "element": "ad copy",
+    "element": "ad_copy",
     "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
-    "proposed_change": "Refine the sentence about verification to emphasize workflow verification checks and test its impact on failure rates.",
-    "reason": "ad_139 met the secondary limit of 5.0% while ad_142 missed it at 8.33%, indicating copy adjustments around verification can influence failure rates.",
+    "proposed_change": "Draft a controlled test focusing on the sentence about verification to measure its impact on workflow verification failure rate.",
+    "reason": "Testing the verification sentence will help isolate its effect on user success rates and secondary verification failures.",
     "source_id": "case_636"
    }
   ],
@@ -408,11 +408,11 @@
     "status": "proposed",
     "comparison_id": null,
     "arms": [
-     "Control Copy",
-     "Test Verification Copy"
+     "Verification Focus Arm",
+     "Control Arm"
     ],
     "varied": [
-     "verification sentence in ad copy"
+     "sentence about verification"
     ],
     "held_fixed": [
      "audience",
@@ -423,7 +423,7 @@
     "estimated_cost_usd": 50.0,
     "available_for_test_usd": 60.0,
     "fits_budget": true,
-    "decision_rule": "Switch if cost per outcome is lower and workflow verification failure rate is <= 6.0% after both arms settle."
+    "decision_rule": "Switch if primary result improves and secondary workflow verification failure rate remains <= 6.0% after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -460,7 +460,7 @@
     "detail": "ad_139 in Northeast is capped at $90."
    }
   ],
-  "rationale": "Funded ad_139 in the Northeast scope for $90.00 up to its ad cap, as its secondary metric met the limit. An experiment can be reserved at $50.00 total ($25.00 per arm), which fits within the $60.00 unallocated budget and leaves $10.00 of room. A raised scope cap or reopened placement would release remaining unallocated funds."
+  "rationale": "Funded ad_139 in the Northeast scope up to its cap of $90.00, leaving $60.00 unallocated. The proposed experiment costs $50.00 ($25.00 per arm), which fits within the remaining $60.00 budget and leaves $10.00 of room above the experiment's minimum. Raising the Northeast cap or clearing pending results would release further funds."
  },
  "interpret_needs": {
   "creative_inspection": [

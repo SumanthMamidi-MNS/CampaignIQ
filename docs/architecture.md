@@ -33,12 +33,16 @@
     │   ├── overrides.py      validates LLM overrides (cited, visible, in-case, claim present in the question)
     │   ├── signals.py        deterministic request-signal detection (test, creative, brief) and a regex test-pricing parser
     │   ├── required_outputs.py required-output logic, derived figures and deterministic fallback test/creative builders
+    │   ├── playback.py       played video window per delivery + catalog shots/text inside it; timestamp checks
+    │   ├── ab_validity.py    flags non-randomized A/B deliveries (refill/audience expansion); randomized-only arm metrics
     │   ├── compose_merge.py  sanitizes LLM text (number grounding, known IDs) and merges it into the deterministic row
     │   ├── trace.py          CaseTrace: per-case step log, timezone-aware, atomic writes
     │   ├── pipeline_offline.py deterministic composition (offline mode and per-stage fallback)
     │   ├── validator.py      deterministic output contract and constraint checks, auto-repair
     │   └── writer.py         output.csv writer (exact header, compact JSON, UTF-8, LF)
-    ├── scripts/build_creative_catalog.py  one-time cached VLM pass over every creative
+    ├── scripts/build_creative_catalog.py  one-time cached VLM pass over every creative (parallel, resumable)
+    ├── scripts/build_redo_list.py         lists cases to re-plan (LLM fallbacks, playback windows, record pricing)
+    ├── scripts/package_submission.py      builds and verifies code.zip, output.csv, chat_transcript.zip
     ├── evaluation/
     │   ├── main.py           evaluator CLI (checks.py, sample_scoring.py, usage.py, judge.py)
     │   ├── evaluation.md     generated: one verdict per scored case
@@ -70,3 +74,12 @@
 ## Deployment / how it runs
 
 Local only. `start.bat` (Windows) checks Python, creates `.venv`, installs `code/requirements.txt`, checks `.env` keys and the dataset, then runs `python code/main.py` and opens the results. `python code/evaluation/main.py` produces the evaluation reports.
+
+## Evidence-trap handling (added 2026-12-13)
+
+- **Played window**: A/B deliveries of a cut only show part of the original video. `playback.py` derives the window from the visible segment rows, the compose pack carries what viewers saw, and timestamps outside the window are repaired or dropped.
+- **Assignment validity**: `ab_validity.py` excludes refill or audience-expansion deliveries from A/B arm comparisons, and the follow-up test fixes the assignment.
+- **Conditional tests**: "only if the current cohort has a settled count of zero" is evaluated against the latest visible outcome report.
+- **Record-sourced test quotes**: prices, fees, sample sizes, assignment rates and review days are parsed from visible limit records, and cost, result date and fit are computed in code.
+- **Run continuity**: `--resume` keeps one run id across interrupted segments, the manifest is written at start, and `--redo` / `--redo-fallbacks` re-plan selected cases. The model pool skips models whose daily quota is exhausted.
+

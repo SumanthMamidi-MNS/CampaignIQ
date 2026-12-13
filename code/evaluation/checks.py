@@ -11,6 +11,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 
+from agent.ab_validity import MENTION_RE, asks_about_assignment, case_assignment_issues, classify_comparison
 from agent.data import DataStore, Request
 from agent.metrics import PairMetrics, all_pair_metrics, pair_metrics
 from agent.optimizer import Overrides, _ad_cap, _skip_reason, score_pair
@@ -359,6 +360,13 @@ def check_comparisons(store: DataStore, req: Request, row: dict) -> list[Check]:
         data_multi = any(_MULTI_RE.search(r["changed_element"] or "") for r in rows)
         if _CREDIT_RE.search(finding) and (len(varied) > 1 or data_multi):
             credit_warns.append(f"{cid}: finding credits one element but the arms differ in several ways")
+    for cid in sorted(analyzed):
+        cls = classify_comparison(store, cid)
+        if not cls["excluded"]:
+            continue
+        text = next((c.get("finding") or "" for c in row["comparisons"] if c.get("comparison_id") == cid), "")
+        if not (any(e["delivery_id"] in text for e in cls["excluded"]) or MENTION_RE.search(text)):
+            warns.append(f"{cid}: finding does not mention the excluded non-randomized delivery ({', '.join(e['delivery_id'] for e in cls['excluded'])})")
     missing = [c for c in available if c not in analyzed]
     if missing:
         warns.append(f"visible comparison(s) not analyzed: {', '.join(missing[:3])}")
@@ -404,6 +412,8 @@ def check_proposed_tests(req: Request, row: dict, store: DataStore | None = None
         wants_test = cond["met"]
         if not cond["met"] and proposed:
             fails.append(f"a test is proposed although the condition is not met (latest report {cond['report_id']} is {cond['status']})")
+    if store is not None and not wants_test and asks_about_assignment(q) and case_assignment_issues(store, req):
+        wants_test = True  # a non-randomized refill contaminates the comparison: a clean rerun is expected
     if wants_test and not proposed:
         warns.append("the request asks about a test but none is proposed")
     for i, c in enumerate(proposed, 1):

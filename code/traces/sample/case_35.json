@@ -1,8 +1,8 @@
 {
  "case_id": "case_35",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:24:02+00:00",
- "finished_at": "2026-12-13T08:25:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:03+00:00",
+ "finished_at": "2026-12-13T08:44:03+00:00",
  "request": {
   "case_id": "case_35",
   "campaign_id": "campaign_17",
@@ -183,10 +183,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3179,
-   "output_tokens": 347,
-   "cache_hit": false,
-   "latency_ms": 1608,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "8ff4a79e56efb768e6a2e3bc656691440213c7d09b0833eaed3979c0a20304ff"
   },
   {
@@ -276,16 +276,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=3f095e0ff138b048 chars=13530",
+   "input_summary": "prompt compose-v5 sha256=b2ae08c4c8da2bba chars=15507",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3602,
-   "output_tokens": 416,
+   "input_tokens": 4051,
+   "output_tokens": 357,
    "cache_hit": false,
-   "latency_ms": 58110,
-   "prompt_sha256": "3f095e0ff138b0481fcfd7b7b710573161317df706c5f8b2a838a566040a058b"
+   "latency_ms": 59937,
+   "prompt_sha256": "b2ae08c4c8da2bba0e15870a5f0e7b58e571499dc831151ff3aef3f6bb02e967"
   },
   {
    "type": "validator",
@@ -432,7 +432,7 @@
     "detail": "ad_76 in West Midlands is capped at $50."
    }
   ],
-  "rationale": "Placed $50 into ad_76 under scope_126, leaving $20 unallocated due to ad_76's $50 cap and ad_75 being excluded by an override. To absorb the unused money, ask the dealer for ad_75's route to reopen, supported by historical costs per attended drive of $3.00 for ad_75 versus $5.00 for ad_76. Reopening the route requires lifting the override and adjusting the cap."
+  "rationale": "Placed today's $70 budget by funding ad_76 for $50 within scope_126, leaving $20 unallocated due to the $50 ad cap. Ask the West Midlands dealer running ad_75 to reopen its appointment route to absorb the $20 unallocated money. Historically, ad_75 achieved a cost per attended drive of $3.00, whereas ad_76 cost $5.00 per attended drive."
  },
  "interpret_needs": {
   "creative_inspection": [

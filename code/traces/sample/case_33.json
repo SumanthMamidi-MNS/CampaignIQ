@@ -1,8 +1,8 @@
 {
  "case_id": "case_33",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:24:02+00:00",
- "finished_at": "2026-12-13T08:25:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:03+00:00",
+ "finished_at": "2026-12-13T08:43:05+00:00",
  "request": {
   "case_id": "case_33",
   "campaign_id": "campaign_19",
@@ -158,10 +158,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 2830,
-   "output_tokens": 316,
-   "cache_hit": false,
-   "latency_ms": 1687,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "2232072830ceb0b1ea3d8112248eb46a5d3b85bfee348c737eb07a68f458eb4f"
   },
   {
@@ -299,16 +299,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=b63e32f32691d5f5 chars=18211",
+   "input_summary": "prompt compose-v5 sha256=a3b50f7b6f6a344e chars=20188",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4951,
-   "output_tokens": 585,
+   "input_tokens": 5400,
+   "output_tokens": 533,
    "cache_hit": false,
-   "latency_ms": 58187,
-   "prompt_sha256": "b63e32f32691d5f52d9d7431140658e1ecd5e0ff58ff4f2980d3aa59daad2613"
+   "latency_ms": 1983,
+   "prompt_sha256": "a3b50f7b6f6a344ef15c74270023855f866bd656160283390803349ac89101af"
   },
   {
    "type": "validator",
@@ -385,9 +385,9 @@
     "ad_variant_id": "ad_91",
     "element": "bundled incentive",
     "reference": "Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns",
-    "proposed_change": "Include 'Get up to 35% off on your first order!' alongside free delivery.",
-    "reason": "Ad_91 bundles a percentage discount with free delivery and other incentives, which can be tested against the current delivery message.",
-    "source_id": "case_33"
+    "proposed_change": "Incorporate 'up to 35% off on your first order' alongside free delivery in the client ad copy.",
+    "reason": "The peer ad bundles a first-order discount with free delivery to attract new shoppers.",
+    "source_id": "ad_91"
    }
   ],
   "comparisons": [
@@ -395,19 +395,19 @@
     "status": "proposed",
     "comparison_id": null,
     "arms": [
-     "Free Delivery Only",
-     "Free Delivery + 35% Off"
+     "Standard Delivery Offer",
+     "Free Delivery & Discount Offer"
     ],
     "varied": [
-     "bundled incentive copy"
+     "ad copy delivery message"
     ],
     "held_fixed": [
      "audience",
      "placement",
      "offer",
-     "spend"
+     "spend per arm"
     ],
-    "decision_rule": "Switch if cost per outcome improves and first order delivery failure rate <= 10.0% after both arms settle."
+    "decision_rule": "Switch if cost per first paid delivered eligible app order is lower and first order delivery failure rate is <= 10.0% after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -429,10 +429,14 @@
    },
    {
     "source_id": "delivery_519",
-    "detail": "ad_85 ran in Hyderabad on 2026-11-06. $40 spent, 6,000 impressions, 150 clicks."
+    "detail": "ad_85 runs in Hyderabad."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Meesho creative: Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns"
    }
   ],
-  "rationale": "Ad_85 is fully funded with $50.0 allocated in scope_124, achieving 10 outcomes at a cost per outcome of $4.0 and a secondary failure rate of 4.0% (meets_limit: true). Peer performance from ad_91 cannot set a fair benchmark because its secondary metric is unavailable. The plan remains as allocated, and a delivery-message test is proposed."
+  "rationale": "Allocated the full $50 budget to scope_124 with ad_85, achieving confirmed outcomes and meeting the secondary delivery failure limit. Peer performance cannot set a fair benchmark because the secondary metric is unavailable and different events are reported. A delivery-message test is proposed to evaluate the bundled incentive."
  },
  "interpret_needs": {
   "creative_inspection": [

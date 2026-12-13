@@ -1,0 +1,504 @@
+{
+ "case_id": "case_482",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:32:02+00:00",
+ "finished_at": "2026-12-13T08:33:03+00:00",
+ "request": {
+  "case_id": "case_482",
+  "campaign_id": "campaign_22",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": 135.0,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_482",
+    "ad_102"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_101",
+    "scope_574",
+    "delivery_1188",
+    "outcome-report_2482",
+    "secondary-report_1257",
+    "ad_102",
+    "delivery_1187",
+    "outcome-report_2484",
+    "secondary-report_1256",
+    "scope_575",
+    "delivery_1189",
+    "outcome-report_2486",
+    "secondary-report_1258"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_574",
+    "ad_101",
+    "ad-limit_113"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 68.0",
+   "source_ids": [
+    "scope_574"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_574",
+    "scope_575"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_101\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_101"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_102\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_102"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=a6f47e407ca3b32a chars=11217",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3248,
+   "output_tokens": 277,
+   "cache_hit": false,
+   "latency_ms": 1235,
+   "prompt_sha256": "a6f47e407ca3b32a4adfc7ff99bc5e63159cb91f2749c53db12103ad7e90a24e"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 68.0",
+   "source_ids": [
+    "scope_574"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_102\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": true}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "conditional_test",
+   "input_summary": "follow-up test for ad_102 only if the current cohort has a settled count of zero",
+   "output_summary": "met=True status=settled count=0 report=outcome-report_2484: Condition met: the latest visible report outcome-report_2484 for fulfilled paid featured tiramisu drink order on ad_102 (delivery delivery_1187, scope_574) is a settled count of 0…",
+   "source_ids": [
+    "outcome-report_2484"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_102\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_102"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_101\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_101"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_102\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_101\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v4 sha256=949097aef1b7f8bb chars=14652",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4003,
+   "output_tokens": 607,
+   "cache_hit": false,
+   "latency_ms": 59062,
+   "prompt_sha256": "949097aef1b7f8bb7d1561fa17256d89c558dd0c37134c213dd1286429b87981"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_482",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "allocation_usd": 67.0
+   }
+  ],
+  "unallocated": 68.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "spend_usd": 540.0,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.25,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.94,
+     "numerator": 18,
+     "denominator": 303,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "spend_usd": 454.72,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "numerator": 18,
+     "denominator": 324,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "item count and product comparison",
+    "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "proposed_change": "Switch from a single-cup ad to a two-cup comparison showing the tea'ramisu Matcha Latte with and without the cap, similar to ad_101.",
+    "reason": "ad_102 yielded 0 outcomes with a single-cup image, whereas ad_101 achieved 48 outcomes using a two-cup comparison layout.",
+    "source_id": "outcome-report_2484"
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "element": "new creative brief",
+    "reference": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "proposed_change": "Create a new two-cup comparative image on a textured light grey paper background displaying both the single cup and the cap variant.",
+    "reason": "Provides a clear visual breakdown of components to drive engagement after the zero-outcome launch.",
+    "source_id": "outcome-report_2484"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_102 single cup",
+     "ad_102 two-cup comparison"
+    ],
+    "varied": [
+     "item count (single cup vs. two cups)"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "placement",
+     "brand"
+    ],
+    "decision_rule": "Switch if cost per outcome is lower and paid pickup cancellation rate is <= 8.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_482",
+    "detail": "Budget $135, objective cost per outcome, cutoff 2026-07-22; paid pickup cancellation rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_574",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_2482",
+    "detail": "Los Angeles qualifying outcome report for ad_101: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1257",
+    "detail": "Paid pickup cancellation rate was 18 of 303 over 3 days (ad_101, Los Angeles)."
+   },
+   {
+    "source_id": "delivery_1188",
+    "detail": "ad_101 ran in Los Angeles on 2026-07-07. $540 spent, 43,700 impressions, 655 clicks."
+   },
+   {
+    "source_id": "outcome-report_2484",
+    "detail": "Los Angeles qualifying outcome report for ad_102 showing 0 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1256",
+    "detail": "Paid pickup cancellation rate was 18 of 324 over 3 days (ad_102, Los Angeles)."
+   },
+   {
+    "source_id": "ad-limit_113",
+    "detail": "ad_101 in Los Angeles is capped at $67."
+   }
+  ],
+  "rationale": "We commit $67.0 to ad_101 in scope_574, leaving $68.0 unallocated due to ad and scope caps. Condition is met with outcome-report_2484 showing a settled count of zero for ad_102, supporting a follow-up test. Raising placement caps would release unallocated funds."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_102"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": true
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": true
+ },
+ "conditional_test": {
+  "applies": true,
+  "ad_id": "ad_102",
+  "met": true,
+  "status": "settled",
+  "count": 0,
+  "report_id": "outcome-report_2484",
+  "delivery_id": "delivery_1187",
+  "scope_id": "scope_574",
+  "reported_on": "2026-07-21",
+  "settles_on": null,
+  "note": "Condition met: the latest visible report outcome-report_2484 for fulfilled paid featured tiramisu drink order on ad_102 (delivery delivery_1187, scope_574) is a settled count of 0 as of 2026-07-22; include one follow-up creative test for ad_102 that varies a single creative element."
+ },
+ "required_outputs_missing": []
+}

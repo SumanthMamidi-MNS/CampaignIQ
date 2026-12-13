@@ -1,8 +1,8 @@
 {
  "case_id": "case_01",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:08+00:00",
- "finished_at": "2026-12-13T08:20:29+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:41:48+00:00",
+ "finished_at": "2026-12-13T08:42:10+00:00",
  "request": {
   "case_id": "case_01",
   "campaign_id": "campaign_03",
@@ -209,10 +209,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3689,
-   "output_tokens": 335,
-   "cache_hit": false,
-   "latency_ms": 18421,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 15,
    "prompt_sha256": "e5d4f47e02def4e221005e6975b156df7143501a6ffe01e9a42bc26056c236d3"
   },
   {
@@ -311,16 +311,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=4d339deb83dd85c8 chars=22500",
+   "input_summary": "prompt compose-v5 sha256=0761ff43086e5ff2 chars=24477",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 6840,
-   "output_tokens": 638,
+   "input_tokens": 7289,
+   "output_tokens": 717,
    "cache_hit": false,
-   "latency_ms": 2358,
-   "prompt_sha256": "4d339deb83dd85c8e3d0797e05cb6f1c84b881d06e4bcc159939baba45de44ab"
+   "latency_ms": 21937,
+   "prompt_sha256": "0761ff43086e5ff20ab81288f14c3027de3e3cff137b6fb2f7260a5247cd77dd"
   },
   {
    "type": "validator",
@@ -476,9 +476,9 @@
    {
     "ad_variant_id": "ad_13",
     "element": "opening shot",
-    "reference": "00:00-00:03",
-    "proposed_change": "Test an alternative opening image or shorter initial hook",
-    "reason": "The initial segment experienced a 41.53% drop-off rate.",
+    "reference": "00:00-00:01, A woman smiling and holding a green Starbucks drink.",
+    "proposed_change": "Test a different opening visual to improve initial engagement before the 00:00-00:03 drop-off.",
+    "reason": "The initial segment from 00:00 to 00:03 experienced a 41.53% drop-off.",
     "source_id": "video-segment_01"
    }
   ],
@@ -508,8 +508,8 @@
     "status": "proposed",
     "comparison_id": null,
     "arms": [
-     "Control opening",
-     "Variant opening"
+     "Original Opening",
+     "Alternate Opening"
     ],
     "varied": [
      "opening shot"
@@ -520,9 +520,10 @@
      "offer",
      "audience",
      "placement",
-     "subsequent video frames"
+     "delivery dates",
+     "total arm spend"
     ],
-    "decision_rule": "Switch if primary outcome cost decreases and secondary seven-day uninstall rate remains <= 10.0% after both arms settle."
+    "decision_rule": "Switch if cost per outcome decreases and seven day uninstall rate remains <= 10% after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -591,7 +592,7 @@
     "detail": "ad_13 segment 00:00–00:03: 1180 playbacks at start, 690 at end, 14 CTA clicks."
    }
   ],
-  "rationale": "Allocated $165.00 of the $180.00 budget, leaving $15.00 unallocated due to ad caps and scope room limits. The pending Seattle text result for ad_12 cannot change today's booking because its secondary metric is pending and cannot be checked against the limit. Raising placement caps or clearing pending results would release the remaining funds."
+  "rationale": "Allocated $165.00 of the $180.00 budget across scope_29 ($110.00) and scope_110 ($55.00), leaving $15.00 unallocated due to ad and scope caps. The pending Seattle text result cannot change today's booking because its secondary metric status is pending and expected on 2026-06-08. Raising the ad cap on ad_12 or the scope cap on scope_110 would release unallocated money."
  },
  "interpret_needs": {
   "creative_inspection": [

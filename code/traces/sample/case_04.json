@@ -1,8 +1,8 @@
 {
  "case_id": "case_04",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:08+00:00",
- "finished_at": "2026-12-13T08:20:29+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:41:48+00:00",
+ "finished_at": "2026-12-13T08:42:09+00:00",
  "request": {
   "case_id": "case_04",
   "campaign_id": "campaign_03",
@@ -297,10 +297,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5811,
-   "output_tokens": 390,
-   "cache_hit": false,
-   "latency_ms": 18500,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 32,
    "prompt_sha256": "0662df7c61787eeab6269a76ed7e8113149309ec8bb236f3719e5607c6dd328d"
   },
   {
@@ -439,16 +439,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=a9d516f1af295c98 chars=36627",
+   "input_summary": "prompt compose-v5 sha256=2fe608173acf0ae9 chars=38604",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 12085,
-   "output_tokens": 179,
+   "input_tokens": 12534,
+   "output_tokens": 275,
    "cache_hit": false,
-   "latency_ms": 1500,
-   "prompt_sha256": "a9d516f1af295c985f9b272cc82b2b1589c3da9a170298d8c3e65325a3a2f2c5"
+   "latency_ms": 20750,
+   "prompt_sha256": "2fe608173acf0ae93b3676413b8baa62d70773d003dbc1963cb5668227aa6d2e"
   },
   {
    "type": "validator",
@@ -870,7 +870,7 @@
     "detail": "Seven day uninstall rate was 1 of 47 over 7 days (ad_16, Boston)."
    }
   ],
-  "rationale": "Ad 16 is chosen for the Seattle pickup buy with $81.00 allocated ($84.00 unallocated), meeting the primary objective and the secondary limit of <= 14.0% with a rate of 3.33%. Tomorrow's pending variant (ad 15) has its uninstall rate pending until 2026-05-27, so its cost per fulfilled order cannot be evaluated today. Boston is closed per override."
+  "rationale": "Ad_16 is chosen for Seattle with $81.00 allocated, meeting the cost per outcome objective and secondary uninstall limit of 3.33% (<= 14.0%). Boston is closed for this buy ($0.00 cap). Ad_15's uninstall report is pending until 2026-05-27, so its cost per fulfilled order cannot be evaluated against ad_16 today."
  },
  "interpret_needs": {
   "creative_inspection": [

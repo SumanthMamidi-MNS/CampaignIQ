@@ -1,10 +1,10 @@
 {
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:08.961226+00:00",
- "finished_at": "2026-12-13T08:25:03.880665+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:41:48.271639+00:00",
+ "finished_at": "2026-12-13T08:44:03.783512+00:00",
  "n_requests": 37,
  "resumed": 0,
- "git_commit": "3884dd7ebcaaa969939bf04a537938705135d91e",
+ "git_commit": "a60df5773d42214ead24cb359861a519a69e4785",
  "models": {
   "gemini": "gemini-3.5-flash",
   "groq": "openai/gpt-oss-120b,qwen/qwen3.8-27b"
@@ -15,13 +15,13 @@
    "sha256": "2c13de487c3f5e0a"
   },
   "compose": {
-   "version": "3",
-   "sha256": "0c43c0cb7a685deb"
+   "version": "5",
+   "sha256": "6fbbf1f22378c8bf"
   }
  },
  "counts": {
-  "llm_calls": 74,
-  "cache_hits": 0,
+  "llm_calls": 37,
+  "cache_hits": 37,
   "fallbacks": 0,
   "overrides_applied": 3,
   "overrides_dropped": 1,

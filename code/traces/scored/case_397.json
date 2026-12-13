@@ -1,0 +1,580 @@
+{
+ "case_id": "case_397",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:10:03+00:00",
+ "finished_at": "2026-12-13T08:11:02+00:00",
+ "request": {
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": 160.0,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_397"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_208",
+    "scope_1277",
+    "delivery_2232",
+    "outcome-report_5252",
+    "secondary-report_2260",
+    "ad_209",
+    "delivery_2233",
+    "outcome-report_5253",
+    "secondary-report_2261",
+    "ad_130",
+    "scope_1278",
+    "delivery_2234",
+    "outcome-report_4695",
+    "secondary-report_2262"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1277",
+    "ad_208",
+    "ad-limit_873",
+    "ad-limit_869",
+    "ad_209",
+    "ad-limit_874",
+    "ad-limit_871"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_397",
+    "ad_208",
+    "scope_1277",
+    "delivery_2232",
+    "outcome-report_5252",
+    "secondary-report_2260",
+    "ad_209",
+    "delivery_2233",
+    "outcome-report_5253",
+    "secondary-report_2261"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1277"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1277",
+    "scope_1278"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_130\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_130"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_208\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_208"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_209\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_209"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_208",
+    "delivery_2232",
+    "scope_1277",
+    "video-segment_609",
+    "video-segment_610",
+    "video-segment_611",
+    "ad_209",
+    "delivery_2233",
+    "video-segment_612",
+    "video-segment_613",
+    "video-segment_614"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=76e0a89d45ea3c0d chars=13331",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3945,
+   "output_tokens": 455,
+   "cache_hit": false,
+   "latency_ms": 1656,
+   "prompt_sha256": "76e0a89d45ea3c0d20f49df52c49a33366b3cfb9d87a57ae56df4be61b8d6406"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_209\", \"reason\": \"An isolated pack shot / hand display cannot fill this reservation; the commuter-story placement requires the train rider visibly holding it.\", \"source_id…",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1277"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_208\", \"ad_209\"], \"comparisons_to_analyze\": [\"ab-test_397\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_208\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_208"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_209\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_209"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_208\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_208",
+    "delivery_2232",
+    "scope_1277",
+    "video-segment_609",
+    "video-segment_610",
+    "video-segment_611"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_209\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_209",
+    "delivery_2233",
+    "scope_1277",
+    "video-segment_612",
+    "video-segment_613",
+    "video-segment_614"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=77e6e1d8e2f9d788 chars=22848",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 7070,
+   "output_tokens": 962,
+   "cache_hit": false,
+   "latency_ms": 58032,
+   "prompt_sha256": "77e6e1d8e2f9d788a6c3b36e37eb35a26b811e7dfbf6ad46533455975bc94bb1"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   {
+    "id": "ad_209",
+    "reason": "An isolated pack shot / hand display cannot fill this reservation; the commuter-story placement requires the train rider visibly holding it.",
+    "source_id": "ad-limit_871"
+   }
+  ],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_208"
+  ],
+  "allowed_ads_reason": "Ad ad_208 matches the required opening with a person holding the bar in the subway.",
+  "allowed_ads_source_id": "case_397",
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_209",
+    "reason": "An isolated pack shot / hand display cannot fill this reservation; the commuter-story placement requires the train rider visibly holding it.",
+    "source_id": "ad-limit_871"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_208"
+   ],
+   "reason": "Ad ad_208 matches the required opening with a person holding the bar in the subway.",
+   "source_id": "case_397"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_397",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 101,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 6.52,
+     "numerator": 24,
+     "denominator": 368,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "numerator": 32,
+     "denominator": 432,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "opening scene and product display",
+    "reference": "00:00-00:01",
+    "proposed_change": "Keep the commuter story presentation showing a person holding the Hershey's chocolate bar in the subway.",
+    "reason": "ad_208 matches the approved context requiring a train rider visibly holding the bar.",
+    "source_id": "video-segment_609"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_397",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation (full cut)"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_208, Northeast) cost $7.84 per outcome (101 outcomes on $791.44); featured bar substitution rate 6.52% (24/368), which meets the <= 10% limit. arm_02 (ad_209, Northeast) cost $10.55 per outcome (75 outcomes on $791.44); featured bar substitution rate 7.41% (32/432), which meets the <= 10% limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_208 standard cut",
+     "ad_208 variant text"
+    ],
+    "varied": [
+     "on_screen_text"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if cost per outcome decreases and featured_bar_substitution_rate remains <= 10.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_397",
+    "detail": "Budget $160, objective cost per outcome, cutoff 2026-05-07; featured bar substitution rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1277",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_5252",
+    "detail": "Northeast qualifying outcome report for ad_208: 101 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2260",
+    "detail": "Featured bar substitution rate was 24 of 368 over 3 days (ad_208, Northeast)."
+   },
+   {
+    "source_id": "delivery_2232",
+    "detail": "ad_208 ran in Northeast on 2026-04-24. $791.44 spent, 65,523 impressions, 1,581 clicks."
+   },
+   {
+    "source_id": "outcome-report_5253",
+    "detail": "Northeast qualifying outcome report for ad_209: 75 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2261",
+    "detail": "Featured bar substitution rate was 32 of 432 over 3 days (ad_209, Northeast)."
+   },
+   {
+    "source_id": "ad-limit_873",
+    "detail": "ad_208 in Northeast is capped at $160."
+   },
+   {
+    "source_id": "ab-test_397",
+    "detail": "Completed comparison of arm_01, arm_02: presentation (full cut)."
+   },
+   {
+    "source_id": "video-segment_609",
+    "detail": "ad_208 segment 00:00–00:01: 15070 playbacks at start, 11905 at end, 47 CTA clicks."
+   }
+  ],
+  "rationale": "Ad ad_208 goes live today with $160.00 allocated, supported by a cost per outcome of $7.84 and a featured bar substitution rate of 6.52% which meets the <= 10% limit. The unallocated total of $0.00 leaves no remaining funds. A raised ad cap would release additional budget."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_208",
+   "ad_209"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_397"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

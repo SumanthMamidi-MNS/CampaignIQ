@@ -1,8 +1,8 @@
 {
  "case_id": "case_15",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:29+00:00",
- "finished_at": "2026-12-13T08:22:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:09+00:00",
+ "finished_at": "2026-12-13T08:42:11+00:00",
  "request": {
   "case_id": "case_15",
   "campaign_id": "campaign_14",
@@ -241,10 +241,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4586,
-   "output_tokens": 268,
-   "cache_hit": false,
-   "latency_ms": 32109,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 16,
    "prompt_sha256": "7f4386e603febe52e7b5a37856dcbb72f4f2a2f34587b690491ded34f4c0ace0"
   },
   {
@@ -293,16 +293,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=e04ab299d0ef48ee chars=17717",
+   "input_summary": "prompt compose-v5 sha256=d7043c28852a0fdd chars=19694",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5032,
-   "output_tokens": 169,
+   "input_tokens": 5481,
+   "output_tokens": 312,
    "cache_hit": false,
-   "latency_ms": 60233,
-   "prompt_sha256": "e04ab299d0ef48ee99a8d183d8d12dbad17d10d2cb77ce041af97ee272538c44"
+   "latency_ms": 1796,
+   "prompt_sha256": "d7043c28852a0fddfa471445cee1bfe7107d330dc7f22318bb10ff1c723612fb"
   },
   {
    "type": "validator",
@@ -629,7 +629,7 @@
     "detail": "First session eligibility rejection rate was 5 of 27 over 3 days (ad_66, designated area B)."
    }
   ],
-  "rationale": "Ad 63 in designated area B is funded for $70.00, reaching the $70.00 scope cap for scope_99, while designated area A (scope_73) has a $0.00 spend cap. Unallocated funds of $101.00 remain due to scope and secondary metric limits. Raising the scope_99 cap or clearing pending results would release additional funds."
+  "rationale": "Ad_63 in designated area B is funded up to its $70 scope cap because it meets the secondary limit of <= 5% (4.0%). Designated area A (scope_73) has a spend cap of $0, excluding its inventory. Unallocated money stays unallocated due to scope and secondary limit restrictions."
  },
  "interpret_needs": {
   "creative_inspection": [],

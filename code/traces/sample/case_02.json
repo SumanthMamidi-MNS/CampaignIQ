@@ -1,8 +1,8 @@
 {
  "case_id": "case_02",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:08+00:00",
- "finished_at": "2026-12-13T08:20:28+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:41:48+00:00",
+ "finished_at": "2026-12-13T08:42:09+00:00",
  "request": {
   "case_id": "case_02",
   "campaign_id": "campaign_01",
@@ -257,10 +257,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4928,
-   "output_tokens": 295,
-   "cache_hit": false,
-   "latency_ms": 18187,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 15,
    "prompt_sha256": "8b3ee1e2755d804a55c4d0d563dead78c9a7bc2db3e509145d7394f40ea7a5c5"
   },
   {
@@ -325,16 +325,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=cfacc8aeb6132c12 chars=20049",
+   "input_summary": "prompt compose-v5 sha256=dabc679f1862a2e4 chars=22026",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5816,
-   "output_tokens": 218,
+   "input_tokens": 6265,
+   "output_tokens": 211,
    "cache_hit": false,
-   "latency_ms": 1296,
-   "prompt_sha256": "cfacc8aeb6132c1231e49c5912d576be76dc1bed80b4c94b622a103f417cc40d"
+   "latency_ms": 21282,
+   "prompt_sha256": "dabc679f1862a2e46fc3a4ea48871815c6fb2a206f78ce66c22f7a14bfcea840"
   },
   {
    "type": "validator",
@@ -738,7 +738,7 @@
     "detail": "Kit request rejection rate for ad_04 in New York City is pending. Expected 2026-01-18."
    }
   ],
-  "rationale": "Allocated a total of $154.00 across New York City (scope_54) and Chicago (scope_40), leaving $17.00 unallocated due to spend caps. Ad_05 in New York City and ad_04 in Chicago were funded because they met the primary objective and the secondary limit. City name alone gives the wrong answer because request origin must be traced to specific eligible scopes rather than city-wide aggregates."
+  "rationale": "Allocated $154.00 total across New York City (scope_54) and Chicago (scope_40) with $17.00 remaining unallocated due to spend caps and secondary limit constraints. City name alone is insufficient because Chicago includes multiple scopes with differing eligibility (scope_40 is eligible while scope_35 is ineligible). Releasing unallocated funds requires raised placement caps or cleared secondary metrics."
  },
  "interpret_needs": {
   "creative_inspection": [],

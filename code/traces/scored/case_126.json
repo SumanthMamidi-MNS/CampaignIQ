@@ -1,0 +1,561 @@
+{
+ "case_id": "case_126",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:07:05+00:00",
+ "finished_at": "2026-12-13T08:10:03+00:00",
+ "request": {
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": 145.0,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_126"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_198",
+    "scope_1120",
+    "delivery_2016",
+    "outcome-report_5231",
+    "secondary-report_2078",
+    "ad_199",
+    "delivery_2015",
+    "outcome-report_5230",
+    "secondary-report_2077",
+    "ad_116",
+    "scope_1121",
+    "delivery_2017",
+    "outcome-report_4238",
+    "secondary-report_2079"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1120",
+    "ad_198",
+    "ad-limit_808",
+    "ad-limit_805",
+    "ad_199",
+    "ad-limit_807",
+    "ad-limit_803"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_126",
+    "ad_198",
+    "scope_1120",
+    "delivery_2016",
+    "outcome-report_5231",
+    "secondary-report_2078",
+    "ad_199",
+    "delivery_2015",
+    "outcome-report_5230",
+    "secondary-report_2077"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1120"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1120",
+    "scope_1121"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_116\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_116"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_198\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_198"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_199\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_199"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_199",
+    "delivery_2015",
+    "scope_1120",
+    "video-segment_546",
+    "video-segment_547",
+    "video-segment_548",
+    "ad_198",
+    "delivery_2016",
+    "video-segment_543",
+    "video-segment_544",
+    "video-segment_545"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=b2ab236da9469c75 chars=14180",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash",
+   "input_tokens": 8164,
+   "output_tokens": 4945,
+   "cache_hit": false,
+   "latency_ms": 125530,
+   "prompt_sha256": "b2ab236da9469c7550e467b70f891f480f48b59069211a206aa885fe7cbf0162"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"allowed_ads\": {\"ads\": [\"ad_199\"], \"reason\": \"ad_198 played window 00:06.3-00:11.5 misses the original group-chat problem visible at 00:00-00:05 required by the signed handoff.\", \"source_id\": \"ad-li…",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1120"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_198\", \"ad_199\"], \"comparisons_to_analyze\": [\"ab-test_126\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_198\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_198"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_199\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_199"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_198\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_198",
+    "delivery_2016",
+    "scope_1120",
+    "video-segment_543",
+    "video-segment_544",
+    "video-segment_545"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_199\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_199",
+    "delivery_2015",
+    "scope_1120",
+    "video-segment_546",
+    "video-segment_547",
+    "video-segment_548"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=9ea1121c584dfd08 chars=25281",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 7884,
+   "output_tokens": 979,
+   "cache_hit": false,
+   "latency_ms": 52265,
+   "prompt_sha256": "9ea1121c584dfd08459e033d702d51c7b4198ca2f60b7ec0d4dbc44a0195f775"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_199"
+  ],
+  "allowed_ads_reason": "ad_198 played window 00:06.3-00:11.5 misses the original group-chat problem visible at 00:00-00:05 required by the signed handoff.",
+  "allowed_ads_source_id": "ad-limit_808",
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "allowed_ads": {
+   "ads": [
+    "ad_199"
+   ],
+   "reason": "ad_198 played window 00:06.3-00:11.5 misses the original group-chat problem visible at 00:00-00:05 required by the signed handoff.",
+   "source_id": "ad-limit_808"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_126",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 39,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 20.56,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.35,
+     "numerator": 45,
+     "denominator": 612,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 53,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 15.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 6.45,
+     "numerator": 36,
+     "denominator": 558,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "opening question and group chat prompt",
+    "reference": "00:00",
+    "proposed_change": "retain the opening text 'Still sorting shifts in the group chat?' in a follow-up test",
+    "reason": "The early window starting at 00:00 captured the required problem framing and secured better performance than the later cut.",
+    "source_id": "scope_1120"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_126",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation (full cut)"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_198, Northeast) cost $20.56 per outcome (39 outcomes on $801.90); post publish verification failure rate 7.35% (45/612), which meets the <= 10% limit. arm_02 (ad_199, Northeast) cost $15.13 per outcome (53 outcomes on $801.90); post publish verification failure rate 6.45% (36/558), which meets the <= 10% limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Ad 199 Full Cut",
+     "Ad 199 Variant Cut"
+    ],
+    "varied": [
+     "opening segment framing"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if cost per outcome is lower and post_publish_verification_failure_rate <= 10.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_126",
+    "detail": "Budget $145, objective cost per outcome, cutoff 2026-02-06; post publish verification failure rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1120",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "outcome-report_5230",
+    "detail": "Northeast qualifying outcome report for ad_199: 53 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2077",
+    "detail": "Post publish verification failure rate was 36 of 558 over 3 days (ad_199, Northeast)."
+   },
+   {
+    "source_id": "delivery_2015",
+    "detail": "ad_199 ran in Northeast on 2025-10-07. $801.90 spent, 56,951 impressions, 1,323 clicks."
+   },
+   {
+    "source_id": "outcome-report_5231",
+    "detail": "Northeast qualifying outcome report for ad_198: 39 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2078",
+    "detail": "Post publish verification failure rate was 45 of 612 over 3 days (ad_198, Northeast)."
+   },
+   {
+    "source_id": "ad-limit_807",
+    "detail": "ad_199 in Northeast is capped at $145."
+   },
+   {
+    "source_id": "ab-test_126",
+    "detail": "Completed comparison of arm_01, arm_02: presentation (full cut)."
+   }
+  ],
+  "rationale": "Ad 199 is funded for $145.00 in scope_1120 because ad_198 missed the required group-chat problem visible at 00:00-00:05. Both completed arms met the <= 10.0% post_publish_verification_failure_rate limit, with ad_199 achieving a lower cost per outcome of $15.13. Unallocated funds remain at $0.00."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_198",
+   "ad_199"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_126"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

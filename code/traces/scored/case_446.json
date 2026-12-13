@@ -1,0 +1,526 @@
+{
+ "case_id": "case_446",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:11:03+00:00",
+ "finished_at": "2026-12-13T08:12:02+00:00",
+ "request": {
+  "case_id": "case_446",
+  "campaign_id": "campaign_22",
+  "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": 176.0,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_446"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_101",
+    "scope_323",
+    "delivery_806",
+    "outcome-report_1611",
+    "secondary-report_875",
+    "ad_102",
+    "delivery_804",
+    "outcome-report_1607",
+    "secondary-report_873",
+    "scope_324",
+    "delivery_805",
+    "outcome-report_1609",
+    "secondary-report_874"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_323",
+    "ad_102",
+    "ad-limit_64",
+    "ad-limit_63"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 54.0",
+   "source_ids": [
+    "scope_323",
+    "scope_324"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_323",
+    "scope_324"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_101\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_101"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_102\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_102"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=41ea8b8a3af2989d chars=11683",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3384,
+   "output_tokens": 423,
+   "cache_hit": false,
+   "latency_ms": 1530,
+   "prompt_sha256": "41ea8b8a3af2989d553cc7aa7de82a64c5b63b5183ddb0859b79e5637e15e373"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "2 funded, unallocated 54.0",
+   "source_ids": [
+    "scope_323",
+    "scope_324"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_101\", \"ad_102\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_101\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_101"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_102\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_102"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_101\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_102\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test_cost",
+   "input_summary": "{\"per_arm_usd\": 27.0, \"fees_usd\": 0.0, \"arms\": 2, \"start_date\": null, \"sample_per_arm\": null, \"available_per_arm\": null, \"daily_per_arm\": null, \"delivery_days\": null, \"review_days\": null, \"result_nee…",
+   "output_summary": "{\"estimated_cost_usd\": 54.0, \"available_for_test_usd\": 54.0, \"fits_budget\": true, \"shortfall_usd\": 0.0, \"room_after_test_usd\": 0.0, \"arms\": 2, \"per_arm_cost_usd\": 27.0, \"per_arm_available_usd\": 27.0, \"per_arm_affordable_usd\": 27.0, \"per_ar…",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=5037b344d06e47d6 chars=15601",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4435,
+   "output_tokens": 286,
+   "cache_hit": false,
+   "latency_ms": 57796,
+   "prompt_sha256": "5037b344d06e47d633673d849183487578559ca97108bd68936cda60afb153bf"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_446",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "allocation_usd": 51.0
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_324"
+    },
+    "allocation_usd": 71.0
+   }
+  ],
+  "unallocated": 54.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 10.71,
+     "numerator": 6,
+     "denominator": 56,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.05,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 4.17,
+     "numerator": 2,
+     "denominator": 48,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_324"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "numerator": 3,
+     "denominator": 45,
+     "status": "confirmed",
+     "limit": 8.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Arm A (Standard Crop)",
+     "Arm B (Larger Product Crop)"
+    ],
+    "varied": [
+     "product crop size"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "placement",
+     "offer"
+    ],
+    "estimated_cost_usd": 54.0,
+    "available_for_test_usd": 54.0,
+    "fits_budget": true,
+    "decision_rule": "Switch if cost_per_outcome improves and paid_pickup_cancellation_rate is <= 8.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_446",
+    "detail": "Budget $176, objective cost per outcome, cutoff 2026-07-22; paid pickup cancellation rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_323",
+    "detail": "Eligible placement in Los Angeles. Spend cap $86."
+   },
+   {
+    "source_id": "scope_324",
+    "detail": "Eligible placement in Orange County. Spend cap $71."
+   },
+   {
+    "source_id": "outcome-report_1607",
+    "detail": "Los Angeles qualifying outcome report for ad_102: 21 outcomes."
+   },
+   {
+    "source_id": "secondary-report_873",
+    "detail": "Paid pickup cancellation rate was 2 of 48 over 3 days (ad_102, Los Angeles)."
+   },
+   {
+    "source_id": "delivery_804",
+    "detail": "ad_102 ran in Los Angeles on 2026-07-11. $106 spent, 9,880 impressions, 258 clicks."
+   },
+   {
+    "source_id": "outcome-report_1609",
+    "detail": "Orange County qualifying outcome report for ad_101: 15 outcomes."
+   },
+   {
+    "source_id": "secondary-report_874",
+    "detail": "Paid pickup cancellation rate was 3 of 45 over 3 days (ad_101, Orange County)."
+   },
+   {
+    "source_id": "delivery_805",
+    "detail": "ad_101 ran in Orange County on 2026-07-11. $106 spent, 10,290 impressions, 297 clicks."
+   },
+   {
+    "source_id": "outcome-report_1611",
+    "detail": "Los Angeles qualifying outcome report for ad_101: 28 outcomes."
+   },
+   {
+    "source_id": "secondary-report_875",
+    "detail": "Paid pickup cancellation rate was 6 of 56 over 3 days (ad_101, Los Angeles)."
+   },
+   {
+    "source_id": "ad-limit_64",
+    "detail": "ad_102 in Los Angeles is capped at $51."
+   }
+  ],
+  "rationale": "Allocated $122.0 across rollout placements in Los Angeles and Orange County up to their applicable caps, leaving $54.0 unallocated for a separate test slot. The test fits the remaining budget with 2 arms at $27.0 per arm. Unallocated money stays unallocated because placement caps and rollout limits are fully funded."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_101",
+   "ad_102"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

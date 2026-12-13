@@ -1,8 +1,8 @@
 {
  "case_id": "case_30",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:24:02+00:00",
- "finished_at": "2026-12-13T08:24:05+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:02+00:00",
+ "finished_at": "2026-12-13T08:43:04+00:00",
  "request": {
   "case_id": "case_30",
   "campaign_id": "campaign_29",
@@ -283,10 +283,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5374,
-   "output_tokens": 296,
-   "cache_hit": false,
-   "latency_ms": 1421,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "e6f36243b947db7202db19bb2e45ea63950281959a2a521bbec9492a059a2246"
   },
   {
@@ -413,16 +413,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=b9d293bc2c5fbffb chars=29320",
+   "input_summary": "prompt compose-v5 sha256=a98abdb205b0f94e chars=31297",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 9713,
-   "output_tokens": 390,
+   "input_tokens": 10162,
+   "output_tokens": 402,
    "cache_hit": false,
-   "latency_ms": 2031,
-   "prompt_sha256": "b9d293bc2c5fbffbd365eb770281e20076d62a504adc29cdab5706794639e473"
+   "latency_ms": 1781,
+   "prompt_sha256": "a98abdb205b0f94e24f3c63ffac66c1b05f5d76fc5d59f25c4c84009b55c27d0"
   },
   {
    "type": "validator",
@@ -674,12 +674,12 @@
   ],
   "creative_recommendations": [
    {
-    "ad_variant_id": "ad_135",
-    "element": "Call to action",
-    "reference": "Open the starter exercise",
-    "proposed_change": "Use 'Open the starter exercise' as featured in ad_135 to drive first submitted reviews.",
-    "reason": "ad_135 successfully clears the secondary limit on the West Coast with this CTA.",
-    "source_id": "case_30"
+    "ad_variant_id": "ad_137",
+    "element": "cta",
+    "reference": "Sign Up",
+    "proposed_change": "Change CTA from 'Sign Up' to 'Open the starter exercise' as seen in ad_135",
+    "reason": "Aligns the CTA with the starter exercise framing to drive better engagement.",
+    "source_id": "ad_137"
    }
   ],
   "comparisons": [
@@ -687,16 +687,19 @@
     "status": "proposed",
     "comparison_id": null,
     "arms": [
-     "ad_135",
-     "ad_137"
+     "ad_137 Sign Up",
+     "ad_137 Starter CTA"
     ],
     "varied": [
-     "CTA and opening scene"
+     "cta"
     ],
     "held_fixed": [
-     "Region allocations and budget caps"
+     "audience",
+     "placement",
+     "offer",
+     "spend per arm"
     ],
-    "decision_rule": "Switch if cost_per_outcome decreases and starter_review_test_failure_rate <= 16.0 after both arms settle."
+    "decision_rule": "Switch if starter_review_test_failure_rate <= 16.0% and first_submitted_review_of_passing_agent_change count increases after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -783,9 +786,13 @@
    {
     "source_id": "secondary-report_553",
     "detail": "Starter review test failure rate for ad_138 in West Coast is pending. Expected 2026-10-22."
+   },
+   {
+    "source_id": "ad_137",
+    "detail": "Cursor creative: Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs."
    }
   ],
-  "rationale": "Allocated $71 to ad_135 in the West Coast and $81 to ad_137 in the Northeast to meet bookings within the $188 budget and secondary limit. $36 remains unallocated due to scope spend caps and missing secondary results. Reopening placement caps or clearing pending results would release the remaining funds."
+  "rationale": "Allocated $152.0 across West Coast (ad_135) and Northeast (ad_137) to meet regional booking requirements within spend caps. Remaining $36.0 stays unallocated due to scope spend room limits and pending secondary metrics. Raising placement caps would release unallocated funds."
  },
  "interpret_needs": {
   "creative_inspection": [

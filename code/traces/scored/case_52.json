@@ -1,0 +1,577 @@
+{
+ "case_id": "case_52",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:41:31+00:00",
+ "finished_at": "2026-12-13T08:41:44+00:00",
+ "request": {
+  "case_id": "case_52",
+  "campaign_id": "campaign_16",
+  "question": "Use the Nashik receipt pilot to reserve the next slot. The treatment looks better on the dashboard. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": 150.0,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_52"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_71",
+    "scope_191",
+    "delivery_621",
+    "outcome-report_1298",
+    "secondary-report_714",
+    "ad_167",
+    "delivery_622",
+    "outcome-report_1300",
+    "secondary-report_715",
+    "ad_72",
+    "scope_192",
+    "delivery_624",
+    "outcome-report_1304",
+    "secondary-report_717",
+    "scope_193",
+    "delivery_623",
+    "outcome-report_1302",
+    "secondary-report_716"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_191",
+    "ad_167",
+    "ad-limit_704",
+    "ad_71",
+    "ad-limit_703"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_52",
+    "ad_71",
+    "scope_191",
+    "delivery_621",
+    "outcome-report_1298",
+    "secondary-report_714",
+    "ad_167",
+    "delivery_622",
+    "delivery_623",
+    "outcome-report_1300",
+    "outcome-report_1302",
+    "secondary-report_715",
+    "secondary-report_716",
+    "scope_193"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_191"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "scope_191",
+    "scope_192",
+    "scope_193"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_71\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_71"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_72\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_72"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_167\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_167"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=ed6245d7d5e37eb4 chars=12728",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
+   "prompt_sha256": "ed6245d7d5e37eb4230964e507676188de6f14ffc0ed8c852c8c1cfde3c9ba78"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_191"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_71\", \"ad_167\"], \"comparisons_to_analyze\": [\"ab-test_52\"], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "assignment_issue",
+   "input_summary": "non-randomized delivery in ab-test_52",
+   "output_summary": "delivery_623 was not randomly assigned (refill / audience expansion outside the original assignment roster, recorded in a different scope), so pooling it into its arm confounds the comparison; only the randomized blocks are comparable. Rer…",
+   "source_ids": [
+    "ab-test_52",
+    "delivery_623"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_71\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_71"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_167\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_167"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_71\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_167\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v5 sha256=fa77b21df2cc5eea chars=22287",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 6083,
+   "output_tokens": 857,
+   "cache_hit": false,
+   "latency_ms": 13235,
+   "prompt_sha256": "fa77b21df2cc5eea99aef1d7bc79b16a4cb23997c75ca4bf0c70c11bb7006e05"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_52",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_191"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_191"
+    },
+    "spend_usd": 352.23,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.34,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 9.17,
+     "numerator": 30,
+     "denominator": 327,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "scope": {
+     "scope_id": "scope_191"
+    },
+    "spend_usd": 211.32,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.8,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "numerator": 15,
+     "denominator": 180,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_167",
+    "element": "First sentence of the ad copy",
+    "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "proposed_change": "Remove the added opening line \"Visit the Panchvati parlour in Nashik for this campaign.\" and retain the original body copy as tested in arm_01.",
+    "reason": "The randomized blocks show that the treatment does not improve cost per outcome compared to the incumbent.",
+    "source_id": "ad_167"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_52",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence"
+    ],
+    "held_fixed": [
+     "offer",
+     "CTA",
+     "same media",
+     "original body copy",
+     "same market",
+     "channel",
+     "delivery dates"
+    ],
+    "finding": "Randomized blocks only: arm_01 (ad_71, Nashik) cost $7.34 per outcome (48 outcomes on $352.23); invalid campaign code rate 9.17% (30/327), which meets the <= 10% limit. arm_02 (ad_167, Nashik) cost $8.80 per outcome (24 outcomes on $211.32); invalid campaign code rate 8.33% (15/180), which meets the <= 10% limit. delivery_623 (scope scope_193) is excluded because it was not randomly assigned: refill batch, the record says: The supplemental store-code batch was invited from the open countertop QR list and contains repeat shoppers from the assigned panel. The pooled lift is therefore not credited to the tested element. On the randomized blocks alone arm_02 is not ahead of arm_01, so no lift shows; do not credit the changed element or promote it, and rerun with random assignment from the original assignment roster (no audience expansion)."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence"
+    ],
+    "held_fixed": [
+     "random assignment from the original assignment roster (no audience expansion)",
+     "audience",
+     "placement",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if arm_02 achieves a lower cost per outcome and an invalid campaign code rate <= 10.0% after both arms settle using random assignment from the original assignment roster without audience expansion."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_52",
+    "detail": "Budget $150, objective cost per outcome, cutoff 2026-05-22; invalid campaign code rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_191",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_1298",
+    "detail": "Nashik qualifying outcome report for ad_71: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_714",
+    "detail": "Invalid campaign code rate was 30 of 327 over 3 days (ad_71, Nashik)."
+   },
+   {
+    "source_id": "delivery_621",
+    "detail": "ad_71 ran in Nashik on 2026-03-19. $352.23 spent, 60,183 impressions, 1,992 clicks."
+   },
+   {
+    "source_id": "outcome-report_1300",
+    "detail": "Nashik qualifying outcome report for ad_167: 24 outcomes."
+   },
+   {
+    "source_id": "secondary-report_715",
+    "detail": "Invalid campaign code rate was 15 of 180 over 3 days (ad_167, Nashik)."
+   },
+   {
+    "source_id": "outcome-report_1302",
+    "detail": "Nashik qualifying outcome report for ad_167: 57 outcomes."
+   },
+   {
+    "source_id": "secondary-report_716",
+    "detail": "Invalid campaign code rate was 12 of 141 over 3 days (ad_167, Nashik)."
+   },
+   {
+    "source_id": "ad-limit_703",
+    "detail": "ad_71 in Nashik is capped at $150."
+   },
+   {
+    "source_id": "ad-limit_704",
+    "detail": "ad_167 in Nashik is capped at $150."
+   },
+   {
+    "source_id": "ab-test_52",
+    "detail": "Completed comparison of arm_01, arm_02: The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence."
+   },
+   {
+    "source_id": "ad_167",
+    "detail": "Amul creative: Visit the Panchvati parlour in Nashik for this campaign.\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the cou"
+   }
+  ],
+  "rationale": "Reserved $150.00 for ad_71 in scope_191 based on the budget cap. The assignment audit excludes delivery_623 due to non-random assignment, and the randomized blocks show no lift for the treatment. Unallocated funds of $0.00 remain fully utilized under scope_191."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_71",
+   "ad_167"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_52"
+  ],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "assignment_issue": [
+  {
+   "summary": "delivery_623 was not randomly assigned (refill / audience expansion outside the original assignment roster, recorded in a different scope), so pooling it into its arm confounds the comparison; only the randomized blocks are comparable.",
+   "main_scope": "scope_191",
+   "excluded_delivery_ids": [
+    "delivery_623"
+   ],
+   "compare": "use each arm's randomized_only metrics; do not credit the changed element from the pooled lift"
+  }
+ ],
+ "required_outputs_missing": []
+}

@@ -1,0 +1,527 @@
+{
+ "case_id": "case_275",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:41:04+00:00",
+ "finished_at": "2026-12-12T18:42:06+00:00",
+ "request": {
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "question": "The Renault dealer group needs a brief for one new still-image ad for Greater London. What should a small-fleet owner see in the image, and what should the ad say? Review Renault’s existing ads and Ford Pro UK’s creative. Explain which detail is worth borrowing and how the idea might help bring buyers to an eligible Kangoo E-Tech test drive. Give your spend recommendation for the current ads separately. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-26",
+  "decision_deadline": "2026-04-30",
+  "budget_usd": 155.0,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_275"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_75",
+    "scope_257",
+    "delivery_719",
+    "outcome-report_1494",
+    "secondary-report_816",
+    "ad_76",
+    "delivery_720",
+    "outcome-report_1496",
+    "secondary-report_817",
+    "scope_258",
+    "delivery_721",
+    "outcome-report_1498",
+    "secondary-report_818"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 25.0",
+   "source_ids": [
+    "scope_257"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_257",
+    "scope_258"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_75\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_75"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_76\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_76"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=895a0f5022d5c63b chars=9151",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2628,
+   "output_tokens": 268,
+   "cache_hit": false,
+   "latency_ms": 60062,
+   "prompt_sha256": "895a0f5022d5c63be0d2c8db7cd14a3ac2789123f809512225572a24c18057e1"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_pairs\": [{\"ad_id\": \"ad_75\", \"scope_id\": \"scope_257\", \"reason\": \"Secondary metric (no-show rate) exceeds the 18% limit.\", \"source_id\": \"case_275\"}]}",
+   "output_summary": "1 funded, unallocated 25.0",
+   "source_ids": [
+    "scope_257"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_75\", \"ad_76\", \"ad_77\", \"ad_78\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": true}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_75\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_75"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_76\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_76"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_77\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_77"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_78\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_78"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_75\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_76\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "input_summary": "{\"ad_id\": \"ad_77\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_77",
+    "scope_267",
+    "delivery_730",
+    "scope_268",
+    "delivery_731"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "input_summary": "{\"ad_id\": \"ad_78\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_78",
+    "scope_1260",
+    "delivery_2211",
+    "scope_269",
+    "delivery_732",
+    "scope_270",
+    "delivery_733"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=57a8a6a831406890 chars=18627",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 5128,
+   "output_tokens": 439,
+   "cache_hit": false,
+   "latency_ms": 2218,
+   "prompt_sha256": "57a8a6a8314068903c3149fd7175dd893690adb9530c379092c97b69dcbbf2f4"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_pairs": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_257",
+    "reason": "Secondary metric (no-show rate) exceeds the 18% limit.",
+    "source_id": "case_275"
+   }
+  ]
+ },
+ "overrides_applied": {
+  "excluded_pairs": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_257",
+    "reason": "Secondary metric (no-show rate) exceeds the 18% limit.",
+    "source_id": "case_275"
+   }
+  ]
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_275",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated": 25.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "spend_usd": 120.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 33.33,
+     "numerator": 6,
+     "denominator": 18,
+     "status": "confirmed",
+     "limit": 18.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "spend_usd": 120.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.32,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 13.64,
+     "numerator": 3,
+     "denominator": 22,
+     "status": "confirmed",
+     "limit": 18.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": null,
+    "element": "Visual and Copy",
+    "reference": "ad_78 shows two people handling a box together in an urban street setting, which effectively communicates utility and fleet readiness.",
+    "proposed_change": "Create a new still-image ad featuring a Kangoo E-Tech in an active, urban delivery scene with two people loading packages, similar to the E-Transit Custom ad (ad_78). Use copy that highlights the vehicle as a 'ready-to-work' electric solution for small fleets.",
+    "reason": "Borrowing the 'active work' context from the Ford Pro peer (ad_78) helps small-fleet owners visualize the Kangoo E-Tech in their daily operations, which may drive higher-quality test drive bookings.",
+    "source_id": "ad_78"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_275",
+    "detail": "Budget $155, objective cost per outcome, cutoff 2026-04-26; dealer no show rate must be <= 18%."
+   },
+   {
+    "source_id": "scope_257",
+    "detail": "Eligible placement in Greater London. Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_1496",
+    "detail": "Greater London qualifying outcome report for ad_76: 19 outcomes."
+   },
+   {
+    "source_id": "secondary-report_817",
+    "detail": "Dealer no show rate was 3 of 22 over 4 days (ad_76, Greater London)."
+   },
+   {
+    "source_id": "delivery_720",
+    "detail": "ad_76 ran in Greater London on 2026-04-20. $120 spent, 8,400 impressions, 168 clicks."
+   },
+   {
+    "source_id": "outcome-report_1494",
+    "detail": "Greater London qualifying outcome report for ad_75: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_816",
+    "detail": "Dealer no show rate was 6 of 18 over 4 days (ad_75, Greater London)."
+   },
+   {
+    "source_id": "ad_78",
+    "detail": "The Ford Pro peer ad features a practical, active delivery scene that serves as a creative benchmark for demonstrating fleet utility."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Ad_76 is the current high-performing ad in Greater London, meeting the 18% no-show rate limit with a 13.64% rate."
+   }
+  ],
+  "rationale": "Ad_76 is the only funded ad for Greater London, as ad_75 was excluded due to a 33.33% no-show rate exceeding the 18% limit. The total allocated budget is $130.00 out of $155.00, leaving $25.00 unallocated; this remainder cannot be deployed until the current scope cap of $130.00 is raised. The proposed creative brief leverages the active, human-centric delivery scene observed in the Ford Pro peer ad to better attract small-fleet owners to test drives."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_75",
+   "ad_76",
+   "ad_77",
+   "ad_78"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": true
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": true,
+  "new_creative_brief": true
+ },
+ "required_outputs_missing": []
+}

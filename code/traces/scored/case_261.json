@@ -1,0 +1,514 @@
+{
+ "case_id": "case_261",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:40:03+00:00",
+ "finished_at": "2026-12-12T18:41:03+00:00",
+ "request": {
+  "case_id": "case_261",
+  "campaign_id": "campaign_01",
+  "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-28",
+  "decision_deadline": "2026-01-31",
+  "budget_usd": 120.0,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_261"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_01",
+    "scope_804",
+    "delivery_1551",
+    "outcome-report_3262",
+    "secondary-report_1620",
+    "ad_05",
+    "delivery_1552",
+    "outcome-report_3264",
+    "secondary-report_1621",
+    "scope_805",
+    "delivery_1553",
+    "outcome-report_3266",
+    "secondary-report_1622"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_804",
+    "ad_01",
+    "ad-limit_234",
+    "ad_05",
+    "ad-limit_235"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 25.0",
+   "source_ids": [
+    "scope_804",
+    "scope_805"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_804",
+    "scope_805"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_01\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_01"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_05\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_05"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=7ae5944e3bc1ed25 chars=9157",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2711,
+   "output_tokens": 370,
+   "cache_hit": false,
+   "latency_ms": 4344,
+   "prompt_sha256": "7ae5944e3bc1ed25c1f9c3e82ef11cb413a132194521ba97301564738006cffd"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_01\", \"reason\": \"Performance deck credits ad_05 as the top performer for verified eligible kit requests.\", \"source_id\": \"case_261\"}], \"allowed_ads\": {\"ads\": [\"ad_05\"], \"re…",
+   "output_summary": "2 funded, unallocated 25.0",
+   "source_ids": [
+    "scope_804",
+    "scope_805"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_01\", \"ad_05\"], \"comparisons_to_analyze\": [], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_01\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_01"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_05\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_05"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_01\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_05\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=96b41fce74a7bdae chars=13447",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 3769,
+   "output_tokens": 168,
+   "cache_hit": false,
+   "latency_ms": 55281,
+   "prompt_sha256": "96b41fce74a7bdae70f4c3a20a8cbf8e29b6abcb9b53938024833d9306ff8e18"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   {
+    "id": "ad_01",
+    "reason": "Performance deck credits ad_05 as the top performer for verified eligible kit requests.",
+    "source_id": "case_261"
+   }
+  ],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_05"
+  ],
+  "allowed_ads_reason": "Performance deck credits ad_05 as the top performer for verified eligible kit requests.",
+  "allowed_ads_source_id": "case_261",
+  "value_per_unit": null,
+  "min_confirmed_outcomes": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_01",
+    "reason": "Performance deck credits ad_05 as the top performer for verified eligible kit requests.",
+    "source_id": "case_261"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_05"
+   ],
+   "reason": "Performance deck credits ad_05 as the top performer for verified eligible kit requests.",
+   "source_id": "case_261"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_261",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "allocation_usd": 60.0
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated": 25.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.38,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.46,
+     "numerator": 70,
+     "denominator": 740,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.38,
+     "numerator": 45,
+     "denominator": 480,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "spend_usd": 348.9,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.81,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.73,
+     "numerator": 55,
+     "denominator": 565,
+     "status": "confirmed",
+     "limit": 12.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_261",
+    "detail": "Performance deck identifies ad_05 as the top performer for verified eligible kit requests."
+   },
+   {
+    "source_id": "scope_804",
+    "detail": "Eligible placement in New York City. Spend cap $60."
+   },
+   {
+    "source_id": "scope_805",
+    "detail": "Eligible placement in Chicago. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3264",
+    "detail": "New York City qualifying outcome report for ad_05: 105 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1621",
+    "detail": "Kit eligibility rejection rate was 45 of 480 over 3 days (ad_05, New York City)."
+   },
+   {
+    "source_id": "delivery_1552",
+    "detail": "ad_05 ran in New York City on 2025-03-10. $328.35 spent, 38,315 impressions, 1,529 clicks."
+   },
+   {
+    "source_id": "outcome-report_3266",
+    "detail": "Chicago qualifying outcome report for ad_05: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1622",
+    "detail": "Kit eligibility rejection rate was 55 of 565 over 3 days (ad_05, Chicago)."
+   },
+   {
+    "source_id": "delivery_1553",
+    "detail": "ad_05 ran in Chicago on 2025-03-10. $348.90 spent, 48,112 impressions, 1,405 clicks."
+   },
+   {
+    "source_id": "outcome-report_3262",
+    "detail": "New York City qualifying outcome report for ad_01: 75 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1620",
+    "detail": "Kit eligibility rejection rate was 70 of 740 over 3 days (ad_01, New York City)."
+   },
+   {
+    "source_id": "ad-limit_235",
+    "detail": "The spend for ad_05 in New York City is restricted by a $60 cap."
+   }
+  ],
+  "rationale": "Ad_05 is the top-performing creative for verified eligible kit requests and is the only ad funded. The current allocation of $95.00 is constrained by a $60.00 cap in New York City and available room in Chicago; the remaining $25.00 unallocated budget requires higher caps or additional eligible placements to be deployed."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_01",
+   "ad_05"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

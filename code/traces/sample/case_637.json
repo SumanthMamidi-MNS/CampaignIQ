@@ -1,8 +1,8 @@
 {
  "case_id": "case_637",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:24:05+00:00",
- "finished_at": "2026-12-13T08:25:03+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:04+00:00",
+ "finished_at": "2026-12-13T08:44:03+00:00",
  "request": {
   "case_id": "case_637",
   "campaign_id": "campaign_30",
@@ -181,10 +181,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 3039,
-   "output_tokens": 452,
-   "cache_hit": false,
-   "latency_ms": 56469,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "a382726954e3b24cb0569a3a60ccbd58def6639a30143fc39188b2699e04fbb1"
   },
   {
@@ -287,16 +287,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=dae51d980e8de8f5 chars=16369",
+   "input_summary": "prompt compose-v5 sha256=d01ee81ea98cf072 chars=18346",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4618,
-   "output_tokens": 461,
+   "input_tokens": 5067,
+   "output_tokens": 472,
    "cache_hit": false,
-   "latency_ms": 1812,
-   "prompt_sha256": "dae51d980e8de8f5f92c7d4611ded72ae516cb788b790140365c5b28088358ad"
+   "latency_ms": 59030,
+   "prompt_sha256": "d01ee81ea98cf072c7569afe959166dd3cb6bb20be09987e28f2d6f9b7e110c5"
   },
   {
    "type": "validator",
@@ -398,8 +398,8 @@
     "ad_variant_id": "ad_139",
     "element": "ad copy",
     "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
-    "proposed_change": "Highlight the release-notes workflow and practice organization check as seen in ad_139 copy.",
-    "reason": "Ad_139 met the secondary limit with a 5.0% workflow verification failure rate while ad_142 missed it at 8.33%.",
+    "proposed_change": "Refine verification messaging to emphasize reliable workflow completion while maintaining the current call to action.",
+    "reason": "Ad_139 met the verification limit of <= 6% with a 5.0% failure rate, making it a stable base for message testing.",
     "source_id": "case_637"
    }
   ],
@@ -408,22 +408,22 @@
     "status": "proposed",
     "comparison_id": null,
     "arms": [
-     "Arm A",
-     "Arm B"
+     "Arm 1 (Standard Verification Message)",
+     "Arm 2 (Explicit Verification Message)"
     ],
     "varied": [
-     "verification message"
+     "verification messaging in ad copy"
     ],
     "held_fixed": [
      "audience",
      "placement",
      "offer",
-     "spend"
+     "spend per arm"
     ],
     "estimated_cost_usd": 50.0,
     "available_for_test_usd": 30.0,
     "fits_budget": false,
-    "decision_rule": "Switch if cost per outcome improves and workflow verification failure rate is <= 6.0% after both arms settle."
+    "decision_rule": "Switch if Arm 2 achieves a lower workflow verification failure rate while keeping cost per outcome within target after both arms settle."
    }
   ],
   "evidence_refs": [
@@ -460,7 +460,7 @@
     "detail": "ad_139 in Northeast is capped at $120."
    }
   ],
-  "rationale": "Ad_139 was fully funded up to its $120 ad cap in the Northeast scope with 19 outcomes and a 5.0% workflow verification failure rate, meeting the 6.0% limit, whereas ad_142 missed the limit at 8.33%. The current balance leaves $30 unallocated, affording $15 per arm which creates a $10 shortfall against the $25-per-arm minimum. Raising the cap or clearing the limit would release additional funds."
+  "rationale": "Ad_139 is fully funded at its $120 ad cap in scope_328 with confirmed outcomes and a 5.0% secondary rate, protecting the 6% limit while ad_142 was skipped for missing the limit. The $30 unallocated balance allows $15 per arm for the two-arm test, creating a $10 per arm shortfall and a $20 total shortfall against the $25 per arm minimum. Raising the placement or ad cap would release the remaining funds."
  },
  "interpret_needs": {
   "creative_inspection": [

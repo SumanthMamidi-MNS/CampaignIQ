@@ -1,8 +1,8 @@
 {
  "case_id": "case_10",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:28+00:00",
- "finished_at": "2026-12-13T08:22:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:09+00:00",
+ "finished_at": "2026-12-13T08:42:11+00:00",
  "request": {
   "case_id": "case_10",
   "campaign_id": "campaign_09",
@@ -283,10 +283,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5369,
-   "output_tokens": 337,
-   "cache_hit": false,
-   "latency_ms": 1875,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "711a5cf31c1d1d9470a15afc8b5662ae9a83367728396fa98961c6e88719b0eb"
   },
   {
@@ -505,16 +505,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=0f2b1489e61060e5 chars=49243",
+   "input_summary": "prompt compose-v5 sha256=ce9f94ec2676b085 chars=51220",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 16341,
-   "output_tokens": 179,
+   "input_tokens": 16790,
+   "output_tokens": 225,
    "cache_hit": false,
-   "latency_ms": 91890,
-   "prompt_sha256": "0f2b1489e61060e5d0a979183519c7759039f114b99aaac6fc1868bdbb7c7f6f"
+   "latency_ms": 2282,
+   "prompt_sha256": "ce9f94ec2676b085c1f9ca51013e0c98147352110f67b5df8e32f12f7774eaae"
   },
   {
    "type": "validator",
@@ -769,15 +769,15 @@
   "evidence_refs": [
    {
     "source_id": "case_10",
-    "detail": "Budget allocation details under return cohort constraints for case 10."
+    "detail": "Budget is $177.0, objective is cost_per_outcome, cutoff is 2026-03-21, and fold8 switcher return rate must be <= 8.0%."
    },
    {
     "source_id": "scope_36",
-    "detail": "Texas placement details with a spend cap of $77."
+    "detail": "Eligible placement in Texas with a spend cap of $77.0."
    },
    {
     "source_id": "scope_42",
-    "detail": "California placement details with a spend cap of $103."
+    "detail": "Eligible placement in California with a spend cap of $103.0."
    },
    {
     "source_id": "outcome-report_324",
@@ -852,7 +852,7 @@
     "detail": "Fold8 switcher return rate was 1 of 7 over 7 days (ad_45, California)."
    }
   ],
-  "rationale": "Ad 41 meets the return rate limit across both markets, allocating $74 in Texas and $103 in California for a total of $177. Texas (scope_36) would still have room if finance released another dollar, as its funded amount reached the $77 cap while the budget was fully committed. Pending or unavailable results cannot change today's allocation."
+  "rationale": "Ad 41 is funded across Texas ($74.0) and California ($103.0) using approved return cohorts because it met the secondary return limit of <= 8.0% in both markets. Remaining budget is $0.0, and scope 36 in Texas still has room of $3.0 if finance released another dollar. Pending results or raised caps would release unallocated funds."
  },
  "interpret_needs": {
   "creative_inspection": [

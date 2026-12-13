@@ -1,8 +1,8 @@
 {
  "case_id": "case_14",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:29+00:00",
- "finished_at": "2026-12-13T08:22:01+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:09+00:00",
+ "finished_at": "2026-12-13T08:42:11+00:00",
  "request": {
   "case_id": "case_14",
   "campaign_id": "campaign_13",
@@ -257,10 +257,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4788,
-   "output_tokens": 382,
-   "cache_hit": false,
-   "latency_ms": 32750,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "4009711251f548d249c1364bef140ac0e395e807d33897074dd4bd9d2290bb7a"
   },
   {
@@ -435,16 +435,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=88dc60b16eb32088 chars=19128",
+   "input_summary": "prompt compose-v5 sha256=166bfa715de41c68 chars=21105",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5640,
-   "output_tokens": 212,
+   "input_tokens": 6089,
+   "output_tokens": 361,
    "cache_hit": false,
-   "latency_ms": 59907,
-   "prompt_sha256": "88dc60b16eb3208833d76dd6ad78a34a1fe5229592d814c5cbaab6ab72da5cf2"
+   "latency_ms": 1812,
+   "prompt_sha256": "166bfa715de41c68e67a4d92e827ec9ec2d29f0be49f65943438f067dbca2cc0"
   },
   {
    "type": "validator",
@@ -848,7 +848,7 @@
     "detail": "Two channel publish success rate for ad_62 in US Pacific is pending. Expected 2026-04-02."
    }
   ],
-  "rationale": "Ad_59 was picked as the Pacific promo with the most confirmed two-channel publishes (17 outcomes, meeting the 89.0% secondary limit at 94.44%), and ad_60 cleared the publication floor in Eastern. Total allocated is $157.0 with $3.0 unallocated due to scope limits. Raising the scope caps or clearing pending results would release the remaining budget."
+  "rationale": "Ad_59 was chosen for the US Pacific scope with 17 confirmed two-channel publishes, meeting the 89% secondary limit at 94.44%. Ad_60 was funded for US Eastern with 16 outcomes and a 94.12% secondary rate, leaving $3.0 unallocated due to scope spend caps. Raising the caps or clearing pending secondary reports for ad_59 in Eastern and ad_62 in Pacific would release the remaining budget."
  },
  "interpret_needs": {
   "creative_inspection": [

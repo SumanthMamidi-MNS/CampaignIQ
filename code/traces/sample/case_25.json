@@ -1,8 +1,8 @@
 {
  "case_id": "case_25",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:23:02+00:00",
- "finished_at": "2026-12-13T08:24:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:12+00:00",
+ "finished_at": "2026-12-13T08:43:02+00:00",
  "request": {
   "case_id": "case_25",
   "campaign_id": "campaign_24",
@@ -282,10 +282,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5318,
-   "output_tokens": 302,
-   "cache_hit": false,
-   "latency_ms": 1453,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "53e77b6f138dabea19daec4e1e537fcb5ce1169653de5abaccca19a6755e2534"
   },
   {
@@ -334,16 +334,29 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=a70a84424a4faf57 chars=21249",
+   "input_summary": "prompt compose-v5 sha256=0873cc274425d2c1 chars=23226",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 6403,
-   "output_tokens": 144,
+   "input_tokens": 6852,
+   "output_tokens": 255,
    "cache_hit": false,
-   "latency_ms": 58937,
-   "prompt_sha256": "a70a84424a4faf572184f8159137c645198eb3955e588c4db3d6a18f30e4f7a2"
+   "latency_ms": 49530,
+   "prompt_sha256": "0873cc274425d2c130a0bee1fc08b66b09ed7387ba3a1eb0053177fb6b434752"
+  },
+  {
+   "type": "validator",
+   "name": "compose_sanitize",
+   "input_summary": "",
+   "output_summary": "[{\"field\": \"rationale\", \"item\": \"Ad_113 in the West Coast scope was funded $65.0, reaching the scope cap with $10\", \"reason\": \"sentence with numbers not in the evidence pack removed: ['46']\"}]",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
   },
   {
    "type": "validator",
@@ -591,7 +604,7 @@
   "evidence_refs": [
    {
     "source_id": "case_25",
-    "detail": "Budget $171, objective cost per outcome, cutoff 2026-02-15; published workflow verification rate must be >= 94%."
+    "detail": "Details the budget of $171.0, cost per outcome objective, and secondary rate limit of >= 94%."
    },
    {
     "source_id": "scope_53",
@@ -599,7 +612,7 @@
    },
    {
     "source_id": "scope_94",
-    "detail": "Eligible placement in West Coast. Spend cap $65."
+    "detail": "Specifies the eligible placement in West Coast with a spend cap of $65.0."
    },
    {
     "source_id": "outcome-report_828",
@@ -607,7 +620,7 @@
    },
    {
     "source_id": "secondary-report_462",
-    "detail": "Published workflow verification rate was 47 of 50 over 3 days (ad_113, West Coast)."
+    "detail": "Reports the published workflow verification rate of 47 of 50 for ad_113 in West Coast."
    },
    {
     "source_id": "delivery_414",
@@ -670,7 +683,7 @@
     "detail": "Published workflow verification rate was 9 of 10 over 3 days (ad_116, West Coast)."
    }
   ],
-  "rationale": "Ad_113 in scope_94 was funded $65.00, reaching the scope cap with a verified secondary rate of 94.0% meeting the limit. Remaining funds stay unallocated due to placement caps and pending results. Raising placement caps or clearing pending reviews would release unallocated funds."
+  "rationale": "Ad_113 in the West Coast scope was funded $65.0, reaching the scope cap with $106.0 remaining unallocated due to strict secondary metric limits across other scopes. Unallocated funds will remain reserved until pending secondary reports clear or scope caps are raised."
  },
  "interpret_needs": {
   "creative_inspection": [],

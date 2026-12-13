@@ -1,0 +1,532 @@
+{
+ "case_id": "case_449",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:59:03+00:00",
+ "finished_at": "2026-12-12T19:00:03+00:00",
+ "request": {
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+  "as_of": "2026-09-26",
+  "decision_deadline": "2026-09-29",
+  "budget_usd": 125.0,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_449"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_92",
+    "scope_206",
+    "delivery_643",
+    "outcome-report_1342",
+    "secondary-report_737",
+    "ad_173",
+    "delivery_644",
+    "delivery_645",
+    "outcome-report_1344",
+    "outcome-report_1346",
+    "secondary-report_738",
+    "secondary-report_739",
+    "ad_93",
+    "scope_207",
+    "delivery_646",
+    "outcome-report_1348",
+    "secondary-report_740"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_449",
+    "ad_92",
+    "scope_206",
+    "delivery_643",
+    "outcome-report_1342",
+    "secondary-report_737",
+    "ad_173",
+    "delivery_644",
+    "delivery_645",
+    "outcome-report_1344",
+    "outcome-report_1346",
+    "secondary-report_738",
+    "secondary-report_739"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_206"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_206",
+    "scope_207"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_92\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_92"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_93\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_93"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_173\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_173"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=d6f43b1b9ef87c47 chars=9555",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2768,
+   "output_tokens": 346,
+   "cache_hit": false,
+   "latency_ms": 57672,
+   "prompt_sha256": "d6f43b1b9ef87c4770894de494b7eb8dbfe8306930145472a2899c9352647800"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"min_confirmed_outcomes\": {\"value\": 1, \"source_id\": \"case_449\"}}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_206"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_92\", \"ad_173\"], \"comparisons_to_analyze\": [\"ab-test_449\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_92\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_92"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_173\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_173"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_92\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_173\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=d0082b6c78c3c636 chars=14924",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 4180,
+   "output_tokens": 557,
+   "cache_hit": false,
+   "latency_ms": 2421,
+   "prompt_sha256": "d0082b6c78c3c63663fc67d27383187e7daddd4bac8d9becc77449e779d56090"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": null,
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": 1,
+  "min_confirmed_outcomes_source_id": "case_449",
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "min_confirmed_outcomes": {
+   "value": 1,
+   "source_id": "case_449"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_449",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_173",
+    "scope": {
+     "scope_id": "scope_206"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_206"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 9.35,
+     "numerator": 50,
+     "denominator": 535,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_173",
+    "scope": {
+     "scope_id": "scope_206"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.32,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 9.17,
+     "numerator": 50,
+     "denominator": 545,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_449",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “Check available Air Monarch IV sizes before ordering.” before the original first sentence"
+    ],
+    "held_fixed": [
+     "offer",
+     "CTA",
+     "same media",
+     "original body copy",
+     "same market",
+     "channel",
+     "delivery dates",
+     "mutually exclusive assignment roster",
+     "matched audit window"
+    ],
+    "finding": "arm_01 (ad_92) achieved a cost per outcome of $9.83 with a 9.35% return rate. arm_02 (ad_173) achieved a cost per outcome of $5.32 with a 9.17% return rate. Both arms met the 10% return rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Size-Check-Caption",
+     "Size-Check-Body"
+    ],
+    "varied": [
+     "Placement of the size availability message"
+    ],
+    "held_fixed": [
+     "offer",
+     "CTA",
+     "media",
+     "market",
+     "channel"
+    ],
+    "decision_rule": "Switch to the variant with the lower eligible_air_monarch_iv_return_rate if the primary cost_per_outcome remains below the current benchmark after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_449",
+    "detail": "Budget $125, objective cost per outcome, cutoff 2026-09-26; eligible air monarch iv return rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_206",
+    "detail": "Eligible placement in California. Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_1344",
+    "detail": "California qualifying outcome report for ad_173: 30 outcomes."
+   },
+   {
+    "source_id": "outcome-report_1346",
+    "detail": "California qualifying outcome report for ad_173: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_738",
+    "detail": "Eligible air monarch iv return rate was 30 of 330 over 7 days (ad_173, California)."
+   },
+   {
+    "source_id": "secondary-report_739",
+    "detail": "Eligible air monarch iv return rate was 20 of 215 over 7 days (ad_173, California)."
+   },
+   {
+    "source_id": "delivery_644",
+    "detail": "ad_173 ran in California on 2026-09-07. $383.35 spent, 27,785 impressions, 2,062 clicks."
+   },
+   {
+    "source_id": "delivery_645",
+    "detail": "ad_173 ran in California on 2026-09-07. $255.50 spent, 18,527 impressions, 1,450 clicks."
+   },
+   {
+    "source_id": "outcome-report_1342",
+    "detail": "California qualifying outcome report for ad_92: 65 outcomes."
+   },
+   {
+    "source_id": "secondary-report_737",
+    "detail": "Eligible air monarch iv return rate was 50 of 535 over 7 days (ad_92, California)."
+   },
+   {
+    "source_id": "ab-test_449",
+    "detail": "The test confirms that adding a size-check caption improves cost per outcome while maintaining return rates below the 10% limit."
+   }
+  ],
+  "rationale": "Ad_173 is the clear winner with a cost per outcome of $5.32 compared to $9.83 for ad_92, while maintaining a lower return rate of 9.17%. The $125 budget is fully allocated to ad_173 in scope_206. The proposed test aims to further optimize return risk by isolating the placement of the size-check message."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_92",
+   "ad_173"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_449"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

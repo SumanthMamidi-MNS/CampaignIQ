@@ -1,0 +1,529 @@
+{
+ "case_id": "case_412",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-12T18:55:02+00:00",
+ "finished_at": "2026-12-12T18:57:03+00:00",
+ "request": {
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": 130.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_412"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_13",
+    "scope_135",
+    "delivery_535",
+    "outcome-report_1126",
+    "secondary-report_625",
+    "ad_146",
+    "delivery_536",
+    "delivery_537",
+    "outcome-report_1128",
+    "outcome-report_1130",
+    "secondary-report_626",
+    "secondary-report_627",
+    "ad_12",
+    "scope_136",
+    "delivery_538",
+    "outcome-report_1132",
+    "secondary-report_628"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_412",
+    "ad_13",
+    "scope_135",
+    "delivery_535",
+    "outcome-report_1126",
+    "secondary-report_625",
+    "ad_146",
+    "delivery_536",
+    "delivery_537",
+    "outcome-report_1128",
+    "outcome-report_1130",
+    "secondary-report_626",
+    "secondary-report_627"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_135"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_135",
+    "scope_136"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_12\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_12"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_13\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_13"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_146\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_146"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v2 sha256=f6db8c3b681d2581 chars=9975",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 2854,
+   "output_tokens": 395,
+   "cache_hit": false,
+   "latency_ms": 1952,
+   "prompt_sha256": "f6db8c3b681d258189cfaf58215efb297a92c8ac7168a5cdeabcf297b2687d02"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"excluded_ads\": [{\"id\": \"ad_13\", \"reason\": \"The incumbent ad is outperformed by the new opening version (ad_146) in Seattle.\", \"source_id\": \"case_412\"}], \"allowed_ads\": {\"ads\": [\"ad_146\"], \"reason\":…",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_135"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_13\", \"ad_146\"], \"comparisons_to_analyze\": [\"ab-test_412\"], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_13\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_13"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_146\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_146"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_13\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_146\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v2 sha256=c4cbc3ba3b7642f2 chars=17706",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "input_tokens": 5160,
+   "output_tokens": 419,
+   "cache_hit": false,
+   "latency_ms": 119000,
+   "prompt_sha256": "c4cbc3ba3b7642f2d7e987577ce7227c60d876e28d550c285ae747c430515a29"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": null,
+  "excluded_ads": [
+   {
+    "id": "ad_13",
+    "reason": "The incumbent ad is outperformed by the new opening version (ad_146) in Seattle.",
+    "source_id": "case_412"
+   }
+  ],
+  "excluded_pairs": null,
+  "allowed_ads": [
+   "ad_146"
+  ],
+  "allowed_ads_reason": "The new opening version (ad_146) significantly outperforms the incumbent (ad_13) in cost per outcome.",
+  "allowed_ads_source_id": "case_412",
+  "value_per_unit": null,
+  "min_confirmed_outcomes": null,
+  "extra_caps": null,
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "excluded_ads": [
+   {
+    "id": "ad_13",
+    "reason": "The incumbent ad is outperformed by the new opening version (ad_146) in Seattle.",
+    "source_id": "case_412"
+   }
+  ],
+  "allowed_ads": {
+   "ads": [
+    "ad_146"
+   ],
+   "reason": "The new opening version (ad_146) significantly outperforms the incumbent (ad_13) in cost per outcome.",
+   "source_id": "case_412"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_412",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.73,
+     "numerator": 88,
+     "denominator": 1008,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.89,
+     "numerator": 64,
+     "denominator": 720,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_412",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence."
+    ],
+    "held_fixed": [
+     "offer",
+     "CTA",
+     "same media",
+     "original body copy",
+     "same market",
+     "channel",
+     "delivery dates",
+     "mutually exclusive assignment roster",
+     "matched audit window"
+    ],
+    "finding": "arm_01 (ad_13) achieved a cost per outcome of $8.46 with a 8.73% seven-day uninstall rate. arm_02 (ad_146) achieved a cost per outcome of $4.58 with a 8.89% seven-day uninstall rate. Both arms met the 10% secondary limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_412",
+    "detail": "Budget $130, objective cost per outcome, cutoff 2026-06-05; seven day uninstall rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_135",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_1128",
+    "detail": "Seattle qualifying outcome report for ad_146: 48 outcomes."
+   },
+   {
+    "source_id": "outcome-report_1130",
+    "detail": "Seattle qualifying outcome report for ad_146: 144 outcomes."
+   },
+   {
+    "source_id": "secondary-report_626",
+    "detail": "Seven day uninstall rate was 32 of 400 over 7 days (ad_146, Seattle)."
+   },
+   {
+    "source_id": "secondary-report_627",
+    "detail": "Seven day uninstall rate was 32 of 320 over 7 days (ad_146, Seattle)."
+   },
+   {
+    "source_id": "delivery_536",
+    "detail": "ad_146 ran in Seattle on 2025-11-24. $528.08 spent, 39,023 impressions, 2,222 clicks."
+   },
+   {
+    "source_id": "delivery_537",
+    "detail": "ad_146 ran in Seattle on 2025-11-24. $352.08 spent, 26,018 impressions, 1,935 clicks."
+   },
+   {
+    "source_id": "outcome-report_1126",
+    "detail": "Seattle qualifying outcome report for ad_13: 104 outcomes."
+   },
+   {
+    "source_id": "secondary-report_625",
+    "detail": "Seven day uninstall rate was 88 of 1008 over 7 days (ad_13, Seattle)."
+   },
+   {
+    "source_id": "ab-test_412",
+    "detail": "Completed comparison of arm_01, arm_02: The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence."
+   }
+  ],
+  "rationale": "Ad_146 is recommended for the Seattle booking as it significantly outperformed the incumbent ad_13 in cost per outcome ($4.58 vs $8.46) while remaining within the 10% secondary limit. The full $130.00 budget is allocated to ad_146, reaching the scope cap. No further funds are available unless the scope cap is raised."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_13",
+   "ad_146"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_412"
+  ],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": false,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

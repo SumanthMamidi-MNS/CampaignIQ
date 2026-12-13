@@ -1,8 +1,8 @@
 {
  "case_id": "case_22",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:22:03+00:00",
- "finished_at": "2026-12-13T08:23:04+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:11+00:00",
+ "finished_at": "2026-12-13T08:43:02+00:00",
  "request": {
   "case_id": "case_22",
   "campaign_id": "campaign_21",
@@ -242,10 +242,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4524,
-   "output_tokens": 308,
-   "cache_hit": false,
-   "latency_ms": 58905,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "c7ff7a067cb1289cc1710a2361bcf8249f215f188345ae36b5ff955c0656519b"
   },
   {
@@ -392,16 +392,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=d438dc2b9e33e8c0 chars=21213",
+   "input_summary": "prompt compose-v5 sha256=3cd7d54d1a4853b6 chars=23190",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 6010,
-   "output_tokens": 326,
+   "input_tokens": 6459,
+   "output_tokens": 327,
    "cache_hit": false,
-   "latency_ms": 1796,
-   "prompt_sha256": "d438dc2b9e33e8c02dc6d1ef249b72501e324e7acb6c23d53b08cc89d8b631c4"
+   "latency_ms": 50546,
+   "prompt_sha256": "3cd7d54d1a4853b657eae29ae81241d6392b1985a13fc1696204e62f2cf56d4b"
   },
   {
    "type": "validator",
@@ -739,7 +739,7 @@
     "detail": "Seven day uninstall rate was 1 of 45 over 7 days (ad_99, Colorado)."
    }
   ],
-  "rationale": "Allocated $156.0 out of the $200.0 budget, leaving $44.0 unallocated due to scope spend room limits. Funded ad_99 in Texas ($78.0) and ad_100 in Colorado ($78.0) as they met the secondary limit. Pending secondary results clearing would release the remaining budget."
+  "rationale": "Allocated $156.0 across scope_23 ($78.0) and scope_109 ($78.0) using settled Texas (ad_99) and Colorado (ad_100) results meeting the secondary limit. Unallocated money ($44.0) remains held by spend caps. Raising scope caps would release the remaining budget."
  },
  "interpret_needs": {
   "creative_inspection": [

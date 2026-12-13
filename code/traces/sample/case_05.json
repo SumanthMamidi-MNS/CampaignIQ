@@ -1,8 +1,8 @@
 {
  "case_id": "case_05",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:09+00:00",
- "finished_at": "2026-12-13T08:22:03+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:41:48+00:00",
+ "finished_at": "2026-12-13T08:42:09+00:00",
  "request": {
   "case_id": "case_05",
   "campaign_id": "campaign_04",
@@ -298,10 +298,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 6135,
-   "output_tokens": 307,
-   "cache_hit": false,
-   "latency_ms": 112891,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "67b52b2e269cd33f5eb3b8d916c55cc46d24ccddae5338e74d997f4d5967dfae"
   },
   {
@@ -366,16 +366,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=c8846eac05f5ee17 chars=23947",
+   "input_summary": "prompt compose-v5 sha256=09e9f2a5a787883d chars=25924",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 7276,
-   "output_tokens": 378,
+   "input_tokens": 7725,
+   "output_tokens": 209,
    "cache_hit": false,
-   "latency_ms": 1781,
-   "prompt_sha256": "c8846eac05f5ee17a478291eddd2c4a5d92036f6e05bf23cde11b80b93d328b9"
+   "latency_ms": 20764,
+   "prompt_sha256": "09e9f2a5a787883dec0d5032f8718ebb8abcb983820dbf0186d36d55a2a52066"
   },
   {
    "type": "validator",
@@ -779,7 +779,7 @@
     "detail": "Gift claim rejection rate was 6 of 32 over 3 days (ad_23, West Midlands)."
    }
   ],
-  "rationale": "Ad_21 in West Midlands achieved 41.51 outcomes per $100 of observed ad spend with an 8.70% rejection rate, and ad_23 in Greater London achieved 28.57 outcomes per $100 of observed ad spend with a 4.35% rejection rate, making them the selected placements under the scope caps. Total allocated spend is $161.0 out of $182.0, leaving $21.0 unallocated due to binding placement caps. Raising the caps or clearing pending results would release the remaining budget."
+  "rationale": "Selected ad_21 in West Midlands ($87 allocated, scope cap $87) and ad_23 in Greater London ($74 allocated, scope cap $74) based on meeting the secondary limit and efficiency. Total allocated is $161.0, leaving $21.0 unallocated due to binding scope spend caps. Unallocated funds would be released if the scope caps are raised."
  },
  "interpret_needs": {
   "creative_inspection": [],

@@ -1,8 +1,8 @@
 {
  "case_id": "case_28",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:23:02+00:00",
- "finished_at": "2026-12-13T08:24:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:02+00:00",
+ "finished_at": "2026-12-13T08:43:03+00:00",
  "request": {
   "case_id": "case_28",
   "campaign_id": "campaign_27",
@@ -283,10 +283,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5397,
-   "output_tokens": 256,
-   "cache_hit": false,
-   "latency_ms": 1312,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "d72f12c7bedf0bf3d376be6e846a024a171dc797dfeef9a9241bcbeb704c1cff"
   },
   {
@@ -351,16 +351,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=09c1dba8074b1513 chars=21493",
+   "input_summary": "prompt compose-v5 sha256=eb9121ffb628c6d7 chars=23470",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 6576,
+   "input_tokens": 7025,
    "output_tokens": 187,
    "cache_hit": false,
-   "latency_ms": 58547,
-   "prompt_sha256": "09c1dba8074b1513f9e670212c5731663fb5440655223ef15537f81dcc2eb6e7"
+   "latency_ms": 1234,
+   "prompt_sha256": "eb9121ffb628c6d7273566341e3c5e26059e143b70184edc7d3153b6b79907e8"
   },
   {
    "type": "validator",
@@ -698,7 +698,7 @@
     "detail": "Featured bar substitution rate for ad_130 in Northeast is pending. Expected 2026-05-19."
    }
   ],
-  "rationale": "Allocated $154.0 out of the $177.0 budget across scope_81 ($76.0) and scope_22 ($78.0), funding ad_127 in the Northeast and ad_128 in the Midwest as they met the secondary substitution rate limit of <= 9%. Remaining funds of $23.0 stay unallocated due to scope spend caps and secondary metrics missing the limit or remaining pending. Clearing pending results or raising scope caps would release additional funds."
+  "rationale": "Allocated $154.0 out of the $177.0 budget across scope_81 ($76.0) and scope_22 ($78.0), leaving $23.0 unallocated due to scope spend caps and secondary limit failures or pending reports. Ad 127 in the Northeast and Ad 128 in the Midwest were funded as they met the secondary substitution rate limit of <= 9.0%. Unallocated funds require raised scope caps or cleared pending reports to release."
  },
  "interpret_needs": {
   "creative_inspection": [],

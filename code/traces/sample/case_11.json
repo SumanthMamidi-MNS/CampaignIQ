@@ -1,8 +1,8 @@
 {
  "case_id": "case_11",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:28+00:00",
- "finished_at": "2026-12-13T08:22:03+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:09+00:00",
+ "finished_at": "2026-12-13T08:42:11+00:00",
  "request": {
   "case_id": "case_11",
   "campaign_id": "campaign_10",
@@ -242,10 +242,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4486,
-   "output_tokens": 293,
-   "cache_hit": false,
-   "latency_ms": 93500,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "6863d38c37c2789a77f90fd1653890830d456e3c26a7e8047077d7b5686df790"
   },
   {
@@ -310,16 +310,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=05ea539e29779afb chars=18573",
+   "input_summary": "prompt compose-v5 sha256=d99b5d9b74e1bad1 chars=20550",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5281,
-   "output_tokens": 197,
+   "input_tokens": 5730,
+   "output_tokens": 211,
    "cache_hit": false,
-   "latency_ms": 1328,
-   "prompt_sha256": "05ea539e29779afbf1a908ae3997f93fc75b2befb03215989753123ac549ad01"
+   "latency_ms": 1750,
+   "prompt_sha256": "d99b5d9b74e1bad199f80e7796d7844b09298375af390655ead44be2355df59b"
   },
   {
    "type": "validator",
@@ -657,7 +657,7 @@
     "detail": "Ai factory guide delivery success rate was 10 of 11 over 3 days (ad_49, West Coast)."
    }
   ],
-  "rationale": "Ad_47 in the Northeast and ad_48 in the West Coast were funded to their respective scope caps of $78.0 and $66.0, totaling $144.0 allocated with $56.0 unallocated due to scope limits and pending secondary metrics. The Northeast volume leader ad_47 achieved a delivery success rate of 93.75%, resulting in a 1.75 percentage-point cushion above the 92% limit. Raising the scope caps or clearing pending results would release the remaining budget."
+  "rationale": "Allocated $144.0 out of the $200.0 budget across qualifying placements ad_47 in Northeast ($78.0) and ad_48 in West Coast ($66.0) with strong cost evidence and met secondary limits. The remaining $56.0 stays unallocated due to scope caps. Unallocated funds would be released by raising scope caps or when pending results clear."
  },
  "interpret_needs": {
   "creative_inspection": [],

@@ -1,8 +1,8 @@
 {
  "case_id": "case_19",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:22:02+00:00",
- "finished_at": "2026-12-13T08:23:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:11+00:00",
+ "finished_at": "2026-12-13T08:43:02+00:00",
  "request": {
   "case_id": "case_19",
   "campaign_id": "campaign_18",
@@ -282,10 +282,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5298,
-   "output_tokens": 317,
-   "cache_hit": false,
-   "latency_ms": 1281,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "bd87eb6d0edcea1779609135f6164ee24a3507b158c92a70d609df1b337d9a2a"
   },
   {
@@ -380,16 +380,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=6d0b62dc98b0bd3d chars=28201",
+   "input_summary": "prompt compose-v5 sha256=adf33dbb22f6af98 chars=30178",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 8813,
-   "output_tokens": 166,
+   "input_tokens": 9262,
+   "output_tokens": 216,
    "cache_hit": false,
-   "latency_ms": 58515,
-   "prompt_sha256": "6d0b62dc98b0bd3d8a354062631470be764b1f3ade35d01bc16c728ab57ece09"
+   "latency_ms": 51203,
+   "prompt_sha256": "adf33dbb22f6af9855a6facb9f6bf69b99cc1815e998226230997f354ccf4f70"
   },
   {
    "type": "validator",
@@ -730,7 +730,7 @@
     "detail": "Substitution rate for ad_84 in Atlanta is pending. Expected 2026-07-08."
    }
   ],
-  "rationale": "Chicago placement ad_81, ad_82, ad_83, and ad_84 are excluded because Chicago is out of delivery slots. In Atlanta, ad_82 is funded $81 up to the scope spend room, achieving 20 outcomes. Atlanta candidate ad_84 has a cheaper fulfilled basket but a pending substitution review, so it cannot be committed today and would be worth revisiting if its rate cleared."
+  "rationale": "Committed $81.0 to ad_82 in scope_74 (Atlanta) under the $182.0 budget and scope cap, while Chicago placement scope_28 is excluded due to lack of delivery slots. Ad_84 in Atlanta has a cheaper fulfilled basket but cannot be funded today because its substitution rate is pending. If ad_84 clears the <= 7% substitution rate limit once its result clears, it would be worth revisiting for funding."
  },
  "interpret_needs": {
   "creative_inspection": [

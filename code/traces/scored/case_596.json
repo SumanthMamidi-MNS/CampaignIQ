@@ -1,0 +1,551 @@
+{
+ "case_id": "case_596",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:41:31+00:00",
+ "finished_at": "2026-12-13T08:41:45+00:00",
+ "request": {
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+  "as_of": "2026-03-27",
+  "decision_deadline": "2026-03-30",
+  "budget_usd": 160.0,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_596"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "4 items",
+   "source_ids": [
+    "ad_41",
+    "scope_162",
+    "delivery_577",
+    "outcome-report_1210",
+    "secondary-report_668",
+    "ad_156",
+    "delivery_578",
+    "outcome-report_1212",
+    "secondary-report_669",
+    "ad_42",
+    "scope_163",
+    "delivery_580",
+    "outcome-report_1216",
+    "secondary-report_671",
+    "scope_164",
+    "delivery_579",
+    "outcome-report_1214",
+    "secondary-report_670"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_596",
+    "ad_41",
+    "scope_162",
+    "delivery_577",
+    "outcome-report_1210",
+    "secondary-report_668",
+    "ad_156",
+    "delivery_578",
+    "delivery_579",
+    "outcome-report_1212",
+    "outcome-report_1214",
+    "secondary-report_669",
+    "secondary-report_670",
+    "scope_164"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_162"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "scope_162",
+    "scope_163",
+    "scope_164"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_41\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_41"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_42\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_42"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_156\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_156"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=c635a485e25ec2e4 chars=12509",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
+   "prompt_sha256": "c635a485e25ec2e48e45d32a6c9c856e0fc0817c345c1010accb8c4506c35062"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_162"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_41\", \"ad_156\"], \"comparisons_to_analyze\": [\"ab-test_596\"], \"propose_test\": false, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": false, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "assignment_issue",
+   "input_summary": "non-randomized delivery in ab-test_596",
+   "output_summary": "delivery_579 was not randomly assigned (refill / audience expansion outside the original assignment roster, recorded in a different scope), so pooling it into its arm confounds the comparison; only the randomized blocks are comparable. Rer…",
+   "source_ids": [
+    "ab-test_596",
+    "delivery_579"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_41\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_41"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_156\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_156"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_41\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_156\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v5 sha256=135d4e45107cdc16 chars=25433",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 6967,
+   "output_tokens": 1084,
+   "cache_hit": false,
+   "latency_ms": 14171,
+   "prompt_sha256": "135d4e45107cdc16b2e22bfd1270705337253fe4c4923e5922a6909c43907410"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_596",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 8.7,
+     "numerator": 48,
+     "denominator": 552,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "spend_usd": 349.44,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.74,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "numerator": 48,
+     "denominator": 600,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_596",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence"
+    ],
+    "held_fixed": [
+     "offer",
+     "CTA",
+     "same media",
+     "original body copy",
+     "same market",
+     "channel",
+     "delivery dates"
+    ],
+    "finding": "Randomized blocks only: arm_01 (ad_41, California) cost $7.28 per outcome (80 outcomes on $582.48); eligible fold8 return rate 8.70% (48/552), which meets the <= 10% limit. arm_02 (ad_156, California) cost $8.74 per outcome (40 outcomes on $349.44); eligible fold8 return rate 8% (48/600), which meets the <= 10% limit. delivery_579 (scope scope_164) is excluded because it was not randomly assigned: refill batch, the record says: The refill block used the legacy CRM household mapping. Some already exposed households received an additional device assignment, and the reconciliation cannot clear household overlap. The earlier treatment delivery contains only households that responded to the opt-in reminder. The pooled lift is therefore not credited to the tested element. On the randomized blocks alone arm_02 is not ahead of arm_01, so no lift shows; do not credit the changed element or promote it, and rerun with random assignment from the original assignment roster (no audience expansion)."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence."
+    ],
+    "held_fixed": [
+     "random assignment from the original assignment roster (no audience expansion)",
+     "audience",
+     "placement",
+     "offer",
+     "spend per arm",
+     "design controls and observed settings"
+    ],
+    "decision_rule": "Switch if primary result shows a lower cost per outcome and secondary result meets the <= 10.0% return rate limit after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_596",
+    "detail": "Budget $160, objective cost per outcome, cutoff 2026-03-27; eligible fold8 return rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_162",
+    "detail": "Eligible placement in California. Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_1210",
+    "detail": "California qualifying outcome report for ad_41: 80 outcomes."
+   },
+   {
+    "source_id": "secondary-report_668",
+    "detail": "Eligible fold8 return rate was 48 of 552 over 7 days (ad_41, California)."
+   },
+   {
+    "source_id": "delivery_577",
+    "detail": "ad_41 ran in California on 2026-03-06. $582.48 spent, 42,497 impressions, 1,642 clicks."
+   },
+   {
+    "source_id": "outcome-report_1212",
+    "detail": "California qualifying outcome report for ad_156: 40 outcomes."
+   },
+   {
+    "source_id": "secondary-report_669",
+    "detail": "Eligible fold8 return rate was 48 of 600 over 7 days (ad_156, California)."
+   },
+   {
+    "source_id": "outcome-report_1214",
+    "detail": "California qualifying outcome report for ad_156: 128 outcomes."
+   },
+   {
+    "source_id": "secondary-report_670",
+    "detail": "Eligible fold8 return rate was 32 of 336 over 7 days (ad_156, California)."
+   },
+   {
+    "source_id": "ab-test_596",
+    "detail": "Completed comparison of arm_01, arm_02: The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence."
+   }
+  ],
+  "rationale": "Ad_41 earned the California booking ($160.0 allocated, limited by scope room) because the randomized blocks alone show arm_02 is not ahead and delivery_579 was excluded due to non-randomized assignment. No gain can be carried forward as the pooled lift is confounded. The plan allocates $160.0 to scope_162 with $0.0 unallocated."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_41",
+   "ad_156"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_596"
+  ],
+  "propose_test": false,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": false,
+  "new_creative_brief": false
+ },
+ "assignment_issue": [
+  {
+   "summary": "delivery_579 was not randomly assigned (refill / audience expansion outside the original assignment roster, recorded in a different scope), so pooling it into its arm confounds the comparison; only the randomized blocks are comparable.",
+   "main_scope": "scope_162",
+   "excluded_delivery_ids": [
+    "delivery_579"
+   ],
+   "compare": "use each arm's randomized_only metrics; do not credit the changed element from the pooled lift"
+  }
+ ],
+ "required_outputs_missing": []
+}

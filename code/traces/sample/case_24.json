@@ -1,8 +1,8 @@
 {
  "case_id": "case_24",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:22:04+00:00",
- "finished_at": "2026-12-13T08:24:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:11+00:00",
+ "finished_at": "2026-12-13T08:43:02+00:00",
  "request": {
   "case_id": "case_24",
   "campaign_id": "campaign_23",
@@ -283,10 +283,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5453,
-   "output_tokens": 323,
-   "cache_hit": false,
-   "latency_ms": 57812,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "771654158590af4f35ca6fbc3349ca6aeec1e79fb58ccfdb1b52636ae7af82a7"
   },
   {
@@ -351,16 +351,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=17c28bcf3ad7953e chars=22689",
+   "input_summary": "prompt compose-v5 sha256=9a5ca46c4dcc5c2f chars=24666",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 6847,
-   "output_tokens": 306,
+   "input_tokens": 7296,
+   "output_tokens": 276,
    "cache_hit": false,
-   "latency_ms": 60155,
-   "prompt_sha256": "17c28bcf3ad7953e0d266c88af496988856b814935be464a0e37dfa729648030"
+   "latency_ms": 50500,
+   "prompt_sha256": "9a5ca46c4dcc5c2f40e2b8a6b5799e50c65bd9300b623da36ef32494be73461e"
   },
   {
    "type": "validator",
@@ -698,7 +698,7 @@
     "detail": "Test checkout misrouting rate was 1 of 12 over 3 days (ad_112, US Pacific)."
    }
   ],
-  "rationale": "Allocated $177.0 across US Eastern ($84.0 for ad_107) and US Pacific ($93.0 for ad_108) based on confirmed secondary metrics meeting the <= 4% limit. Zero misroutes are reported for ad_107 in US Eastern (0 of 30), whereas pending states (such as ad_107 in US Pacific) block approval until data clears. Releasing unallocated funds requires raising caps or clearing pending results."
+  "rationale": "Ad_107 in US Eastern ($84 funded) shows a confirmed zero misrouting rate of 0 of 30, meeting the <= 4% limit. Ad_107 in US Pacific has a pending misrouting report (expected 2026-10-09), while ad_108 in US Pacific ($93 funded) has a confirmed 1 of 28 misrouting rate that meets the limit. Zero misrouting allows immediate approval under the limit, whereas pending metrics block limit verification until the expected date."
  },
  "interpret_needs": {
   "creative_inspection": [],

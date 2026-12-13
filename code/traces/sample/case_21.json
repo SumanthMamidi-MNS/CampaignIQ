@@ -1,8 +1,8 @@
 {
  "case_id": "case_21",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:22:03+00:00",
- "finished_at": "2026-12-13T08:24:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:11+00:00",
+ "finished_at": "2026-12-13T08:43:02+00:00",
  "request": {
   "case_id": "case_21",
   "campaign_id": "campaign_20",
@@ -242,10 +242,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 8960,
-   "output_tokens": 420,
-   "cache_hit": false,
-   "latency_ms": 59922,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "8828011c4658a8736bd6464ea7366c90974affa3e0ad9badccac5229c8718028"
   },
   {
@@ -310,16 +310,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=c4721df4c4d48c59 chars=17430",
+   "input_summary": "prompt compose-v5 sha256=402d2bd55e5e29bf chars=19407",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5074,
-   "output_tokens": 253,
+   "input_tokens": 5523,
+   "output_tokens": 224,
    "cache_hit": false,
-   "latency_ms": 59250,
-   "prompt_sha256": "c4721df4c4d48c59a759200eee2b8d9d71ab5c935d6e9e43f9e26f46e5234334"
+   "latency_ms": 50875,
+   "prompt_sha256": "402d2bd55e5e29bf36d6a2237845361c04fffbc52736493884ab7619ea558e4f"
   },
   {
    "type": "validator",
@@ -655,7 +655,7 @@
     "detail": "Air monarch return rate was 4 of 22 over 7 days (ad_96, California)."
    }
   ],
-  "rationale": "Ad_92 is funded in California with $99.0 funded and ad_94 is funded in New York with $55.0 funded, totaling $154.0 allocated with $0.0 unallocated. In California, ad_92 achieved an air monarch return rate of 5.88%, leaving a percentage-point cushion of 4.12pp relative to the 10.0% secondary limit. In New York, ad_94 achieved a return rate of 5.56%, leaving a percentage-point cushion of 4.44pp relative to the limit."
+  "rationale": "Fund ad_92 in California ($99.0 funded) and ad_94 in New York ($55.0 funded) to fully allocate the $154.0 budget while meeting the <= 10.0% return rate limit. Ad_92 in California achieves a 4.12 percentage-point cushion, and ad_94 in New York achieves a 4.44 percentage-point cushion. Unallocated funds remain at $0.0."
  },
  "interpret_needs": {
   "creative_inspection": [],

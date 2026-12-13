@@ -1,8 +1,8 @@
 {
  "case_id": "case_29",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:23:04+00:00",
- "finished_at": "2026-12-13T08:24:05+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:02+00:00",
+ "finished_at": "2026-12-13T08:43:03+00:00",
  "request": {
   "case_id": "case_29",
   "campaign_id": "campaign_28",
@@ -241,10 +241,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4535,
-   "output_tokens": 324,
-   "cache_hit": false,
-   "latency_ms": 58437,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "a9e4dd36d654ae3c7b3fa0f771e726126a427f50797baab117102063a9145484"
   },
   {
@@ -293,16 +293,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=3ba8bc10d2168525 chars=17329",
+   "input_summary": "prompt compose-v5 sha256=7a92e12c765c5001 chars=19306",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4952,
-   "output_tokens": 799,
+   "input_tokens": 5401,
+   "output_tokens": 200,
    "cache_hit": false,
-   "latency_ms": 2468,
-   "prompt_sha256": "3ba8bc10d2168525460cf6bda6af695f7120eb58c076503ef9a5a8bb9e30d4d8"
+   "latency_ms": 1296,
+   "prompt_sha256": "7a92e12c765c5001350e1578500d02fa77b50f6fae5d449430878928d4cd47a0"
   },
   {
    "type": "validator",
@@ -578,7 +578,7 @@
    },
    {
     "source_id": "secondary-report_537",
-    "detail": "Sandbox publish verification rate was 8 of 9 over 3D (ad_131, New York)."
+    "detail": "Sandbox publish verification rate was 8 of 9 over 3 days (ad_131, New York)."
    },
    {
     "source_id": "outcome-report_956",
@@ -586,7 +586,7 @@
    },
    {
     "source_id": "secondary-report_534",
-    "detail": "Sandbox publish verification rate was 15 of 16 over 3D (ad_132, New York)."
+    "detail": "Sandbox publish verification rate was 15 of 16 over 3 days (ad_132, New York)."
    },
    {
     "source_id": "outcome-report_958",
@@ -602,7 +602,7 @@
    },
    {
     "source_id": "secondary-report_533",
-    "detail": "Sandbox publish verification rate was 16 of 20 over 3D (ad_134, New York)."
+    "detail": "Sandbox publish verification rate was 16 of 20 over 3 days (ad_134, New York)."
    },
    {
     "source_id": "outcome-report_942",
@@ -618,7 +618,7 @@
    },
    {
     "source_id": "secondary-report_524",
-    "detail": "Sandbox publish verification rate was 17 of 21 over 3D (ad_133, Texas)."
+    "detail": "Sandbox publish verification rate was 17 of 21 over 3 days (ad_133, Texas)."
    },
    {
     "source_id": "outcome-report_944",
@@ -626,10 +626,10 @@
    },
    {
     "source_id": "secondary-report_528",
-    "detail": "Sandbox publish verification rate was 7 of 8 over 3D (ad_134, Texas)."
+    "detail": "Sandbox publish verification rate was 7 of 8 over 3 days (ad_134, Texas)."
    }
   ],
-  "rationale": "Ad 132 in scope_55 (Texas) was funded for $96.00 based on its confirmed secondary rate meeting the limit and scope caps. An overseas signup report cannot justify the Texas sandbox buy because allocation is bound by specific regional placement scopes (scope_55 for Texas with a cap of $96.00). The remaining budget of $49.00 stays unallocated due to scope cap limits and pending secondary metrics."
+  "rationale": "Ad_132 in Texas meets the secondary limit of >= 90% with a 93.75% rate and takes the $96 scope cap. The New York placement has a cap of $0, so overseas or out-of-scope reports cannot fund the Texas sandbox buy. Unallocated funds of $49 remain due to the Texas scope cap limit."
  },
  "interpret_needs": {
   "creative_inspection": [],

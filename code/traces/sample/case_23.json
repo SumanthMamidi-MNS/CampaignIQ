@@ -1,8 +1,8 @@
 {
  "case_id": "case_23",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:22:03+00:00",
- "finished_at": "2026-12-13T08:24:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:42:11+00:00",
+ "finished_at": "2026-12-13T08:43:01+00:00",
  "request": {
   "case_id": "case_23",
   "campaign_id": "campaign_22",
@@ -256,10 +256,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5076,
-   "output_tokens": 302,
-   "cache_hit": false,
-   "latency_ms": 59092,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "829c217d4cc9084cbd0ad3ce2c84e50077ce769c5f00492e74979ddbefa8dba7"
   },
   {
@@ -308,16 +308,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=a8f240d35ee3f9ab chars=20536",
+   "input_summary": "prompt compose-v5 sha256=c874d976587bc09d chars=22513",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5984,
-   "output_tokens": 404,
+   "input_tokens": 6433,
+   "output_tokens": 258,
    "cache_hit": false,
-   "latency_ms": 59766,
-   "prompt_sha256": "a8f240d35ee3f9ab1b14edddf428a1fa11ac954cc378592a14838763949f6003"
+   "latency_ms": 50140,
+   "prompt_sha256": "c874d976587bc09d5a6aeb59dc705eaffdb5145951e96605fd51679b79af799c"
   },
   {
    "type": "validator",
@@ -710,7 +710,7 @@
     "detail": "Paid pickup cancellation rate for ad_106 in Los Angeles is pending. Expected 2026-07-20."
    }
   ],
-  "rationale": "Ad_102 was the apparent winner on fulfilled volume in Orange County with 25 outcomes, but it missed the secondary limit with a paid pickup cancellation rate of 19.35% (6 cancellations out of 31 total orders). Ad_103 is the qualifying ad to buy, achieving 21 outcomes with a paid pickup cancellation rate of 4.55% (1 cancellation out of 22 total orders), which meets the <= 9.0% limit. Out of the $137.0 budget, $77.0 is allocated to ad_103 in Orange County up to the scope cap, leaving $60.0 unallocated due to placement caps."
+  "rationale": "Ad_102 had the highest fulfilled volume in Orange County with 25 outcomes, but its paid pickup cancellation rate was 19.35% (6 of 31), missing the 9.0% limit. Ad_103 is the qualifying ad to buy, with a cancellation rate of 4.55% (1 of 22) and 21 outcomes. $77.0 is allocated to ad_103 under scope_59 (limited by scope room), leaving $60.0 unallocated due to spend caps. Raising the Orange County cap or clearing pending results would release the remaining funds."
  },
  "interpret_needs": {
   "creative_inspection": [],

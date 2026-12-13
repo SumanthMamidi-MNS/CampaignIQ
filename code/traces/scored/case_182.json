@@ -1,0 +1,540 @@
+{
+ "case_id": "case_182",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:08:07+00:00",
+ "finished_at": "2026-12-13T08:08:11+00:00",
+ "request": {
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "question": "Ramp wants more qualified demo attendees from finance teams. Design a comparison that tests whether a concrete cost-ownership example makes the offer clearer. Use the mature evidence to fund the approved rollout placements in Northeast and West Coast up to their applicable caps. Assess a separate test slot in Northeast using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm plus a one-time $12 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": 196.0,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_182"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_54",
+    "scope_307",
+    "delivery_780",
+    "outcome-report_1559",
+    "secondary-report_849",
+    "ad_55",
+    "delivery_782",
+    "outcome-report_1563",
+    "secondary-report_851",
+    "scope_308",
+    "delivery_781",
+    "outcome-report_1561",
+    "secondary-report_850"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "scope_307",
+    "ad_54",
+    "ad-limit_40",
+    "ad-limit_39"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "2 funded, unallocated 63.0",
+   "source_ids": [
+    "scope_307",
+    "scope_308"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_307",
+    "scope_308"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_54\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_54"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_55\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_55"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=fac944d7c7dfde38 chars=11610",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 3304,
+   "output_tokens": 448,
+   "cache_hit": false,
+   "latency_ms": 2078,
+   "prompt_sha256": "fac944d7c7dfde3875580cdaa5f61d9a6bd6ae755f020192482e814dbc14fd8e"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "2 funded, unallocated 63.0",
+   "source_ids": [
+    "scope_307",
+    "scope_308"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_54\", \"ad_55\"], \"comparisons_to_analyze\": [], \"propose_test\": true, \"new_creative_brief\": true}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": true}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": false, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_54\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_54"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_55\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_55"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_54\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_55\"}",
+   "output_summary": "0 items",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test_cost",
+   "input_summary": "{\"per_arm_usd\": 24.0, \"fees_usd\": 12.0, \"arms\": 2, \"start_date\": \"2026-01-13\", \"sample_per_arm\": null, \"available_per_arm\": null, \"daily_per_arm\": null, \"delivery_days\": null, \"review_days\": null, \"r…",
+   "output_summary": "{\"estimated_cost_usd\": 60.0, \"available_for_test_usd\": 63.0, \"fits_budget\": true, \"shortfall_usd\": 0.0, \"room_after_test_usd\": 3.0, \"arms\": 2, \"per_arm_cost_usd\": 24.0, \"per_arm_available_usd\": 31.5, \"per_arm_affordable_usd\": 25.5, \"per_ar…",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=b9342b59c59071bc chars=15710",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4420,
+   "output_tokens": 452,
+   "cache_hit": false,
+   "latency_ms": 1703,
+   "prompt_sha256": "b9342b59c59071bc71935c293b07d9e78135f3f11b4a366120ca63d082770c61"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_182",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "allocation_usd": 60.0
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_308"
+    },
+    "allocation_usd": 73.0
+   }
+  ],
+  "unallocated": 63.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 25,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.08,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.31,
+     "numerator": 9,
+     "denominator": 52,
+     "status": "confirmed",
+     "limit": 20.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 23.33,
+     "numerator": 14,
+     "denominator": 60,
+     "status": "confirmed",
+     "limit": 20.0,
+     "operator": "<=",
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_308"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 18.0,
+     "numerator": 9,
+     "denominator": 50,
+     "status": "confirmed",
+     "limit": 20.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "headline or copy",
+    "reference": "Clearer ownership. See spend by team, project or key where available. $884K spent this week",
+    "proposed_change": "Incorporate a concrete cost-ownership example highlighting specific spend figures from image text",
+    "reason": "The image for ad_54 includes explicit cost figures and ownership breakdowns that can clarify the offer for finance teams.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Cost-Ownership Example",
+     "Standard Messaging"
+    ],
+    "varied": [
+     "inclusion of a concrete cost-ownership example in the ad creative"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "spend"
+    ],
+    "estimated_cost_usd": 60.0,
+    "available_for_test_usd": 63.0,
+    "fits_budget": true,
+    "decision_rule": "Switch if cost per outcome is lower and qualified demo no show rate is <= 20.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_182",
+    "detail": "Budget $196, objective cost per outcome, cutoff 2026-01-13; qualified demo no show rate must be <= 20%."
+   },
+   {
+    "source_id": "scope_307",
+    "detail": "Eligible placement in Northeast. Spend cap $98."
+   },
+   {
+    "source_id": "scope_308",
+    "detail": "Eligible placement in West Coast. Spend cap $73."
+   },
+   {
+    "source_id": "outcome-report_1559",
+    "detail": "Northeast qualifying outcome report for ad_54: 25 outcomes."
+   },
+   {
+    "source_id": "secondary-report_849",
+    "detail": "Qualified demo no show rate was 9 of 52 over 5 days (ad_54, Northeast)."
+   },
+   {
+    "source_id": "delivery_780",
+    "detail": "ad_54 ran in Northeast on 2026-01-02. $102 spent, 7,730 impressions, 218 clicks."
+   },
+   {
+    "source_id": "outcome-report_1561",
+    "detail": "West Coast qualifying outcome report for ad_55: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_850",
+    "detail": "Qualified demo no show rate was 9 of 50 over 5 days (ad_55, West Coast)."
+   },
+   {
+    "source_id": "delivery_781",
+    "detail": "ad_55 ran in West Coast on 2026-01-02. $102 spent, 8,140 impressions, 257 clicks."
+   },
+   {
+    "source_id": "outcome-report_1563",
+    "detail": "Northeast qualifying outcome report for ad_55: 32 outcomes."
+   },
+   {
+    "source_id": "secondary-report_851",
+    "detail": "Qualified demo no show rate was 14 of 60 over 5 days (ad_55, Northeast)."
+   },
+   {
+    "source_id": "ad-limit_40",
+    "detail": "ad_54 in Northeast is capped at $60."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Ramp creative: Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind "
+   }
+  ],
+  "rationale": "Funded approved rollout placements in Northeast and West Coast up to their applicable caps, allocating $60.0 for ad_54 in scope_307 and $73.0 for ad_55 in scope_308, leaving $63.0 unallocated. The estimated test cost of $60.0 fits within the available $63.0 room after rollout, and $196.0 total budget. The remaining $3.0 stays unallocated."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_54",
+   "ad_55"
+  ],
+  "comparisons_to_analyze": [],
+  "propose_test": true,
+  "new_creative_brief": true
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": true
+ },
+ "required_outputs_missing": []
+}

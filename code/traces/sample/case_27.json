@@ -1,8 +1,8 @@
 {
  "case_id": "case_27",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:23:02+00:00",
- "finished_at": "2026-12-13T08:24:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:02+00:00",
+ "finished_at": "2026-12-13T08:43:03+00:00",
  "request": {
   "case_id": "case_27",
   "campaign_id": "campaign_26",
@@ -273,10 +273,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4982,
-   "output_tokens": 296,
-   "cache_hit": false,
-   "latency_ms": 1312,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "a0092fcc2565be2d785d7a4511952e644fa2ca60e6e8a3791c733717787660f8"
   },
   {
@@ -385,16 +385,29 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=8deb4bd70c81b38f chars=26138",
+   "input_summary": "prompt compose-v5 sha256=45861c2e93255b94 chars=28115",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 8216,
-   "output_tokens": 317,
+   "input_tokens": 8665,
+   "output_tokens": 281,
    "cache_hit": false,
-   "latency_ms": 58562,
-   "prompt_sha256": "8deb4bd70c81b38fcd780851450f60143829d5bec338b7b60231a768f7b4833a"
+   "latency_ms": 1342,
+   "prompt_sha256": "45861c2e93255b94a6c2a311e90831c389d97b45e6000616d57032c80c2129f4"
+  },
+  {
+   "type": "validator",
+   "name": "compose_sanitize",
+   "input_summary": "",
+   "output_summary": "[{\"field\": \"rationale\", \"item\": \"Selected ad_123 in Massachusetts ($86 funded) with 14 outcomes and a 6.67% retur\", \"reason\": \"sentence with numbers not in the evidence pack removed: ['494', '578', '12.50']\"}]",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
   },
   {
    "type": "validator",
@@ -732,7 +745,7 @@
     "detail": "Coastal collection return rate was 4 of 23 over 3 days (ad_126, New York)."
    }
   ],
-  "rationale": "Ad 124 in New York and Ad 123 in Massachusetts were funded because they met the return rate limit of <= 7.0% while maximizing net value under scope spend caps of $84.0 and $86.0 respectively, leaving $27.0 unallocated out of the $197.0 budget. At the $42.0 unit value, ad_124 in New York (16 outcomes, 5.88% return rate) achieved a net value of $620.0, and reversing one credited order reduces net contribution by $42.0. Ad 123 in Massachusetts (14 outcomes, 6.67% return rate) achieved a net value of $536.0, and reversing one credited order reduces net contribution by $42.0. Pending return reports clearing or raised placement caps would be required to allocate the remaining funds."
+  "rationale": "Selected ad_123 in Massachusetts ($86 funded) with 14 outcomes and a 6.67% return rate (1 of 15), yielding a net contribution of $536. Selected ad_124 in New York ($84 funded) with 16 outcomes and a 5.88% return rate (1 of 17), yielding a net contribution of $620. Unallocated funds of $27 remain due to placement cap limits."
  },
  "interpret_needs": {
   "creative_inspection": [

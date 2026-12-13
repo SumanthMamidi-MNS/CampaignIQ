@@ -1,8 +1,8 @@
 {
  "case_id": "case_03",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:20:08+00:00",
- "finished_at": "2026-12-13T08:20:28+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:41:48+00:00",
+ "finished_at": "2026-12-13T08:42:09+00:00",
  "request": {
   "case_id": "case_03",
   "campaign_id": "campaign_02",
@@ -256,10 +256,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 4992,
-   "output_tokens": 318,
-   "cache_hit": false,
-   "latency_ms": 18093,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 30,
    "prompt_sha256": "9c5caa27fb36899fb5695a41a14c1a83b3beb33d04b73735672df288d8884e9c"
   },
   {
@@ -433,16 +433,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=ded857c949e90c0e chars=22364",
+   "input_summary": "prompt compose-v5 sha256=7abbbf849cd19bac chars=24341",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 6363,
-   "output_tokens": 220,
+   "input_tokens": 6812,
+   "output_tokens": 223,
    "cache_hit": false,
-   "latency_ms": 1391,
-   "prompt_sha256": "ded857c949e90c0eafc46958425eb2ef72e6a3efe83ce82eacd6154963774f7f"
+   "latency_ms": 21187,
+   "prompt_sha256": "7abbbf849cd19bac5590f0b2d26cee93becabd54994eca3c4ce9a1ca96d92f43"
   },
   {
    "type": "validator",
@@ -835,7 +835,7 @@
     "detail": "Late gift fulfillment rate for ad_11 in Twin Cities is pending. Expected 2026-12-12."
    }
   ],
-  "rationale": "Booked the Chicago holiday slot with ad_06 for $73.00, achieving 15 confirmed outcomes while maintaining a late gift fulfillment rate of 4.17% (1 of 24), which meets the <= 6.0% limit and tolerates a maximum count threshold of 1 late order under the limit. Twin Cities has a spend cap of $0.00 ($112.00 remaining unallocated due to scope caps)."
+  "rationale": "Ad_06 in Chicago is booked for $73.00, achieving 15 outcomes with a late gift fulfillment rate of 4.17% (1 of 24), which tolerates up to 1 late order under the 6% secondary limit. Twin Cities has a $0.00 spend cap, so no budget was allocated there while $112.00 remains unallocated. Raising the scope cap or clearing pending reports would release unallocated funds."
  },
  "interpret_needs": {
   "creative_inspection": [

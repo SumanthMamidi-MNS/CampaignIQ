@@ -1,8 +1,8 @@
 {
  "case_id": "case_26",
- "run_id": "run-20261213T082008Z",
- "started_at": "2026-12-13T08:23:02+00:00",
- "finished_at": "2026-12-13T08:24:02+00:00",
+ "run_id": "run-20261213T084148Z",
+ "started_at": "2026-12-13T08:43:01+00:00",
+ "finished_at": "2026-12-13T08:43:03+00:00",
  "request": {
   "case_id": "case_26",
   "campaign_id": "campaign_25",
@@ -288,10 +288,10 @@
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 5606,
-   "output_tokens": 288,
-   "cache_hit": false,
-   "latency_ms": 1437,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_hit": true,
+   "latency_ms": 0,
    "prompt_sha256": "df6b7e06ade828f65ece30e5987bc6c472ba06876014de9bea7d303e583f83c4"
   },
   {
@@ -357,16 +357,16 @@
   {
    "type": "llm",
    "name": "compose",
-   "input_summary": "prompt compose-v3 sha256=d64a3de65e83b268 chars=23960",
+   "input_summary": "prompt compose-v5 sha256=ad09efeeb79d0af5 chars=25937",
    "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
    "source_ids": [],
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
-   "input_tokens": 7330,
-   "output_tokens": 169,
+   "input_tokens": 7779,
+   "output_tokens": 147,
    "cache_hit": false,
-   "latency_ms": 58155,
-   "prompt_sha256": "d64a3de65e83b2687c96c790816a8223ad47381476454be0df44d01ff1c6e7f5"
+   "latency_ms": 1281,
+   "prompt_sha256": "ad09efeeb79d0af5122e755b984d71c559df1089598e7028ac6875f3939be4c6"
   },
   {
    "type": "validator",
@@ -719,7 +719,7 @@
     "detail": "ad_120 in Florida is capped at $25."
    }
   ],
-  "rationale": "Allocated $162.0 total with $0.0 unallocated, funding ad_120 in Florida ($25.0) up to its ad cap, ad_120 in California ($87.0) to fill the best California slot, and ad_117 in Florida ($50.0) to take the remaining balance. Raising caps or clearing pending secondary metrics would release further funds."
+  "rationale": "The allocation funds ad_120 in Florida up to its $25 ad cap, moves the remaining available budget to fill the best California slot on ad_120 with $87, and allocates the remaining Florida balance to ad_117 ($50). Unallocated funds are $0.00."
  },
  "interpret_needs": {
   "creative_inspection": [],

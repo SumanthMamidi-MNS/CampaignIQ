@@ -1,0 +1,559 @@
+{
+ "case_id": "case_536",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:12:02+00:00",
+ "finished_at": "2026-12-13T08:13:05+00:00",
+ "request": {
+  "case_id": "case_536",
+  "campaign_id": "campaign_23",
+  "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-23",
+  "decision_deadline": "2026-10-26",
+  "budget_usd": 140.0,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_536"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_204",
+    "scope_1333",
+    "delivery_2310",
+    "outcome-report_5245",
+    "secondary-report_2327",
+    "ad_205",
+    "delivery_2309",
+    "outcome-report_5244",
+    "secondary-report_2326",
+    "ad_178",
+    "scope_1334",
+    "delivery_2311",
+    "outcome-report_4855",
+    "secondary-report_2328"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1333",
+    "ad_204",
+    "ad-limit_850",
+    "ad-limit_847",
+    "ad_205",
+    "ad-limit_849",
+    "ad-limit_845"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_536",
+    "ad_204",
+    "scope_1333",
+    "delivery_2310",
+    "outcome-report_5245",
+    "secondary-report_2327",
+    "ad_205",
+    "delivery_2309",
+    "outcome-report_5244",
+    "secondary-report_2326"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1333"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1333",
+    "scope_1334"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_178\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_178"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_204\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_204"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_205\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_205"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_205",
+    "delivery_2309",
+    "scope_1333",
+    "video-segment_588",
+    "video-segment_589",
+    "video-segment_590",
+    "ad_204",
+    "delivery_2310",
+    "video-segment_585",
+    "video-segment_586",
+    "video-segment_587"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=643a3f07bca6d221 chars=14811",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 4203,
+   "output_tokens": 347,
+   "cache_hit": false,
+   "latency_ms": 1609,
+   "prompt_sha256": "643a3f07bca6d221f1d633212bc9514d12e77000005a6561ce46da575fb61f3c"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{}",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1333"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_204\", \"ad_205\"], \"comparisons_to_analyze\": [\"ab-test_536\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_204\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_204"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_205\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_205"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_204\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_204",
+    "delivery_2310",
+    "scope_1333",
+    "video-segment_585",
+    "video-segment_586",
+    "video-segment_587"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_205\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_205",
+    "delivery_2309",
+    "scope_1333",
+    "video-segment_588",
+    "video-segment_589",
+    "video-segment_590"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=6d6974b1e8294259 chars=23978",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 7358,
+   "output_tokens": 990,
+   "cache_hit": false,
+   "latency_ms": 61422,
+   "prompt_sha256": "6d6974b1e8294259c0c483c25ca8ca7addd0b118faa27509053fc567d63083b2"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": null,
+  "allowed_ads_reason": null,
+  "allowed_ads_source_id": null,
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {},
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_536",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_204",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 34,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.65,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 275,
+     "status": "confirmed",
+     "limit": 2.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 46,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.87,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 220,
+     "status": "confirmed",
+     "limit": 2.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_205",
+    "element": "Mobile screen showing different payment options available via Stripe",
+    "reference": "00:21-00:25",
+    "proposed_change": "Keep the winning video cut and mobile screen segment for the live deployment.",
+    "reason": "This section drove strong engagement during the approved test run.",
+    "source_id": "ad_205"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_536",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation (full cut)"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_204, US Eastern) cost $10.65 per outcome (34 outcomes on $362.20); live mode misrouting rate 0% (0/275), which meets the <= 2% limit. arm_02 (ad_205, US Eastern) cost $7.87 per outcome (46 outcomes on $362.20); live mode misrouting rate 0% (0/220), which meets the <= 2% limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_205 Base Cut",
+     "ad_205 Variant Cut"
+    ],
+    "varied": [
+     "presentation (opening 4 seconds shown vs a later 4-second cut)"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if cost_per_outcome decreases below $7.87 and live_mode_misrouting_rate remains <= 2.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_536",
+    "detail": "Budget $140, objective cost per outcome, cutoff 2026-10-23; live mode misrouting rate must be <= 2%."
+   },
+   {
+    "source_id": "scope_1333",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_5244",
+    "detail": "US Eastern qualifying outcome report for ad_205: 46 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2326",
+    "detail": "Live mode misrouting rate was 0 of 220 over 3 days (ad_205, US Eastern)."
+   },
+   {
+    "source_id": "delivery_2309",
+    "detail": "ad_205 ran in US Eastern on 2026-10-09. $362.20 spent, 28,350 impressions, 525 clicks."
+   },
+   {
+    "source_id": "outcome-report_5245",
+    "detail": "US Eastern qualifying outcome report for ad_204: 34 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2327",
+    "detail": "Live mode misrouting rate was 0 of 275 over 3 days (ad_204, US Eastern)."
+   },
+   {
+    "source_id": "ad-limit_849",
+    "detail": "ad_205 in US Eastern is capped at $140."
+   },
+   {
+    "source_id": "ad-limit_850",
+    "detail": "ad_204 in US Eastern is capped at $140."
+   },
+   {
+    "source_id": "ab-test_536",
+    "detail": "Completed comparison of arm_01, arm_02: presentation (full cut)."
+   },
+   {
+    "source_id": "ad_205",
+    "detail": "Stripe creative: Use the assigned Stripe Payment Link to complete a test-mode checkout."
+   }
+  ],
+  "rationale": "Ad_205 is selected for the US Eastern Payment Link placement because it achieved a lower cost per outcome ($7.87) than ad_204 ($10.65) while meeting the secondary misrouting limit. The $140.00 budget is fully allocated to ad_205/scope_1333 based on the ad cap. Releasing additional funds requires raising the ad cap."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_204",
+   "ad_205"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_536"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}

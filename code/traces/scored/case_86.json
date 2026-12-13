@@ -1,0 +1,565 @@
+{
+ "case_id": "case_86",
+ "run_id": "run-20261212T164227Z",
+ "started_at": "2026-12-13T08:05:06+00:00",
+ "finished_at": "2026-12-13T08:07:11+00:00",
+ "request": {
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": 160.0,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10.0
+ },
+ "steps": [
+  {
+   "type": "tool",
+   "name": "get_request",
+   "input_summary": "{}",
+   "output_summary": "case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event",
+   "source_ids": [
+    "case_86"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_scope_performance",
+   "input_summary": "{}",
+   "output_summary": "3 items",
+   "source_ids": [
+    "ad_208",
+    "scope_1106",
+    "delivery_1995",
+    "outcome-report_5250",
+    "secondary-report_2059",
+    "ad_209",
+    "delivery_1996",
+    "outcome-report_5251",
+    "secondary-report_2060",
+    "ad_130",
+    "scope_1107",
+    "delivery_1997",
+    "outcome-report_4196",
+    "secondary-report_2061"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1106",
+    "ad_208",
+    "ad-limit_867",
+    "ad-limit_863",
+    "ad_209",
+    "ad-limit_868",
+    "ad-limit_865"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_tests",
+   "input_summary": "{}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ab-test_86",
+    "ad_209",
+    "scope_1106",
+    "delivery_1996",
+    "outcome-report_5251",
+    "secondary-report_2060",
+    "ad_208",
+    "delivery_1995",
+    "outcome-report_5250",
+    "secondary-report_2059"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "optimizer",
+   "name": "default_plan",
+   "input_summary": "",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1106"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_brief",
+   "input_summary": "{}",
+   "output_summary": "campaign_id, text",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "list_case_scopes",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "scope_1106",
+    "scope_1107"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_130\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_130"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_208\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_208"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_209\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_209"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{}",
+   "output_summary": "2 items",
+   "source_ids": [
+    "ad_208",
+    "delivery_1995",
+    "scope_1106",
+    "video-segment_606",
+    "video-segment_607",
+    "video-segment_608",
+    "ad_209",
+    "delivery_1996",
+    "video-segment_603",
+    "video-segment_604",
+    "video-segment_605"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "interpret",
+   "input_summary": "prompt interpret-v3 sha256=835efe064e8c7161 chars=13384",
+   "output_summary": "overrides, needs, test_pricing, question_intent, notes",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash",
+   "input_tokens": 3952,
+   "output_tokens": 1900,
+   "cache_hit": false,
+   "latency_ms": 29969,
+   "prompt_sha256": "835efe064e8c716161f005832ce4d52b42ac0108a0e2e389b493a5c11b469789"
+  },
+  {
+   "type": "optimizer",
+   "name": "allocate",
+   "input_summary": "{\"allowed_ads\": {\"ads\": [\"ad_209\"], \"reason\": \"The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. ad_209 displays the Salted Caramel Creme bar …",
+   "output_summary": "1 funded, unallocated 0.0",
+   "source_ids": [
+    "scope_1106"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "validator",
+   "name": "required_outputs",
+   "input_summary": "interpret needs: {\"creative_inspection\": [\"ad_208\", \"ad_209\"], \"comparisons_to_analyze\": [\"ab-test_86\"], \"propose_test\": true, \"new_creative_brief\": false}",
+   "output_summary": "required: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}; signals from the question: {\"proposed_test\": true, \"creative_recommendation\": true, \"new_creative_brief\": false}",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_208\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_208"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_creative",
+   "input_summary": "{\"ad_id\": \"ad_209\"}",
+   "output_summary": "ad_id, brand, ad_copy, cta, media_path, ad_source, creative_inspected, creative",
+   "source_ids": [
+    "ad_209"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_208\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_208",
+    "delivery_1995",
+    "scope_1106",
+    "video-segment_606",
+    "video-segment_607",
+    "video-segment_608"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "input_summary": "{\"ad_id\": \"ad_209\"}",
+   "output_summary": "1 items",
+   "source_ids": [
+    "ad_209",
+    "delivery_1996",
+    "scope_1106",
+    "video-segment_603",
+    "video-segment_604",
+    "video-segment_605"
+   ],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  },
+  {
+   "type": "llm",
+   "name": "compose",
+   "input_summary": "prompt compose-v3 sha256=9ab7543a985cc903 chars=22773",
+   "output_summary": "creative_recommendations, comparisons, evidence_ref_details, rationale",
+   "source_ids": [],
+   "provider": "gemini",
+   "model": "gemini-3.5-flash",
+   "input_tokens": 7044,
+   "output_tokens": 2917,
+   "cache_hit": false,
+   "latency_ms": 94171,
+   "prompt_sha256": "9ab7543a985cc90341f0018057aa1a5a045ff788640c2939b8baa6bd36a65be6"
+  },
+  {
+   "type": "validator",
+   "name": "validate_row",
+   "input_summary": "",
+   "output_summary": "0 issues: []",
+   "source_ids": [],
+   "provider": null,
+   "model": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cache_hit": null,
+   "latency_ms": null
+  }
+ ],
+ "overrides_proposed": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_ads": [
+   "ad_209"
+  ],
+  "allowed_ads_reason": "The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. ad_209 displays the Salted Caramel Creme bar at 00:00, whereas ad_208 features a lifestyle shot in the opening second.",
+  "allowed_ads_source_id": "ad-limit_863",
+  "value_per_unit": {},
+  "value_per_unit_source_id": null,
+  "min_confirmed_outcomes": null,
+  "min_confirmed_outcomes_source_id": null,
+  "extra_caps": [],
+  "apply_future_limits": false
+ },
+ "overrides_applied": {
+  "allowed_ads": {
+   "ads": [
+    "ad_209"
+   ],
+   "reason": "The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. ad_209 displays the Salted Caramel Creme bar at 00:00, whereas ad_208 features a lifestyle shot in the opening second.",
+   "source_id": "ad-limit_863"
+  }
+ },
+ "overrides_dropped": [],
+ "validator_issues": [],
+ "final_row": {
+  "case_id": "case_86",
+  "allocations": [
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 101,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 6.52,
+     "numerator": 24,
+     "denominator": 368,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "numerator": 32,
+     "denominator": 432,
+     "status": "confirmed",
+     "limit": 10.0,
+     "operator": "<=",
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_209",
+    "element": "opening second product display",
+    "reference": "00:00-00:01",
+    "proposed_change": "Keep the opening shot displaying the Salted Caramel Creme bar",
+    "reason": "Satisfies the partner requirement to present the Salted Caramel Creme bar in the opening second.",
+    "source_id": "video-segment_603"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_86",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation (full cut)"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_209, Northeast) cost $10.55 per outcome (75 outcomes on $791.44); featured bar substitution rate 7.41% (32/432), which meets the <= 10% limit. arm_02 (ad_208, Northeast) cost $7.84 per outcome (101 outcomes on $791.44); featured bar substitution rate 6.52% (24/368), which meets the <= 10% limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_209 current copy",
+     "ad_209 revised copy"
+    ],
+    "varied": [
+     "ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if cost per outcome is lower and featured bar substitution rate is <= 10.0% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "case_86",
+    "detail": "Budget $160, objective cost per outcome, cutoff 2026-05-07; featured bar substitution rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1106",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_5251",
+    "detail": "Northeast qualifying outcome report for ad_209: 75 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2060",
+    "detail": "Featured bar substitution rate was 32 of 432 over 3 days (ad_209, Northeast)."
+   },
+   {
+    "source_id": "delivery_1996",
+    "detail": "ad_209 ran in Northeast on 2026-04-24. $791.44 spent, 68,196 impressions, 2,059 clicks."
+   },
+   {
+    "source_id": "outcome-report_5250",
+    "detail": "Northeast qualifying outcome report for ad_208: 101 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2059",
+    "detail": "Featured bar substitution rate was 24 of 368 over 3 days (ad_208, Northeast)."
+   },
+   {
+    "source_id": "ad-limit_868",
+    "detail": "ad_209 in Northeast is capped at $160."
+   },
+   {
+    "source_id": "ab-test_86",
+    "detail": "Completed comparison of arm_01, arm_02: presentation (full cut)."
+   },
+   {
+    "source_id": "video-segment_603",
+    "detail": "00:00-00:01 segment showing a person holding a Hershey's Salted Caramel Creme bar on a train."
+   }
+  ],
+  "rationale": "Allocated $160 to ad_209 in scope_1106 as ad_208 was excluded for missing the required opening product shot. Completed test ab-test_86 showed arm_02 (ad_208) achieved a lower cost per outcome ($7.84 vs $10.55 for arm_01), with both arms meeting the <= 10.0% substitution limit. Relaxing the context requirement would allow funding ad_208."
+ },
+ "interpret_needs": {
+  "creative_inspection": [
+   "ad_208",
+   "ad_209"
+  ],
+  "comparisons_to_analyze": [
+   "ab-test_86"
+  ],
+  "propose_test": true,
+  "new_creative_brief": false
+ },
+ "required_outputs": {
+  "proposed_test": true,
+  "creative_recommendation": true,
+  "new_creative_brief": false
+ },
+ "required_outputs_missing": []
+}
