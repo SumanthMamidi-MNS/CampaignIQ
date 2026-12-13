@@ -8,3 +8,6 @@ Built the full pipeline on feature/campaign-agent via builder subagents: determi
 
 ## 2026-12-13
 Full 500-case LLM run done (500 valid rows; evaluator 468 PASS/24 WARN/8 FAIL). Fixed the played-window citation trap and record-sourced test pricing (prompts v3). The redo of 112 quota-hit/affected cases is scheduled after the Gemini free-tier reset; packaging script ready.
+
+## 2026-12-13 (final)
+Redo after the quota reset plus three trap fixes (played window, conditional tests, non-randomized refills) brought the evaluator to 499 PASS / 1 WARN / 0 FAIL. README results added; submission files built and verified 19/19. Pending: the final transcript rebuild after the session closes, the push and the upload (both need user approval).
