@@ -9,7 +9,8 @@ Requirements: Python 3.12+, and a Gemini API key (free tier works). A Groq key i
 ```powershell
 # from the repository root
 copy code\.env.example code\.env      # then put your GEMINI_API_KEY (and optional GROQ_API_KEY) in code\.env
-.\start.bat                           # venv + deps + creative catalog + full run + evaluator
+.\start.bat                           # venv + deps, then opens the dashboard (generates results only if missing)
+.\start.bat run                       # regenerate output.csv with the agent, evaluate, then open the dashboard
 ```
 
 Manual steps (any OS):
@@ -90,6 +91,10 @@ output row ◄─ VALIDATE/REPAIR ◄─ COMPOSE (Gemini) ◄─ tools (A/B, seg
 
 `evaluation/usage_report.md` is generated from the usage ledger of the final run. It lists models, call counts, cache hits, input and output tokens, averages per request, and the estimated cost.
 
+## Dashboard (`code/dashboard/`)
+
+`python code/dashboard/server.py --open` serves a read-only dashboard at `http://127.0.0.1:8765`. It needs no extra dependencies (Python standard library and vanilla JS, no CDN) and reads only shipped artifacts: `output.csv`, `traces/scored/`, `evaluation/evaluation.json` and the dataset. Views: run overview, the 500-case table with search and filters, case detail (plan, metrics, comparisons, creatives, evidence, evaluator checks, trace timeline), samples, and evaluation and usage. It binds to localhost, is GET-only and refuses path traversal. The endpoints are listed in [`dashboard/API.md`](dashboard/API.md). The evaluator writes `evaluation.json` on every run, alongside the markdown reports. `start.bat` sets up the environment and opens the dashboard; `start.bat run` regenerates the results first.
+
 ## Traces
 
 `code/traces/scored/<case_id>.json` holds one trace per scored request: every tool call with the source IDs returned, every LLM call with provider, model, token counts, latency and cache hit, the overrides proposed, applied and dropped (with reasons), validator issues and the final row. `run_manifest.json` records the run ID, timestamps, git commit, models, prompt versions and counts. Prompts are versioned in `agent/prompts/`, and each trace stores prompt hashes rather than full prompts.
@@ -125,6 +130,7 @@ code/main.py           agent entry point
 code/agent/            data, metrics, optimizer, tools, LLM client, planner, validator, writer, prompts
 code/evaluation/       evaluator + generated evaluation.md and usage_report.md
 code/scripts/          creative catalog builder, redo-list builder, submission packager
+code/dashboard/        read-only local dashboard (stdlib server + static UI)
 code/artifacts/        creative catalog (cached VLM output)
 code/traces/           per-case agent traces from the final run
 code/tests/            pytest suite

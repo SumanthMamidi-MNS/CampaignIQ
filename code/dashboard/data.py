@@ -328,6 +328,14 @@ class DashboardData:
         run = (
             {k: m.get(k) for k in ("run_id", "started_at", "finished_at", "git_commit", "models", "prompts")} if m else None
         )
+        if run is not None:
+            # Configured models (manifest) can differ from the models that actually served calls
+            # (free-tier quotas move the run along the fallback pool); report the actual ones too.
+            per_model = ((ev or {}).get("usage") or {}).get("per_model") or []
+            run["models_used"] = [
+                x["model"] for x in sorted(per_model, key=lambda x: -(x.get("calls") or 0)) if x.get("calls")
+            ]
+            run["git_commit_in_history"] = _commit_exists(run.get("git_commit"))
         if ev:
             counts = ev["counts"]
         else:
@@ -486,3 +494,19 @@ class DashboardData:
                 }
             )
         return {"rows": out, "missing": {}}
+
+
+def _commit_exists(sha: str | None) -> bool | None:
+    """Whether the manifest's commit is still in this repository's history (None if git is unavailable)."""
+    if not sha:
+        return None
+    import subprocess
+
+    try:
+        r = subprocess.run(
+            ["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=str(REPO_ROOT), capture_output=True, timeout=5
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.returncode == 0
+

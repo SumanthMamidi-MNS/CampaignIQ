@@ -11,3 +11,6 @@ Full 500-case LLM run done (500 valid rows; evaluator 468 PASS/24 WARN/8 FAIL). 
 
 ## 2026-12-13 (final)
 Redo after the quota reset plus three trap fixes (played window, conditional tests, non-randomized refills) brought the evaluator to 499 PASS / 1 WARN / 0 FAIL. README results added; submission files built and verified 19/19. Pending: the final transcript rebuild after the session closes, the push and the upload (both need user approval).
+
+## 2026-12-13 (dashboard)
+GitHub collapsed to a single main branch. Built a read-only dashboard (stdlib API + vanilla JS UI, evaluator JSON export) over the shipped results, verified it in the browser, and made start.bat set up and open it (start.bat run regenerates results). 155 tests pass.

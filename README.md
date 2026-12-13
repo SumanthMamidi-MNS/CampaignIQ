@@ -9,7 +9,7 @@ Built for the [HackerRank Orchestrate](docs/challenge/README.md) challenge (Dece
 - **Holds back:** unsupported money stays unallocated, with what would release it.
 - **Explains:** completed A/B results, creative edits citing exact timestamps, image details or copy lines, and follow-up tests with cost, sample size and timing.
 
-An evaluator then re-derives every decision from the raw records.
+An evaluator then re-derives every decision from the raw records, and a local **dashboard** lets you browse every plan, check and agent trace.
 
 ---
 
@@ -100,7 +100,8 @@ The dataset hides decisive details in the raw records. CampaignIQ detects each o
 
 ```powershell
 copy code\.env.example code\.env     # add GEMINI_API_KEY (and optionally GROQ_API_KEY)
-.\start.bat                          # creates .venv, installs deps, runs the agent and the evaluator
+.\start.bat                          # sets up .venv and deps, then opens the dashboard (generates results only if missing)
+.\start.bat run                      # regenerates output.csv with the agent, evaluates, then opens the dashboard
 ```
 
 Any OS:
@@ -110,10 +111,24 @@ python -m venv .venv && .venv/Scripts/python -m pip install -r code/requirements
 .venv/Scripts/python code/main.py --workers 4 --resume     # writes output.csv (500 plans)
 .venv/Scripts/python code/evaluation/main.py               # writes evaluation.md and usage_report.md
 .venv/Scripts/python code/main.py --offline --sample       # LLM-free deterministic check: 37/37 samples
-.venv/Scripts/python -m pytest code/tests -q               # 147 tests
+.venv/Scripts/python code/dashboard/server.py --open      # dashboard at http://127.0.0.1:8765
+.venv/Scripts/python -m pytest code/tests -q               # test suite
 ```
 
 Design details, the evaluator, configuration, traces and reproducibility notes are in **[code/README.md](code/README.md)**.
+
+---
+
+## Dashboard
+
+A read-only local dashboard (`code/dashboard/`, Python standard library and vanilla JS; works offline) built from the shipped results:
+
+- **Overview:** verdicts, budget allocated vs. held back per campaign, outputs mix, evidence traps handled, and model usage and cost.
+- **Cases:** all 500 requests, with search, filters (verdict, objective, campaign, tests, creatives, trap tags) and sortable columns.
+- **Case detail:** the request, the allocation, decision metrics with limit checks, A/B findings and proposed tests with feasibility, creative edits, evidence, the evaluator's checks, and the agent's step-by-step trace.
+- **Samples and Evaluation:** the 37 worked samples (expected vs. produced), check pass rates, and token and cost breakdowns.
+
+The API is documented in [`code/dashboard/API.md`](code/dashboard/API.md).
 
 ---
 
@@ -122,7 +137,8 @@ Design details, the evaluator, configuration, traces and reproducibility notes a
 | Path | Contents |
 | --- | --- |
 | [`code/agent/`](code/agent/) | Data layer, metrics, optimizer, tools, LLM client, planner, validators, prompts |
-| [`code/evaluation/`](code/evaluation/) | Evaluator plus the generated [`evaluation.md`](code/evaluation/evaluation.md) and [`usage_report.md`](code/evaluation/usage_report.md) |
+| [`code/evaluation/`](code/evaluation/) | Evaluator plus the generated [`evaluation.md`](code/evaluation/evaluation.md), `evaluation.json` and [`usage_report.md`](code/evaluation/usage_report.md) |
+| [`code/dashboard/`](code/dashboard/) | Read-only local dashboard: stdlib server, JSON API and static UI |
 | [`code/traces/scored/`](code/traces/scored/) | One trace per request: tool calls, LLM calls with token counts, overrides, validator results |
 | [`code/artifacts/`](code/artifacts/) | Cached creative catalog and the sample run |
 | [`code/tests/`](code/tests/) | Test suite |

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CampaignIQ · Run dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b4fa0'/%3E%3Cpath d='M9 21V13M16 21V9M23 21v-5' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="brand" href="#/overview" aria-label="CampaignIQ, go to overview">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" fill="currentColor"/>
+          <path d="M9 21V13M16 21V9M23 21v-5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__name">CampaignIQ</span>
+        <span class="brand__sub">Run dashboard</span>
+      </a>
+      <nav class="app-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#/overview" data-route="overview">Overview</a></li>
+          <li><a href="#/cases" data-route="cases">Cases</a></li>
+          <li><a href="#/samples" data-route="samples">Samples</a></li>
+          <li><a href="#/evaluation" data-route="evaluation">Evaluation</a></li>
+        </ul>
+      </nav>
+      <div class="run-chip" id="run-chip" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main id="main" class="app-main" tabindex="-1">
+    <div class="state state--loading" role="status">
+      <span class="spinner" aria-hidden="true"></span> Loading dashboard…
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <span>CampaignIQ · read-only view of the scored run</span>
+    <span id="health" class="health"></span>
+  </footer>
+
+  <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

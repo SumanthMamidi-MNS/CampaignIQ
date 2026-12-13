@@ -43,6 +43,7 @@
     ├── scripts/build_creative_catalog.py  one-time cached VLM pass over every creative (parallel, resumable)
     ├── scripts/build_redo_list.py         lists cases to re-plan (LLM fallbacks, playback windows, record pricing)
     ├── scripts/package_submission.py      builds and verifies code.zip, output.csv, chat_transcript.zip
+    ├── dashboard/            read-only local dashboard: server.py (stdlib), data.py, API.md, static/ (vanilla JS UI)
     ├── evaluation/
     │   ├── main.py           evaluator CLI (checks.py, sample_scoring.py, usage.py, judge.py)
     │   ├── evaluation.md     generated: one verdict per scored case
@@ -82,4 +83,8 @@ Local only. `start.bat` (Windows) checks Python, creates `.venv`, installs `code
 - **Conditional tests**: "only if the current cohort has a settled count of zero" is evaluated against the latest visible outcome report.
 - **Record-sourced test quotes**: prices, fees, sample sizes, assignment rates and review days are parsed from visible limit records, and cost, result date and fit are computed in code.
 - **Run continuity**: `--resume` keeps one run id across interrupted segments, the manifest is written at start, and `--redo` / `--redo-fallbacks` re-plan selected cases. The model pool skips models whose daily quota is exhausted.
+
+## Dashboard (added 2026-12-13)
+
+`code/dashboard/server.py` (Python standard library) loads `output.csv`, the scored traces, `evaluation/evaluation.json` and the dataset once at startup, and serves a GET-only JSON API (`/api/summary`, `/api/cases`, `/api/cases/<id>`, `/api/samples`, `/api/health`) plus a static vanilla-JS UI. It binds to 127.0.0.1 and is path-traversal safe. Missing sources degrade to null sections. `start.bat` launches it.
 

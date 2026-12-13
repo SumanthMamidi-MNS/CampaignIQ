@@ -22,3 +22,6 @@ code/artifacts/sample_run.csv
 
 # Private notes (not part of the submission)
 /INTERVIEW_PREP.md
+
+# Local Claude Code / preview config
+/.claude/
