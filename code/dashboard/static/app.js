@@ -1,6 +1,7 @@
-// CampaignIQ dashboard: read-only views over the scored run.
+// CampaignIQ dashboard v2: read-only views over the scored run (spec: docs/dashboard_design.md).
 // Plain ES module, no framework, no network access beyond the local /api/*.
-// Sections: utils · icons · mock · api · state · router · components · views · boot.
+// Sections: utils · icons · tooltip · theme · mock · api · state · router · components · views · boot.
+// All data text reaches the DOM escaped (html`` tagged template) or via textContent.
 
 /* =========================================================================
    Utils
@@ -32,6 +33,7 @@ const isNum = (v) => isNumRaw(toNum(v));
 const nf = (d) => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const NF0 = nf(0), NF1 = nf(1), NF2 = nf(2), NF4 = nf(4);
 const DASH = '—';
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const fmt = {
   money(v, d = 2) {
@@ -39,11 +41,22 @@ const fmt = {
     const f = d === 0 ? NF0 : d === 4 ? NF4 : NF2;
     return (v < 0 ? '-$' : '$') + f.format(Math.abs(v));
   },
+  /** Whole dollars when the amount is whole, cents otherwise ($63,658 / $8.46). */
+  usd(v) {
+    if (!isNum(v)) return DASH;
+    return fmt.money(v, Number.isInteger(Math.round(v * 100) / 100) ? 0 : 2);
+  },
   moneyAxis(v) {
     if (v >= 1e6) return '$' + NF1.format(v / 1e6) + 'M';
-    if (v >= 1e4) return '$' + NF0.format(v / 1e3) + 'k';
-    if (v >= 1e3) return '$' + NF1.format(v / 1e3) + 'k';
+    if (v >= 1e4) return '$' + NF0.format(v / 1e3) + 'K';
+    if (v >= 1e3) return '$' + NF1.format(v / 1e3).replace(/\.0$/, '') + 'K';
     return '$' + NF0.format(v);
+  },
+  compact(v) {
+    if (!isNum(v)) return DASH;
+    if (Math.abs(v) >= 1e6) return NF1.format(v / 1e6) + 'M';
+    if (Math.abs(v) >= 1e4) return NF0.format(v / 1e3) + 'K';
+    return NF0.format(v);
   },
   pct(v) { return isNum(v) ? NF1.format(v) + '%' : DASH; },
   share(n, d) { return isNum(n) && isNum(d) && d > 0 ? NF1.format((100 * n) / d) + '%' : DASH; },
@@ -64,6 +77,10 @@ const fmt = {
     const utc = /(Z|\+00:00)$/.test(s) ? ' UTC' : '';
     return `${m[1]} ${m[2]}${utc}`;
   },
+  day(s) {
+    const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : DASH;
+  },
   human(s) {
     if (s == null || s === '') return DASH;
     const t = String(s).replace(/[_-]+/g, ' ').trim();
@@ -80,7 +97,7 @@ const fmt = {
 };
 
 // Every numeric formatter accepts numeric strings too.
-for (const k of ['money', 'pct', 'int', 'num', 'ms', 'metric']) { const f = fmt[k]; fmt[k] = (v, ...a) => f(toNum(v), ...a); }
+for (const k of ['money', 'usd', 'compact', 'pct', 'int', 'num', 'ms', 'metric']) { const f = fmt[k]; fmt[k] = (v, ...a) => f(toNum(v), ...a); }
 { const f = fmt.share; fmt.share = (n, d) => f(toNum(n), toNum(d)); }
 
 /** Models may arrive as a list or as a {role: model} map; prompts as {name: {version, sha256}} or {name: "v"}. */
@@ -88,19 +105,16 @@ const listModels = (m) => [...new Set((Array.isArray(m) ? m : m && typeof m === 
 const listPrompts = (p) => (p && typeof p === 'object' ? Object.entries(p).map(([k, v]) => `${k} ${v && typeof v === 'object' ? (v.version != null ? 'v' + String(v.version).replace(/^v/, '') : '') : v}`.trim()) : []);
 const sourceOk = (v) => v === true || v === 'ok' || (v && typeof v === 'object' && (v.ok || v.exists));
 
-/** Banner for sources the server reported missing ({source: reason}). */
-function missingBanner(missing) {
-  const e = missing && typeof missing === 'object' ? Object.entries(missing) : [];
-  if (!e.length) return '';
-  return html`<div class="note" role="note" style="margin-bottom:16px">${raw(ICON.info)}<div><b>Some data sources are missing,</b> so parts of this view are empty.<ul style="margin:4px 0 0;padding-left:18px">${e.map(([k, v]) => html`<li><span class="mono">${k}</span>: ${typeof v === 'string' ? v : 'missing'}</li>`)}</ul></div></div>`;
-}
-
 const caseNum = (id) => { const m = String(id).match(/(\d+)/); return m ? Number(m[1]) : 0; };
 const scopeId = (x) => (x && x.scope && x.scope.scope_id) || (x && x.scope_id) || '';
 const verdictKey = (v) => String(v || '').toLowerCase();
 const plural = (n, one, many = one + 's') => `${fmt.int(n)} ${n === 1 ? one : many}`;
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const sum = (arr, fn) => arr.reduce((a, x) => a + (Number(fn(x)) || 0), 0);
+
+/** Tooltip payload for data-tt: a title plus [value, label] rows (values lead). Rendered with textContent. */
+const tt = (title, rows = []) => JSON.stringify({ t: title, r: rows });
 
 function announce(msg) {
   const el = $('#announcer');
@@ -139,6 +153,18 @@ function markdown(src) {
   return out.join('');
 }
 
+/** Findings: split into sentences (readable measure) and emphasise key numbers. Escapes first. */
+const KEY_NUM_RE = /(\$\d[\d,]*(?:\.\d+)?|\d+(?:\.\d+)?%|\b\d[\d,]*\/\d[\d,]*\b|[<>]=?\s?\d+(?:\.\d+)?%?)/g;
+function findingHtml(text) {
+  const s = String(text || '').trim();
+  if (!s) return '';
+  const sentences = s.split(/(?<=[.!?])\s+(?=[A-Za-z(“"])/);
+  // Group into short paragraphs of up to two sentences.
+  const paras = [];
+  for (let i = 0; i < sentences.length; i += 2) paras.push(sentences.slice(i, i + 2).join(' '));
+  return paras.map((p) => `<p>${esc(p).replace(KEY_NUM_RE, '<strong>$1</strong>')}</p>`).join('');
+}
+
 /* =========================================================================
    Icons (inline SVG, decorative unless labelled by surrounding text)
    ========================================================================= */
@@ -146,10 +172,10 @@ function markdown(src) {
 const svg = (body, vb = '0 0 16 16') => `<svg viewBox="${vb}" aria-hidden="true" focusable="false">${body}</svg>`;
 const ICON = {
   pass: svg('<circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.8 8.3l2.1 2.1 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'),
-  warn: svg('<path d="M8 1.2 15.2 14H.8z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><path d="M8 5.8v3.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="11.7" r="1" fill="#fff"/>'),
+  warn: svg('<path d="M8 1.2 15.2 14H.8z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><path d="M8 5.8v3.8" stroke="#191919" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="11.7" r="1" fill="#191919"/>'),
   fail: svg('<circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.5 5.5l5 5m0-5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>'),
   skip: svg('<circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.3 8h5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'),
-  pending: svg('<circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M8 4.5V8l2.3 1.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'),
+  pending: svg('<circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M8 4.5V8l2.3 1.6" fill="none" stroke="#191919" stroke-width="1.6" stroke-linecap="round"/>'),
   search: svg('<circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'),
   left: svg('<path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'),
   right: svg('<path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'),
@@ -158,6 +184,13 @@ const ICON = {
   info: svg('<circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".95" fill="currentColor"/>'),
   clock: svg('<circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.6V8l2.4 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'),
   quote: svg('<path d="M3 9.5c0-2.8 1.4-4.6 3.6-5.3l.4 1C5.6 5.9 5 7 5 8h2v4H3zm6 0c0-2.8 1.4-4.6 3.6-5.3l.4 1C11.6 5.9 11 7 11 8h2v4H9z" fill="currentColor"/>'),
+  table: svg('<rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.8 6.3h12.4M1.8 9.7h12.4M6 6.3v6.9" stroke="currentColor" stroke-width="1.4"/>'),
+  out: {
+    proposed: svg('<path d="M6 1.8h4M6.6 1.8v4.3L2.9 12.6a1.1 1.1 0 0 0 1 1.6h8.2a1.1 1.1 0 0 0 1-1.6L9.4 6.1V1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'),
+    analyzed: svg('<path d="M2.5 13.5h11M4.5 11V7M8 11V3.5M11.5 11V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'),
+    creative: svg('<path d="M10.8 2.4l2.8 2.8-7.9 7.9-3.4.6.6-3.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'),
+    overrides: svg('<path d="M2 4.5h7M12.5 4.5H14M2 11.5h2M7.5 11.5H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.8" cy="4.5" r="1.7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.8" cy="11.5" r="1.7" fill="none" stroke="currentColor" stroke-width="1.5"/>'),
+  },
   step: {
     tool: svg('<circle cx="7" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'),
     llm: svg('<path d="M8 1.5l1.5 4.6 4.9 1.9-4.9 1.9L8 14.5 6.5 9.9 1.6 8l4.9-1.9z" fill="currentColor"/>'),
@@ -167,6 +200,136 @@ const ICON = {
     other: svg('<circle cx="8" cy="8" r="2.6" fill="currentColor"/>'),
   },
 };
+
+/* =========================================================================
+   Tooltip: one floating element; hover and keyboard focus show the same
+   content; Escape or scroll hides it. Content is set with textContent.
+   ========================================================================= */
+
+const tip = { el: null, anchor: null };
+function tipEl() {
+  if (!tip.el) {
+    const d = document.createElement('div');
+    d.className = 'tt';
+    d.id = 'tt';
+    d.setAttribute('role', 'tooltip');
+    d.hidden = true;
+    document.body.appendChild(d);
+    tip.el = d;
+  }
+  return tip.el;
+}
+function fillTip(spec) {
+  const el = tipEl();
+  el.textContent = '';
+  let data;
+  try { data = JSON.parse(spec); } catch { data = null; }
+  if (!data || typeof data !== 'object') {
+    const p = document.createElement('div');
+    p.className = 'tt__text';
+    p.textContent = spec;
+    el.append(p);
+    return;
+  }
+  if (data.t) { const h = document.createElement('div'); h.className = 'tt__head'; h.textContent = data.t; el.append(h); }
+  for (const r of data.r || []) {
+    const row = document.createElement('div');
+    row.className = 'tt__row';
+    if (Array.isArray(r)) {
+      const v = document.createElement('span'); v.className = 'tt__v'; v.textContent = String(r[0]); row.append(v);
+      if (r[1] != null) { const l = document.createElement('span'); l.className = 'tt__l'; l.textContent = String(r[1]); row.append(l); }
+    } else { row.classList.add('tt__text'); row.textContent = String(r); }
+    el.append(row);
+  }
+}
+function placeTip(x, y, rect) {
+  const el = tipEl();
+  const w = el.offsetWidth, h = el.offsetHeight, vw = innerWidth, vh = innerHeight, m = 8;
+  let left, top;
+  if (rect) {
+    left = rect.left + rect.width / 2 - w / 2;
+    top = rect.top - h - m;
+    if (top < 64) top = rect.bottom + m;
+  } else {
+    left = x + 12;
+    top = y - h - 12;
+    if (top < 64) top = y + 16;
+    if (left + w > vw - m) left = x - w - 12;
+  }
+  left = Math.max(m, Math.min(left, vw - w - m));
+  top = Math.max(m, Math.min(top, vh - h - m));
+  el.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+}
+function showTip(anchor, ev) {
+  const spec = anchor.getAttribute('data-tt');
+  if (!spec) return;
+  tip.anchor = anchor;
+  fillTip(spec);
+  const el = tipEl();
+  el.hidden = false;
+  if (ev && ev.clientX != null && ev.type !== 'focusin') placeTip(ev.clientX, ev.clientY);
+  else placeTip(0, 0, anchor.getBoundingClientRect());
+}
+function hideTip() { if (tip.el) tip.el.hidden = true; tip.anchor = null; }
+function initTooltips() {
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return;
+    const a = e.target.closest && e.target.closest('[data-tt]');
+    if (a && a !== tip.anchor) showTip(a, e);
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!tip.anchor || e.pointerType === 'touch') return;
+    const a = e.target.closest && e.target.closest('[data-tt]');
+    if (a === tip.anchor) placeTip(e.clientX, e.clientY);
+  });
+  document.addEventListener('pointerout', (e) => {
+    if (!tip.anchor) return;
+    const to = e.relatedTarget;
+    if (!to || !tip.anchor.contains(to)) {
+      const next = to && to.closest && to.closest('[data-tt]');
+      if (next) showTip(next, e); else hideTip();
+    }
+  });
+  document.addEventListener('focusin', (e) => {
+    const a = e.target.closest && e.target.closest('[data-tt]');
+    if (a && a === e.target) showTip(a, e); else hideTip();
+  });
+  document.addEventListener('focusout', () => hideTip());
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+  window.addEventListener('scroll', hideTip, { passive: true, capture: true });
+}
+
+/* =========================================================================
+   Theme: explicit choice in localStorage beats prefers-color-scheme both ways.
+   ========================================================================= */
+
+const THEME_KEY = 'ciq-theme';
+const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function effectiveTheme() {
+  const t = document.documentElement.getAttribute('data-theme');
+  if (t === 'light' || t === 'dark') return t;
+  return media && media.matches ? 'dark' : 'light';
+}
+function syncThemeButton() {
+  const b = $('#theme-toggle');
+  if (!b) return;
+  const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+  b.setAttribute('aria-label', `Switch to ${next} theme`);
+  b.setAttribute('data-tt', `Switch to ${next} theme`);
+}
+function initTheme() {
+  const b = $('#theme-toggle');
+  if (b) b.addEventListener('click', () => {
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(THEME_KEY, next); } catch { /* storage blocked */ }
+    syncThemeButton();
+    if (tip.anchor === b) showTip(b);
+    announce(`${next === 'dark' ? 'Dark' : 'Light'} theme`);
+  });
+  if (media && media.addEventListener) media.addEventListener('change', syncThemeButton);
+  syncThemeButton();
+}
 
 /* =========================================================================
    Mock data (?mock=1). Small, deterministic; mirrors the API contract.
@@ -450,6 +613,7 @@ const api = {
    ========================================================================= */
 
 const DEFAULT_FILTERS = { q: '', verdict: '', objective: '', campaign: '', has: '', tag: '' };
+const PAGE_SIZES = [25, 50, 100, 250];
 const state = {
   renderId: 0,
   firstRender: true,
@@ -463,6 +627,7 @@ const state = {
   },
   overview: { campaignSort: 'budget' },
   samples: { onlyMismatch: false },
+  tables: new Set(), // chart keys currently shown as tables
 };
 
 /* =========================================================================
@@ -486,6 +651,7 @@ function parseHash() {
 }
 
 async function router() {
+  hideTip();
   const { path, params } = parseHash();
   let route = ROUTES.find((r) => r.re.test(path));
   if (!route) {
@@ -520,7 +686,7 @@ async function router() {
     await route.view(ctx);
   } catch (err) {
     if (!ctx.isCurrent()) return;
-    console.error(err);
+    if (!(err && err.status === 404 && err.fromApi)) console.error(err);
     main.innerHTML = String(errorBlock(err));
     $('[data-retry]', main)?.addEventListener('click', () => { cache.clear(); router(); });
   }
@@ -556,33 +722,48 @@ function stateBlock(title, body) {
 function errorBlock(err) {
   const notFound = err && err.status === 404 && err.fromApi && state.route.name === 'case';
   return html`<div class="card"><div class="state state--block" role="alert">
-    <h1>${notFound ? 'Not found' : 'Something went wrong'}</h1>
+    <h1>${notFound ? 'Case not found' : 'Something went wrong'}</h1>
     <p>${err && err.message ? err.message : 'The data could not be loaded.'}</p>
-    <p class="mt">${notFound ? html`<a class="btn" href="#/cases">Back to cases</a>` : html`<button type="button" class="btn" data-retry>Retry</button>`}</p>
+    <p style="margin-top:16px">${notFound ? html`<a class="btn" href="#/cases">Back to cases</a>` : html`<button type="button" class="btn" data-retry>Retry</button>`}</p>
   </div></div>`;
+}
+/** Banner for sources the server reported missing ({source: reason}). */
+function missingBanner(missing) {
+  const e = missing && typeof missing === 'object' ? Object.entries(missing) : [];
+  if (!e.length) return '';
+  return html`<div class="note banner" role="note">${raw(ICON.info)}<div><b>Some data sources are missing,</b> so parts of this view are empty.<ul>${e.map(([k, v]) => html`<li><span class="mono">${k}</span>: ${typeof v === 'string' ? v : 'missing'}</li>`)}</ul></div></div>`;
 }
 /** Inline note for a section whose source data is missing (null). */
 function missingNote(what = 'This section') {
-  return html`<div class="note">${raw(ICON.info)}<span>${what} unavailable. The source file was not found for this run.</span></div>`;
+  return html`<div class="note">${raw(ICON.info)}<span><b>${what}</b> not available: its source file was not found for this run.</span></div>`;
 }
 function emptyNote(text) {
   return html`<div class="note">${raw(ICON.info)}<span>${text}</span></div>`;
 }
 
-function card({ title, sub = '', right = '', body, flush = false, id = '', foot = '', count = null }) {
+function card({ id = '', title, sub = '', tools = '', body, flush = false, foot = '', cls = '', count = null }) {
   const hid = id ? `${id}-h` : '';
-  return html`<section class="card" ${raw(id ? `id="${esc(id)}" aria-labelledby="${esc(hid)}"` : '')}>
-    <div class="card__head"><div><h2 ${raw(hid ? `id="${esc(hid)}"` : '')}>${title}${count != null ? html` <span class="count-pill">${fmt.int(count)}</span>` : ''}</h2>${sub ? html`<div class="card__sub">${sub}</div>` : ''}</div>${right}</div>
+  return html`<section class="card ${cls}" ${raw(id ? `id="${esc(id)}" aria-labelledby="${esc(hid)}"` : '')}>
+    <div class="card__head"><div><h2 ${raw(hid ? `id="${esc(hid)}"` : '')}>${title}${count != null ? html`<span class="count-pill">${fmt.int(count)}</span>` : ''}</h2>${sub ? html`<div class="card__sub">${sub}</div>` : ''}</div>${tools ? html`<div class="card__tools">${tools}</div>` : ''}</div>
     <div class="${flush ? 'card__body card__body--flush' : 'card__body'}">${body}</div>
     ${foot ? html`<div class="card__foot">${foot}</div>` : ''}
   </section>`;
 }
 
-function disclosure({ title, body, open = false, count = null, sub = '' }) {
-  return html`<details class="card disclosure" ${open ? raw('open') : ''}>
-    <summary><div><h2>${title}${count != null ? html` <span class="count-pill">${fmt.int(count)}</span>` : ''}</h2>${sub ? html`<div class="card__sub">${sub}</div>` : ''}</div>${raw(ICON.chev.replace('<svg', '<svg class="chev"'))}</summary>
+function disclosure({ title, body, open = false, count = null, sub = '', cls = '', id = '' }) {
+  return html`<details class="card disclosure ${cls}" ${open ? raw('open') : ''} ${raw(id ? `id="${esc(id)}"` : '')}>
+    <summary><div><h2>${title}${count != null ? html`<span class="count-pill">${fmt.int(count)}</span>` : ''}</h2>${sub ? html`<div class="card__sub">${sub}</div>` : ''}</div>${raw(ICON.chev.replace('<svg', '<svg class="chev"'))}</summary>
     <div class="card__body">${body}</div>
   </details>`;
+}
+
+/** Chart + its table twin; the Table toggle (tableToggle) swaps which one shows. */
+function chartFrame(key, chart, table) {
+  const on = state.tables.has(key);
+  return html`<div class="cf" data-cf="${key}"><div class="cf__chart" ${on ? raw('hidden') : ''}>${chart}</div><div class="cf__table" ${on ? '' : raw('hidden')}>${table}</div></div>`;
+}
+function tableToggle(key, what) {
+  return html`<button type="button" class="btn btn--sm btn--toggle" data-table-toggle="${key}" aria-pressed="${state.tables.has(key)}" aria-label="Show ${what} as a table">${raw(ICON.table)}Table</button>`;
 }
 
 const STATUS_LABEL = { pass: 'PASS', warn: 'WARN', fail: 'FAIL', skip: 'SKIP' };
@@ -597,58 +778,49 @@ function statusIcon(s, label) {
   const known = ['pass', 'warn', 'fail', 'skip'].includes(k) ? k : 'skip';
   return html`<span class="status-icon ico-${known}" role="img" aria-label="${label || STATUS_LABEL[known]}">${raw(ICON[known])}</span>`;
 }
-
 function yesNo(v) {
   if (v === true) return html`<span class="limit-chip limit-chip--pass">${raw(ICON.pass)}Yes</span>`;
   if (v === false) return html`<span class="limit-chip limit-chip--fail">${raw(ICON.fail)}No</span>`;
   return DASH;
 }
-
 function limitChip(sec) {
   if (!sec) return DASH;
   const lim = `${fmt.op(sec.operator)} ${fmt.pct(sec.limit)}`;
   const st = String(sec.status || '').toLowerCase();
-  if (st === 'pending' || sec.meets_limit == null) {
-    return html`<span class="limit-chip limit-chip--pending">${raw(ICON.pending)}Pending</span>`;
-  }
+  if (st === 'pending' || sec.meets_limit == null) return html`<span class="limit-chip limit-chip--pending">${raw(ICON.pending)}Pending</span>`;
   return sec.meets_limit
     ? html`<span class="limit-chip limit-chip--pass">${raw(ICON.pass)}Meets ${lim}</span>`
     : html`<span class="limit-chip limit-chip--fail">${raw(ICON.fail)}Fails ${lim}</span>`;
 }
-
-function chips(ids, max = 8, cls = 'chip') {
+function chips(ids, max = 8) {
   const list = (ids || []).filter((x) => x != null && x !== '');
   if (!list.length) return '';
   const shown = list.slice(0, max), rest = list.slice(max);
-  return html`<div class="chips">${shown.map((s) => html`<span class="${cls}" title="${s}">${s}</span>`)}${rest.length ? html`<details class="more"><summary aria-label="Show ${rest.length} more source ids">+${rest.length} more</summary><div class="chips">${rest.map((s) => html`<span class="${cls}" title="${s}">${s}</span>`)}</div></details>` : ''}</div>`;
+  return html`<div class="chips">${shown.map((s) => html`<span class="chip">${s}</span>`)}${rest.length ? html`<details class="more"><summary aria-label="Show ${rest.length} more source ids">+${rest.length} more</summary><div class="chips">${rest.map((s) => html`<span class="chip">${s}</span>`)}</div></details>` : ''}</div>`;
 }
-
-/** Horizontal stacked split: allocated segments (2px gaps) + hatched unallocated remainder. */
-function splitBar(parts, unallocated, total, label) {
-  const W = 1000, H = 22, gap = 4;
-  const sum = total > 0 ? total : parts.reduce((a, p) => a + p.value, 0) + (unallocated || 0);
-  if (!(sum > 0)) return '';
-  let x = 0;
-  const segs = [];
-  parts.filter((p) => p.value > 0).forEach((p) => {
-    const w = (p.value / sum) * W;
-    segs.push(`<rect x="${x.toFixed(1)}" y="0" width="${Math.max(1, w - gap).toFixed(1)}" height="${H}" rx="3" fill="${p.color || 'var(--series-alloc)'}"><title>${esc(p.label)}: ${esc(fmt.money(p.value))}</title></rect>`);
-    x += w;
-  });
-  if (unallocated > 0) {
-    const w = W - x;
-    segs.push(`<rect x="${x.toFixed(1)}" y="0" width="${Math.max(1, w).toFixed(1)}" height="${H}" rx="3" fill="url(#hatch)"><title>Unallocated: ${esc(fmt.money(unallocated))}</title></rect>`);
-  }
-  return html`<div class="split-bar"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}">
-    <defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(135)"><rect width="8" height="8" fill="#dfe3e8"/><rect width="4" height="8" fill="var(--series-unalloc)"/></pattern></defs>
-    ${raw(segs.join(''))}
-  </svg></div>`;
-}
-
 function sortHeader(label, key, sort, { num = false, cls = '' } = {}) {
   const active = sort.key === key;
   const aria = active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
   return html`<th scope="col" class="${num ? 'num ' : ''}${cls}" aria-sort="${aria}"><button type="button" class="sort-btn" data-sort="${key}">${label}${raw(ICON.sort)}</button></th>`;
+}
+
+/** Stat tile: label · value (proportional figures) · sub · optional meter. */
+function tile({ label, value, sub = '', meter = '', cls = '' }) {
+  return html`<div class="card tile ${cls}"><span class="tile__label">${label}</span><span class="tile__value">${value}</span>${sub ? html`<span class="tile__sub">${sub}</span>` : ''}${meter ? html`<div class="tile__meter">${meter}</div>` : ''}</div>`;
+}
+
+/** Meter: accent fill on a lighter same-ramp remainder. Flex weights keep the 2px surface gap exact. */
+function meterBar(fill, rest, { label = '', tip = '', focusable = false } = {}) {
+  const f = Math.max(0, Number(fill) || 0), r = Math.max(0, Number(rest) || 0);
+  if (!(f + r > 0)) return html`<div class="meter segbar--empty" aria-hidden="true"></div>`;
+  return html`<div class="meter" role="img" aria-label="${label}" ${tip ? raw(`data-tt="${esc(tip)}"`) : ''} ${focusable ? raw('tabindex="0"') : ''}>${f > 0 ? html`<i class="fill" style="flex:${f} 1 0"></i>` : ''}${r > 0 ? html`<i class="rest" style="flex:${r} 1 0"></i>` : ''}</div>`;
+}
+
+/** Thin segmented bar (8px): parts = [{value, cls, tip}]; a zero part draws nothing. */
+function segBar(parts, label, { focusable = false } = {}) {
+  const live = parts.filter((p) => (Number(p.value) || 0) > 0);
+  if (!live.length) return html`<div class="segbar segbar--empty" role="img" aria-label="${label}"></div>`;
+  return html`<div class="segbar" role="img" aria-label="${label}" ${focusable ? raw(`tabindex="0" data-tt="${esc(tt(label))}"`) : ''}>${live.map((p) => html`<i class="${p.cls}" style="flex:${p.value} 1 0" ${p.tip ? raw(`data-tt="${esc(p.tip)}"`) : ''}></i>`)}</div>`;
 }
 
 /* =========================================================================
@@ -660,8 +832,18 @@ async function loadChrome() {
   try {
     const s = await api.summary();
     const run = s && s.run;
-    chip.innerHTML = String(html`${MOCK ? html`<span class="mock-flag" title="Rendering inline mock data">Mock data</span>` : ''}
-      ${run ? html`<span>Run <span class="mono">${run.run_id || DASH}</span></span><span class="run-dates">· ${fmt.dateTime(run.finished_at || run.started_at)}</span>` : ''}`);
+    const rows = [];
+    if (run) {
+      rows.push([fmt.dateTime(run.started_at), 'started']);
+      rows.push([fmt.dateTime(run.finished_at), 'finished']);
+      if (run.git_commit) rows.push([String(run.git_commit).slice(0, 7), run.git_commit_in_history === false ? 'commit (pre-rewrite)' : 'commit']);
+      const models = (run.models_used && run.models_used.length) ? run.models_used : listModels(run.models);
+      if (models.length) rows.push([String(models.length), `models: ${models.join(', ')}`]);
+      const prompts = listPrompts(run.prompts);
+      if (prompts.length) rows.push([prompts.join(', '), 'prompts']);
+    }
+    chip.innerHTML = String(html`${MOCK ? html`<span class="mock-flag" data-tt="Rendering inline mock data (?mock=1)">Mock data</span>` : ''}
+      ${run ? html`<span class="run-chip__btn" tabindex="0" role="note" aria-label="Run ${run.run_id || ''}, finished ${fmt.day(run.finished_at || run.started_at)}. ${rows.map((r) => `${r[1]} ${r[0]}`).join('; ')}" data-tt="${tt(run.run_id || 'Run', rows)}"><span class="mono">${run.run_id || DASH}</span><span class="run-chip__date">· ${fmt.day(run.finished_at || run.started_at)}</span></span>` : ''}`);
   } catch { chip.innerHTML = MOCK ? '<span class="mock-flag">Mock data</span>' : ''; }
   try {
     const h = await api.health();
@@ -679,243 +861,253 @@ async function loadChrome() {
    ========================================================================= */
 
 const TRAP_INFO = {
-  played_window: ['Played video window', 'A/B tests showed a cut of the video; timestamps are cited only inside the window viewers saw.'],
-  refill_excluded: ['Non-randomized refill excluded', 'Treatment arms padded by an audience-expansion refill are compared on randomized blocks only.'],
-  conditional_met: ['Conditional test: condition met', '"Test only if the settled count is zero" held at the cutoff, so a test was proposed.'],
+  played_window: ['Played video window', 'Timestamps are cited only inside the part of the video viewers saw.'],
+  refill_excluded: ['Non-randomized refill excluded', 'A/B arms padded by a refill are compared on randomized blocks only.'],
+  conditional_met: ['Conditional test: met', 'The test condition held at the cutoff, so a test was proposed.'],
   conditional_not_met: ['Conditional test: not met', 'The condition did not hold at the cutoff, so no test was proposed.'],
-  record_pricing: ['Test priced from signed records', 'Per-arm prices, fees, sample sizes and review days parsed from limit records.'],
-  future_limits_skipped: ['Future-dated limits skipped', '"Next release" limits effective after the decision deadline were not applied.'],
+  record_pricing: ['Test priced from records', 'Per-arm prices and fees were read from signed limit records.'],
+  future_limits_skipped: ['Future-dated limits skipped', 'Limits effective after the cutoff were visible but not applied.'],
 };
 const OUTPUT_INFO = [
-  ['with_proposed_test', 'Proposed tests', 'follow-up test with arms and decision rule'],
-  ['with_analyzed_test', 'Analyzed A/B tests', 'completed test findings'],
-  ['with_creative', 'Creative recommendations', 'edits citing timestamps or copy'],
-  ['with_overrides', 'Validated overrides', 'question-driven, cited constraints'],
+  ['with_proposed_test', 'proposed', 'Proposed tests', 'Follow-up test with arms and a decision rule'],
+  ['with_analyzed_test', 'analyzed', 'Analyzed A/B tests', 'Completed test findings'],
+  ['with_creative', 'creative', 'Creative edits', 'Edits citing timestamps or copy'],
+  ['with_overrides', 'overrides', 'Validated overrides', 'Question-driven, cited constraints'],
 ];
+const CAMPAIGN_SORTS = [['budget', 'Budget'], ['held', 'Held back'], ['name', 'Name']];
 
 async function viewOverview(ctx) {
   const s = await api.summary();
   if (!ctx.isCurrent()) return;
-  const run = s.run || {};
   const counts = s.counts;
-  const budget = s.budget;
-  const usage = s.usage;
+  const nCamp = Array.isArray(s.campaigns) ? s.campaigns.length : null;
+  const cs = ctx.params.get('csort');
+  if (cs) state.overview.campaignSort = cs === 'unallocated' ? 'held' : CAMPAIGN_SORTS.some(([k]) => k === cs) ? cs : 'budget';
 
-  const head = html`<div class="page-head">
-    <div class="page-head__title">
-      <span class="eyebrow">Scored run</span>
-      <h1>Run overview</h1>
-      <div class="page-head__meta">
-        <span>Run <b class="mono">${run.run_id || DASH}</b></span>
-        <span>Started <b>${fmt.dateTime(run.started_at)}</b></span>
-        <span>Finished <b>${fmt.dateTime(run.finished_at)}</b></span>
-        ${run.git_commit ? html`<span title="${run.git_commit_in_history === false ? 'Commit recorded when the run started; the repository history was later rewritten, so this hash is not in the published history.' : 'Commit recorded when the run started'}">Commit <b class="mono">${String(run.git_commit).slice(0, 7)}</b>${run.git_commit_in_history === false ? ' (pre-rewrite)' : ''}</span>` : ''}
-        ${(run.models_used && run.models_used.length) ? html`<span>Models used <b>${run.models_used.join(', ')}</b></span>` : listModels(run.models).length ? html`<span>Models <b>${listModels(run.models).join(', ')}</b></span>` : ''}
-        ${listPrompts(run.prompts).length ? html`<span>Prompts <b>${listPrompts(run.prompts).join(', ')}</b></span>` : ''}
-        ${s.run == null ? html`<span>Run manifest not found</span>` : ''}
-      </div>
-    </div>
-    <a class="btn" href="#/cases">Browse all cases ${raw(ICON.right)}</a>
-  </div>`;
+  const head = html`<div class="page-head"><div class="page-head__title"><h1>Run overview</h1>
+    <p class="page-head__sub">${counts ? `${plural(counts.cases, 'client request')}` : 'Client requests'}${nCamp != null ? ` across ${plural(nCamp, 'campaign')}` : ''} · <a href="#/cases">Browse all cases</a></p></div></div>`;
 
-  const hasVerdicts = counts && ['PASS', 'WARN', 'FAIL'].some((k) => isNum(counts[k]));
+  const sortTools = Array.isArray(s.campaigns) && s.campaigns.length ? html`<div class="seg" role="group" aria-label="Sort campaigns by">${CAMPAIGN_SORTS.map(([k, l]) => html`<button type="button" data-csort="${k}" aria-pressed="${state.overview.campaignSort === k}">${l}</button>`)}</div>${tableToggle('campaigns', 'budget by campaign')}` : '';
+
   ctx.main.innerHTML = String(html`${head}
     ${missingBanner(s.missing)}
-    ${kpiRow(s)}
-    <div class="grid grid--1-2">
-      ${card({ id: 'verdicts', title: 'Evaluator verdicts', sub: 'One verdict per request', body: hasVerdicts ? verdictDonut(counts) : missingNote('Verdict data') })}
-      ${card({ id: 'campaigns', title: 'Budget allocation by campaign', sub: 'Allocated vs held back, per client campaign. Select a row to see its cases.', flush: true,
-        right: Array.isArray(s.campaigns) && s.campaigns.length ? html`<div class="seg" role="group" aria-label="Sort campaigns by">
-          <button type="button" data-csort="budget" aria-pressed="${state.overview.campaignSort === 'budget'}">Budget</button>
-          <button type="button" data-csort="unallocated" aria-pressed="${state.overview.campaignSort === 'unallocated'}">Unallocated</button>
-          <button type="button" data-csort="brand" aria-pressed="${state.overview.campaignSort === 'brand'}">Brand</button></div>` : '',
-        body: html`<div id="camp-chart">${campaignChart(s.campaigns)}</div>` })}
+    <div class="grid">
+      ${heroCard(counts)}
+      <div class="s-7 tiles-col tiles">${statTiles(s)}</div>
     </div>
-    <div class="grid grid--2 mt">
-      ${card({ id: 'outputs', title: 'Outputs mix', sub: counts ? `Share of ${fmt.int(counts.cases)} plans that include each output` : '', body: outputsMix(s.outputs, s.objectives, counts) })}
-      ${card({ id: 'traps', title: 'Evidence traps handled', sub: 'Dataset patterns detected in code and explained in the plan', body: trapsList(s.traps) })}
+    <div class="grid">
+      ${card({ id: 'campaigns', cls: 's-12', title: 'Budget by campaign', sub: 'Allocated on a track of the campaign budget; the lighter part is held back. Select a row to see its cases.', flush: true, tools: sortTools, body: html`<div id="camp-chart">${campaignChart(s.campaigns)}</div>` })}
     </div>
-    <div class="mt">
-      ${card({ id: 'models', title: 'Model usage', sub: usage ? `${fmt.int(usage.calls)} calls · ${fmt.int(usage.total_tokens)} tokens · ${fmt.int(usage.cache_hits)} cache hits` : '', flush: true,
-        right: html`<a class="btn btn--sm btn--ghost" href="#/evaluation">Usage details ${raw(ICON.right)}</a>`,
-        body: usage ? modelTable(usage.per_model, usage) : html`<div class="card__body">${missingNote('Usage data')}</div>` })}
-    </div>`);
+    <div class="grid">
+      ${card({ id: 'traps', cls: 's-7 traps-col', title: 'Evidence traps handled', sub: 'Cases where a dataset pattern was detected and explained', tools: s.traps ? tableToggle('traps', 'evidence traps') : '', body: trapsList(s.traps, counts) })}
+      ${card({ id: 'outputs', cls: 's-5 outputs-col', title: 'Plan outputs', sub: counts ? `Plans that include each output, of ${fmt.int(counts.cases)}` : '', body: outputsList(s.outputs, s.objectives, counts) })}
+    </div>
+    <div class="grid">
+      ${card({ id: 'models', cls: 's-12', title: 'Model usage', sub: s.usage ? `${fmt.int(s.usage.calls)} calls · ${fmt.compact(s.usage.total_tokens)} tokens · ${fmt.int(s.usage.cache_hits)} cache hits` : '', flush: true,
+        tools: s.usage ? html`${tableToggle('models', 'model usage')}<a class="btn btn--sm btn--ghost" href="#/evaluation">Usage details ${raw(ICON.right)}</a>` : '',
+        body: s.usage ? modelUsage(s.usage) : html`<div class="card__body">${missingNote('Usage data')}</div>` })}
+    </div>
+    <div class="grid">${runDetails(s.run, s.usage)}</div>`);
 
   $$('[data-csort]', ctx.main).forEach((b) => b.addEventListener('click', () => {
     state.overview.campaignSort = b.dataset.csort;
     $$('[data-csort]', ctx.main).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     $('#camp-chart', ctx.main).innerHTML = String(campaignChart(s.campaigns));
+    const qp = new URLSearchParams();
+    if (state.overview.campaignSort !== 'budget') qp.set('csort', state.overview.campaignSort);
+    replaceHashQuery('/overview', qp);
   }));
 }
 
-function kpiRow(s) {
-  const c = s.counts, b = s.budget, u = s.usage;
-  const tile = (label, value, note, extra = '', wide = false) => html`<div class="card kpi${wide ? ' kpi--wide' : ''}"><span class="kpi__label">${label}</span><span class="kpi__value">${value}</span>${extra}${note ? html`<span class="kpi__note">${note}</span>` : ''}</div>`;
-  const nCamp = Array.isArray(s.campaigns) ? s.campaigns.length : null;
-  const tiles = [];
-  tiles.push(c ? tile('Requests planned', fmt.int(c.cases), nCamp != null ? `${plural(nCamp, 'campaign')}` : '') : tile('Requests planned', DASH, 'Counts unavailable'));
-  if (c && !isNum(c.PASS)) tiles.push(tile('Pass rate', DASH, 'Evaluation results not found'));
-  else if (c) {
-    const total = (c.PASS || 0) + (c.WARN || 0) + (c.FAIL || 0);
-    tiles.push(tile('Pass rate', fmt.share(c.PASS, total), '', html`<div class="kpi__verdicts">
-      <span class="ico-pass" title="PASS">${raw(ICON.pass.replace('<svg', '<svg width="13" height="13"'))}<span style="color:var(--good-ink)">${fmt.int(c.PASS)} PASS</span></span>
-      <span class="ico-warn" title="WARN">${raw(ICON.warn.replace('<svg', '<svg width="13" height="13"'))}<span style="color:var(--warn-ink)">${fmt.int(c.WARN)} WARN</span></span>
-      <span class="ico-fail" title="FAIL">${raw(ICON.fail.replace('<svg', '<svg width="13" height="13"'))}<span style="color:var(--bad-ink)">${fmt.int(c.FAIL)} FAIL</span></span></div>`, true));
-  }
-  if (b) {
-    tiles.push(tile('Budget requested', fmt.money(b.total_usd), 'Sum of client budgets'));
-    tiles.push(tile('Allocated', fmt.money(b.allocated_usd), `${fmt.share(b.allocated_usd, b.total_usd)} of budget`,
-      html`<div class="meter" aria-hidden="true"><i style="width:${(100 * (b.allocated_usd || 0)) / (b.total_usd || 1)}%;background:var(--series-alloc)"></i><i style="flex:1" class="sw--unalloc"></i></div>`));
-    tiles.push(tile('Unallocated', fmt.money(b.unallocated_usd), `Held back in ${plural(b.cases_with_unallocated || 0, 'case')}`));
-  } else {
-    tiles.push(tile('Budget', DASH, 'Budget data unavailable'));
-  }
-  if (u) {
-    tiles.push(tile('Tokens per request', fmt.int(u.avg_tokens_per_request), `${fmt.int(u.total_tokens)} total over ${fmt.int(u.calls)} calls`));
-    tiles.push(tile('Cost', fmt.money(u.actual_cost_usd), `${fmt.money(u.list_cost_usd)} at list prices · ${fmt.money(u.list_cost_per_request_usd, 4)} per request`));
-  } else {
-    tiles.push(tile('Tokens and cost', DASH, 'Usage report unavailable'));
-  }
-  return html`<div class="grid grid--kpi">${tiles}</div>`;
+function heroCard(c) {
+  const hasVerdicts = c && ['PASS', 'WARN', 'FAIL'].some((k) => isNum(c[k]));
+  if (!hasVerdicts) return html`<section class="card hero s-5 hero-col" aria-labelledby="hero-h"><span class="hero__label" id="hero-h">Evaluator verdicts</span>${missingNote('Verdict data')}</section>`;
+  const P = c.PASS || 0, W = c.WARN || 0, F = c.FAIL || 0, total = P + W + F;
+  const parts = [
+    { k: 'PASS', key: 'pass', n: P, cls: 'seg-pass', word: 'pass' },
+    { k: 'WARN', key: 'warn', n: W, cls: 'seg-warn', word: W === 1 ? 'warning' : 'warnings' },
+    { k: 'FAIL', key: 'fail', n: F, cls: 'seg-fail', word: 'fail' },
+  ];
+  const tipFor = (p) => tt(p.k, [[fmt.int(p.n), 'plans'], [fmt.share(p.n, total), `of ${fmt.int(total)}`]]);
+  const label = `Verdicts: ${parts.map((p) => `${fmt.int(p.n)} ${p.k}`).join(', ')} of ${fmt.int(total)} plans`;
+  const chart = html`
+    ${segBar(parts.map((p) => ({ value: p.n, cls: p.cls, tip: tipFor(p) })), label)}
+    <ul class="legend" aria-label="Verdict legend">${parts.map((p) => html`<li><a href="#/cases?verdict=${p.k}" data-tt="${tipFor(p)}" aria-label="${fmt.int(p.n)} ${p.k} plans, view them">${statusIcon(p.key, p.k)}${fmt.human(p.key)} <b>${fmt.int(p.n)}</b></a></li>`)}</ul>`;
+  const table = html`<table class="data"><thead><tr><th scope="col">Verdict</th><th scope="col" class="num">Plans</th><th scope="col" class="num">Share</th></tr></thead>
+    <tbody>${parts.map((p) => html`<tr><th scope="row">${verdictBadge(p.k)}</th><td class="num">${fmt.int(p.n)}</td><td class="num">${fmt.share(p.n, total)}</td></tr>`)}</tbody></table>`;
+  return html`<section class="card hero s-5 hero-col" aria-labelledby="hero-h">
+    <div class="hero__top"><div><h2 class="hero__label" id="hero-h">Evaluator verdicts</h2>
+      <p class="hero__fig"><span>${fmt.int(P)} of ${fmt.int(total)}</span> <span>plans pass</span></p></div>${tableToggle('verdicts', 'verdicts')}</div>
+    <p class="hero__sub"><b>${fmt.int(F)}</b> fail · ${W ? html`<a href="#/cases?verdict=WARN"><b>${fmt.int(W)}</b> ${W === 1 ? 'warning' : 'warnings'}</a>` : html`<b>0</b> warnings`} · ${fmt.share(P, total)} pass rate</p>
+    <div class="hero__foot">${chartFrame('verdicts', chart, table)}</div>
+  </section>`;
 }
 
-function verdictDonut(c) {
-  const data = [
-    { k: 'PASS', v: c.PASS || 0, color: 'var(--good)' },
-    { k: 'WARN', v: c.WARN || 0, color: 'var(--warn)' },
-    { k: 'FAIL', v: c.FAIL || 0, color: 'var(--bad)' },
-  ];
-  const total = data.reduce((a, d) => a + d.v, 0);
-  const R = 62, SW = 18, C = 2 * Math.PI * R;
-  const nonzero = data.filter((d) => d.v > 0);
-  const gap = nonzero.length > 1 ? 3 : 0;
-  const minLen = 6;
-  // Lengths with a visible minimum for tiny non-zero slices, re-normalized to the circumference.
-  let lens = data.map((d) => (d.v > 0 ? Math.max(minLen, (d.v / (total || 1)) * C) : 0));
-  const over = lens.reduce((a, b) => a + b, 0) - C;
-  if (over > 0) { const iMax = lens.indexOf(Math.max(...lens)); lens[iMax] -= over; }
-  let offset = 0;
-  const arcs = data.map((d, i) => {
-    if (!lens[i]) return '';
-    const len = Math.max(0.5, lens[i] - gap);
-    const a = `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${d.color}" stroke-width="${SW}" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 80 80)"><title>${d.k}: ${fmt.int(d.v)} (${fmt.share(d.v, total)})</title></circle>`;
-    offset += lens[i];
-    return a;
-  }).join('');
-  const label = `Verdicts: ${data.map((d) => `${fmt.int(d.v)} ${d.k}`).join(', ')} of ${fmt.int(total)} requests`;
-  return html`<div class="donut-wrap">
-    <svg class="donut" viewBox="0 0 160 160" role="img" aria-label="${label}">
-      <circle cx="80" cy="80" r="${R}" fill="none" stroke="var(--surface-3)" stroke-width="${SW}"/>
-      ${raw(arcs)}
-      <text x="80" y="80" text-anchor="middle" class="donut__center-value">${fmt.share(c.PASS, total)}</text>
-      <text x="80" y="99" text-anchor="middle" class="donut__center-label">pass · ${fmt.int(total)} cases</text>
-    </svg>
-    <ul class="legend" style="flex:1;min-width:150px">
-      ${data.map((d) => html`<li><span class="sw" style="background:${d.color}" aria-hidden="true"></span>
-        <a href="#/cases?verdict=${d.k}" aria-label="${fmt.int(d.v)} ${d.k} cases, view them">${verdictBadge(d.k)}</a>
-        <span class="val">${fmt.int(d.v)} <span class="muted" style="color:var(--text-3);font-weight:500">${fmt.share(d.v, total)}</span></span></li>`)}
-    </ul>
-  </div>`;
+function statTiles(s) {
+  const b = s.budget, u = s.usage;
+  const out = [];
+  if (b) {
+    const label = `${fmt.usd(b.allocated_usd)} allocated, ${fmt.usd(b.unallocated_usd)} held back of ${fmt.usd(b.total_usd)}`;
+    out.push(tile({ label: 'Allocated', value: fmt.usd(b.allocated_usd), sub: `${fmt.share(b.allocated_usd, b.total_usd)} of ${fmt.usd(b.total_usd)} requested`,
+      meter: meterBar(b.allocated_usd, b.unallocated_usd, { label, focusable: true, tip: tt('Budget requested', [[fmt.usd(b.allocated_usd), `allocated · ${fmt.share(b.allocated_usd, b.total_usd)}`], [fmt.usd(b.unallocated_usd), `held back · ${fmt.share(b.unallocated_usd, b.total_usd)}`], [fmt.usd(b.total_usd), 'total']]) }) }));
+    out.push(tile({ label: 'Held back', value: fmt.usd(b.unallocated_usd), sub: html`in <a href="#/cases?has=unallocated">${plural(b.cases_with_unallocated || 0, 'case')}</a> where the evidence did not support spending` }));
+  } else {
+    out.push(tile({ label: 'Allocated', value: DASH, sub: 'Budget data unavailable' }));
+    out.push(tile({ label: 'Held back', value: DASH, sub: 'Budget data unavailable' }));
+  }
+  if (u) {
+    out.push(tile({ label: 'Tokens per request', value: fmt.int(u.avg_tokens_per_request), sub: `${fmt.compact(u.total_tokens)} total over ${fmt.int(u.calls)} calls` }));
+    out.push(tile({ label: 'Cost', value: fmt.money(u.actual_cost_usd), sub: `Free tier · ${fmt.money(u.list_cost_usd)} at list price` }));
+  } else {
+    out.push(tile({ label: 'Tokens per request', value: DASH, sub: 'Usage report unavailable' }));
+    out.push(tile({ label: 'Cost', value: DASH, sub: 'Usage report unavailable' }));
+  }
+  return out;
+}
+
+function niceScale(max) {
+  if (!(max > 0)) return { top: 1, ticks: [0, 1] };
+  // Smallest clean step that keeps the axis to at most 8 ticks (7 intervals).
+  const mag = 10 ** Math.floor(Math.log10(max / 7));
+  const step = [1, 2, 2.5, 5, 10, 20].map((m) => m * mag).find((s) => Math.ceil(max / s) <= 7) || 20 * mag;
+  const top = Math.ceil(max / step) * step;
+  const ticks = [];
+  for (let v = 0; v <= top + step / 2; v += step) ticks.push(v);
+  return { top, ticks };
 }
 
 function campaignChart(campaigns) {
   if (campaigns == null) return html`<div class="card__body">${missingNote('Campaign data')}</div>`;
   if (!campaigns.length) return html`<div class="card__body">${emptyNote('No campaigns in this run.')}</div>`;
   const key = state.overview.campaignSort;
-  const rows = [...campaigns].sort((a, b) => key === 'brand' ? String(a.brand).localeCompare(String(b.brand))
-    : key === 'unallocated' ? (b.unallocated_usd || 0) - (a.unallocated_usd || 0) : (b.budget_usd || 0) - (a.budget_usd || 0));
-  const max = Math.max(...rows.map((r) => r.budget_usd || 0), 1);
-  const W = 1000, H = 14, gap = 4;
-  const bar = (r) => {
-    const wa = ((r.allocated_usd || 0) / max) * W;
-    const wu = ((r.unallocated_usd || 0) / max) * W;
-    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <rect x="0" y="0" width="${W}" height="${H}" fill="var(--surface-2)"/>
-      ${wa > 0 ? `<rect x="0" y="0" width="${Math.max(2, wa - (wu > 0 ? gap : 0)).toFixed(1)}" height="${H}" rx="2" fill="var(--series-alloc)"/>` : ''}
-      ${wu > 0 ? `<rect x="${wa.toFixed(1)}" y="0" width="${Math.max(2, wu).toFixed(1)}" height="${H}" rx="2" fill="url(#hatch-c)"/>` : ''}
-    </svg>`;
-  };
-  return html`
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="hatch-c" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(135)"><rect width="8" height="8" fill="#dfe3e8"/><rect width="4" height="8" fill="var(--series-unalloc)"/></pattern></defs></svg>
-    <div style="padding:0 18px 8px"><ul class="legend legend--row" aria-label="Legend">
-      <li><span class="sw sw--alloc" aria-hidden="true"></span>Allocated</li>
-      <li><span class="sw sw--unalloc" aria-hidden="true"></span>Unallocated (held back)</li>
-    </ul></div>
-    <div class="axis-row" aria-hidden="true"><span></span><span class="ticks"><span>$0</span><span>${fmt.moneyAxis(max / 2)}</span><span>${fmt.moneyAxis(max)}</span></span><span style="text-align:right">Allocated of budget</span></div>
-    <ul class="camp-list" aria-label="Campaigns">
-      ${rows.map((r) => html`<li><a class="camp-row" href="#/cases?campaign=${encodeURIComponent(r.campaign_id)}"
-          aria-label="${r.brand}, ${r.title || r.campaign_id}: ${fmt.money(r.allocated_usd)} allocated, ${fmt.money(r.unallocated_usd)} unallocated of ${fmt.money(r.budget_usd)} over ${plural(r.cases || 0, 'case')}${r.WARN ? `, ${r.WARN} WARN` : ''}${r.FAIL ? `, ${r.FAIL} FAIL` : ''}">
-        <span class="camp-row__name"><b>${r.brand || r.campaign_id}</b><span>${r.title || r.campaign_id} · ${plural(r.cases || 0, 'case')}</span></span>
-        ${raw(bar(r))}
-        <span class="camp-row__val"><b>${fmt.money(r.allocated_usd)}</b><span class="camp-row__of">of ${fmt.money(r.budget_usd)}${r.WARN ? html`<span class="warnmark">${r.WARN} WARN</span>` : ''}${r.FAIL ? html`<span class="failmark">${r.FAIL} FAIL</span>` : ''}</span></span>
-      </a></li>`)}
-    </ul>`;
+  const rows = [...campaigns].sort((a, b) => key === 'name' ? String(a.brand).localeCompare(String(b.brand))
+    : key === 'held' ? (b.unallocated_usd || 0) - (a.unallocated_usd || 0) || (b.budget_usd || 0) - (a.budget_usd || 0)
+      : (b.budget_usd || 0) - (a.budget_usd || 0));
+  const { top, ticks } = niceScale(Math.max(...rows.map((r) => r.budget_usd || 0)));
+  const pct = (v) => `${((100 * v) / top).toFixed(3)}%`;
+  const rowTip = (r) => tt(`${r.brand || r.campaign_id} · ${r.title || r.campaign_id}`, [
+    [fmt.usd(r.allocated_usd), `allocated · ${fmt.share(r.allocated_usd, r.budget_usd)}`],
+    [fmt.usd(r.unallocated_usd), 'held back'],
+    [fmt.usd(r.budget_usd), 'budget'],
+    [fmt.int(r.cases), `cases · ${fmt.int(r.PASS)} pass${r.WARN ? `, ${fmt.int(r.WARN)} warn` : ''}${r.FAIL ? `, ${fmt.int(r.FAIL)} fail` : ''}`],
+  ]);
+  const chart = html`<div class="rbars">
+    <div class="rbars__axis" aria-hidden="true"><span>Campaign</span><span class="rbars__ticks">${ticks.map((t) => html`<span style="left:${pct(t)}">${fmt.moneyAxis(t)}</span>`)}</span><span class="rbars__axis-end">Allocated of budget</span></div>
+    <div class="rbars__grid" aria-hidden="true">${ticks.map((t) => html`<i style="left:${pct(t)}"></i>`)}</div>
+    <ul aria-label="Campaigns, ${key === 'name' ? 'by name' : key === 'held' ? 'by held back' : 'by budget'}">${rows.map((r) => html`<li><a class="rbar" href="#/cases?campaign=${encodeURIComponent(r.campaign_id)}" data-tt="${rowTip(r)}"
+        aria-label="${r.brand}, ${r.title || r.campaign_id}: ${fmt.usd(r.allocated_usd)} allocated of ${fmt.usd(r.budget_usd)}, ${fmt.usd(r.unallocated_usd)} held back, ${plural(r.cases || 0, 'case')}${r.WARN ? `, ${r.WARN} WARN` : ''}${r.FAIL ? `, ${r.FAIL} FAIL` : ''}. View cases.">
+      <span class="rbar__name"><span>${r.brand || r.campaign_id}</span>${r.FAIL ? html`<span class="rbar__flag rbar__flag--fail">${raw(ICON.fail)}${r.FAIL}</span>` : ''}${r.WARN ? html`<span class="rbar__flag rbar__flag--warn">${raw(ICON.warn)}${r.WARN}</span>` : ''}</span>
+      <span class="rbar__track"><span style="display:block;width:${pct(r.budget_usd || 0)}">${meterBar(r.allocated_usd, r.unallocated_usd)}</span></span>
+      <span class="rbar__val"><b>${fmt.usd(r.allocated_usd)}</b> <span>of ${fmt.usd(r.budget_usd)}</span></span>
+    </a></li>`)}</ul></div>
+    <div class="rbars__legend"><ul class="legend"><li><span class="sw seg-alloc" aria-hidden="true"></span>Allocated</li><li><span class="sw seg-held" aria-hidden="true"></span>Held back (rest of the budget)</li><li>${statusIcon('warn', 'Warning')}Cases with a warning</li></ul></div>`;
+  const table = html`<div class="table-wrap" tabindex="0" role="region" aria-label="Budget by campaign table"><table class="data">
+    <thead><tr><th scope="col">Brand</th><th scope="col">Campaign</th><th scope="col" class="num">Cases</th><th scope="col" class="num">Budget</th><th scope="col" class="num">Allocated</th><th scope="col" class="num">Held back</th><th scope="col">Verdicts</th></tr></thead>
+    <tbody>${rows.map((r) => html`<tr><th scope="row"><a href="#/cases?campaign=${encodeURIComponent(r.campaign_id)}">${r.brand || r.campaign_id}</a></th><td>${r.title || DASH}</td>
+      <td class="num">${fmt.int(r.cases)}</td><td class="num">${fmt.usd(r.budget_usd)}</td><td class="num">${fmt.usd(r.allocated_usd)}</td><td class="num">${fmt.usd(r.unallocated_usd)}</td>
+      <td class="nowrap">${fmt.int(r.PASS)} pass${r.WARN ? ` · ${fmt.int(r.WARN)} warn` : ''}${r.FAIL ? ` · ${fmt.int(r.FAIL)} fail` : ''}</td></tr>`)}</tbody></table></div>`;
+  return chartFrame('campaigns', chart, table);
 }
 
-function outputsMix(outputs, objectives, counts) {
+function trapsList(traps, counts) {
+  if (traps == null) return missingNote('Trap counts');
+  const keys = [...Object.keys(TRAP_INFO).filter((k) => k in traps), ...Object.keys(traps).filter((k) => !(k in TRAP_INFO))];
+  if (!keys.length) return emptyNote('No traps recorded.');
+  const total = counts && counts.cases;
+  const max = Math.max(...keys.map((k) => traps[k] || 0), 1);
+  const rows = keys.map((k) => ({ k, n: traps[k] || 0, t: (TRAP_INFO[k] || [fmt.human(k)])[0], d: (TRAP_INFO[k] || [, ''])[1] }));
+  const chart = html`<ul class="mlist">${rows.map((r) => html`<li><a class="mrow" href="#/cases?tag=${encodeURIComponent(r.k)}"
+      data-tt="${tt(r.t, [[fmt.int(r.n), 'cases'], ...(total ? [[fmt.share(r.n, total), `of ${fmt.int(total)} requests`]] : [])])}" aria-label="${r.t}: ${plural(r.n, 'case')}. ${r.d} View cases.">
+    <span class="mrow__name">${r.t}</span>
+    <span class="bar1" aria-hidden="true"><i style="width:${((100 * r.n) / max).toFixed(2)}%"></i></span>
+    <span class="mrow__fig">${fmt.int(r.n)}</span>
+    <span class="mrow__desc">${r.d}</span></a></li>`)}</ul>`;
+  const table = html`<table class="data"><thead><tr><th scope="col">Trap</th><th scope="col" class="num">Cases</th><th scope="col" class="num">Share</th></tr></thead>
+    <tbody>${rows.map((r) => html`<tr><th scope="row">${r.t}</th><td class="num">${fmt.int(r.n)}</td><td class="num">${total ? fmt.share(r.n, total) : DASH}</td></tr>`)}</tbody></table>`;
+  return chartFrame('traps', chart, table);
+}
+
+function outputsList(outputs, objectives, counts) {
   const total = counts ? counts.cases : null;
-  const part1 = outputs == null ? missingNote('Output counts') : html`<ul class="hbars">
-    ${OUTPUT_INFO.map(([k, label, hint]) => {
-      const v = outputs[k] || 0;
-      return html`<li class="hbar"><span class="hbar__label">${label}<small>${hint}</small></span>
-        <span class="hbar__val">${fmt.int(v)}<small>${total ? fmt.share(v, total) : ''}</small></span>
-        <span class="hbar__track" aria-hidden="true"><span class="hbar__fill" style="display:block;width:${total ? Math.max(0.4, (100 * v) / total) : 0}%"></span></span></li>`;
-    })}
-  </ul>`;
+  const part1 = outputs == null ? missingNote('Output counts') : html`<ul class="slist">${OUTPUT_INFO.map(([k, has, label, hint]) => html`<li>
+    <a class="srow" href="#/cases?has=${has}"><span class="srow__name">${label}<span class="srow__hint">${hint}</span></span>
+    <span class="srow__fig">${fmt.int(outputs[k] || 0)}${total ? html`<small>${fmt.share(outputs[k] || 0, total)}</small>` : ''}</span></a></li>`)}</ul>`;
   let part2 = '';
   if (objectives && Object.keys(objectives).length) {
     const entries = Object.entries(objectives).sort((a, b) => b[1] - a[1]);
-    const sum = entries.reduce((a, [, v]) => a + v, 0);
-    part2 = html`<h3 class="sub-h" style="margin-top:20px">Client objectives</h3>
-      <ul class="hbars">${entries.map(([k, v]) => html`<li class="hbar"><a class="hbar__label" href="#/cases?objective=${encodeURIComponent(k)}">${fmt.human(k)}</a>
-        <span class="hbar__val">${fmt.int(v)}<small>${fmt.share(v, sum)}</small></span>
-        <span class="hbar__track" aria-hidden="true"><span class="hbar__fill" style="display:block;width:${(100 * v) / (sum || 1)}%;background:var(--series-alloc-2)"></span></span></li>`)}</ul>`;
+    const n = entries.reduce((a, [, v]) => a + v, 0);
+    part2 = html`<h3 class="sub-h sub-h--gap">Client objectives</h3><ul class="slist">${entries.map(([k, v]) => html`<li>
+      <a class="srow" href="#/cases?objective=${encodeURIComponent(k)}"><span class="srow__name">${fmt.human(k)}</span>
+      <span class="srow__fig">${fmt.int(v)}<small>${fmt.share(v, n)}</small></span></a></li>`)}</ul>`;
   } else if (objectives == null) {
-    part2 = html`<div class="mt">${missingNote('Objective counts')}</div>`;
+    part2 = html`<div style="margin-top:16px">${missingNote('Objective counts')}</div>`;
   }
   return html`${part1}${part2}`;
 }
 
-function trapsList(traps) {
-  if (traps == null) return missingNote('Trap counts');
-  const keys = [...Object.keys(TRAP_INFO).filter((k) => k in traps), ...Object.keys(traps).filter((k) => !(k in TRAP_INFO))];
-  if (!keys.length) return emptyNote('No traps recorded.');
-  return html`<ul class="traps">${keys.map((k) => {
-    const [t, d] = TRAP_INFO[k] || [fmt.human(k), ''];
-    return html`<li class="trap"><span class="trap__n">${fmt.int(traps[k])}</span><span class="trap__t">${t}</span><span class="trap__d">${d}</span></li>`;
-  })}</ul>`;
+function modelUsage(u) {
+  const per = Array.isArray(u.per_model) ? u.per_model : [];
+  if (!per.length) return html`<div class="card__body">${emptyNote('No model calls recorded.')}</div>`;
+  const rows = [...per].sort((a, b) => (b.calls || 0) - (a.calls || 0));
+  const max = Math.max(...rows.map((m) => m.calls || 0), 1);
+  const tokens = (m) => (m.input_tokens || 0) + (m.output_tokens || 0);
+  const chart = html`<div class="table-wrap"><table class="data usage-table">
+    <colgroup><col class="u-name"><col style="width:34%"><col class="u-in"><col class="u-out"><col class="u-last"></colgroup>
+    <thead><tr><th scope="col">Model</th><th scope="col">Calls</th><th scope="col" class="num">Input tokens</th><th scope="col" class="num">Output tokens</th><th scope="col" class="num">List cost</th></tr></thead>
+    <tbody>${rows.map((m) => html`<tr>
+      <th scope="row"><span class="mono">${m.model}</span><span class="sub-num">${m.provider || ''}</span></th>
+      <td><div class="cell-bar"><span class="bar1" tabindex="0" role="img" aria-label="${m.model}: ${fmt.int(m.calls)} calls" data-tt="${tt(m.model, [[fmt.int(m.calls), `calls · ${fmt.share(m.calls, u.calls)} of all`], [fmt.int(m.cache_hits), 'cache hits'], [fmt.compact(tokens(m)), 'tokens']])}"><i style="width:${((100 * (m.calls || 0)) / max).toFixed(2)}%"></i></span><span class="val">${fmt.int(m.calls)}</span></div></td>
+      <td class="num">${fmt.int(m.input_tokens)}</td><td class="num">${fmt.int(m.output_tokens)}</td><td class="num">${fmt.money(m.list_cost_usd, 4)}</td></tr>`)}</tbody></table></div>`;
+  return chartFrame('models', chart, modelTable(rows, u));
 }
 
-function modelTable(perModel, usage) {
-  if (!Array.isArray(perModel) || !perModel.length) return html`<div class="card__body">${emptyNote('No model calls recorded.')}</div>`;
+/** Full per-model table (Overview table view and Evaluation). Shares the usage-table column grid. */
+function modelTable(rows, u) {
   const tot = (m) => (m.input_tokens || 0) + (m.output_tokens || 0);
-  const max = Math.max(...perModel.map(tot), 1);
-  const rows = [...perModel].sort((a, b) => tot(b) - tot(a));
-  return html`<div class="table-wrap" tabindex="0" role="region" aria-label="Model usage table"><table class="data">
-    <thead><tr><th scope="col">Model</th><th scope="col" class="num">Calls</th><th scope="col" class="num col-opt-md">Live</th><th scope="col" class="num col-opt-md">Cache hits</th>
-      <th scope="col" class="num">Input tokens</th><th scope="col" class="num">Output tokens</th><th scope="col">Share of tokens</th><th scope="col" class="num">List cost</th></tr></thead>
+  const all = u.total_tokens || rows.reduce((a, x) => a + tot(x), 0);
+  const max = Math.max(...rows.map(tot), 1);
+  return html`<div class="table-wrap" tabindex="0" role="region" aria-label="Usage per model"><table class="data usage-table">
+    <colgroup><col class="u-name"><col class="u-calls"><col class="u-in"><col class="u-out"><col class="u-bar"><col class="u-last"></colgroup>
+    <thead><tr><th scope="col">Model</th><th scope="col" class="num">Calls</th><th scope="col" class="num">Input tokens</th><th scope="col" class="num">Output tokens</th><th scope="col">Share of tokens</th><th scope="col" class="num">List cost</th></tr></thead>
     <tbody>${rows.map((m) => html`<tr>
-      <td class="nowrap"><span class="mono">${m.model}</span> <span class="muted">· ${m.provider || ''}</span></td>
-      <td class="num">${fmt.int(m.calls)}</td><td class="num col-opt-md">${fmt.int(m.live)}</td><td class="num col-opt-md">${fmt.int(m.cache_hits)}</td>
+      <th scope="row"><span class="mono">${m.model}</span><span class="sub-num">${m.provider || ''}</span></th>
+      <td class="num">${fmt.int(m.calls)}<span class="sub-num">${fmt.int(m.live)} live · ${fmt.int(m.cache_hits)} cached</span></td>
       <td class="num">${fmt.int(m.input_tokens)}</td><td class="num">${fmt.int(m.output_tokens)}</td>
-      <td><div class="inline-bar"><div class="inline-bar__track" aria-hidden="true"><i style="width:${(100 * (m.input_tokens || 0)) / max}%;background:var(--series-alloc)"></i><i style="width:${(100 * (m.output_tokens || 0)) / max}%;background:var(--step-llm)"></i></div><span class="inline-bar__val">${fmt.share(tot(m), usage.total_tokens || perModel.reduce((a, x) => a + tot(x), 0))}</span></div></td>
-      <td class="num">${fmt.money(m.list_cost_usd, 4)}</td></tr>`)}</tbody>
-  </table></div>
-  <div class="card__foot"><ul class="legend legend--row"><li><span class="sw" style="background:var(--series-alloc)" aria-hidden="true"></span>Input tokens</li><li><span class="sw" style="background:var(--step-llm)" aria-hidden="true"></span>Output tokens</li></ul></div>`;
+      <td><div class="cell-bar"><span class="bar1" role="img" aria-label="${fmt.share(tot(m), all)} of tokens" data-tt="${tt(m.model, [[fmt.int(tot(m)), 'tokens'], [fmt.share(tot(m), all), 'of all tokens']])}"><i style="width:${((100 * tot(m)) / max).toFixed(2)}%"></i></span><span class="val">${fmt.share(tot(m), all)}</span></div></td>
+      <td class="num">${fmt.money(m.list_cost_usd, 4)}</td></tr>`)}</tbody></table></div>`;
+}
+
+function runDetails(run, usage) {
+  if (!run) return html`<div class="s-12">${disclosure({ title: 'Run details', body: missingNote('The run manifest') })}</div>`;
+  const models = listModels(run.models);
+  const used = Array.isArray(run.models_used) ? run.models_used : [];
+  const pre = run.git_commit_in_history === false;
+  const item = (k, v) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return html`<div class="s-12">${disclosure({ id: 'run-details', title: 'Run details', sub: html`<span class="mono">${run.run_id || DASH}</span> · finished ${fmt.day(run.finished_at)}`, body: html`<dl class="dl2">
+    ${item('Run id', html`<span class="mono">${run.run_id || DASH}</span>`)}
+    ${item('Requests', usage ? fmt.int(usage.requests) : DASH)}
+    ${item('Started', fmt.dateTime(run.started_at))}
+    ${item('Finished', fmt.dateTime(run.finished_at))}
+    ${item('Commit', run.git_commit ? html`<span class="mono">${String(run.git_commit).slice(0, 7)}</span>${pre ? html` <span class="tag" data-tt="Recorded when the run started; the repository history was later rewritten, so this hash is not in the published history.">pre-rewrite</span>` : ''}` : DASH)}
+    ${item('Prompt versions', listPrompts(run.prompts).join(', ') || DASH)}
+    ${item('Models configured', models.length ? html`<span class="mono">${models.join(', ')}</span>` : DASH)}
+    ${item('Models used', used.length ? html`<span class="mono">${used.join(', ')}</span>` : DASH)}
+  </dl>` })}</div>`;
 }
 
 /* =========================================================================
-   View: Cases (filter, search, sort, paginate)
+   View: Cases (filter, search, sort, paginate; state lives in the URL)
    ========================================================================= */
 
 const VERDICT_RANK = { FAIL: 0, WARN: 1, PASS: 2 };
 const HAS_FILTERS = {
   proposed: ['Proposed test', (c) => c.has_proposed_test],
   analyzed: ['Analyzed A/B test', (c) => c.has_analyzed_test],
-  creative: ['Creative recommendations', (c) => c.has_creative],
+  creative: ['Creative edits', (c) => c.has_creative],
   overrides: ['Validated overrides', (c) => (c.n_overrides || 0) > 0],
-  unallocated: ['Unallocated budget', (c) => (c.unallocated_usd || 0) > 0],
+  unallocated: ['Held-back budget', (c) => (c.unallocated_usd || 0) > 0],
 };
+const OBJ_SHORT = { cost_per_outcome: 'Cost/outcome', max_confirmed_outcomes: 'Max outcomes', confirmed_outcomes: 'Outcomes', net_value: 'Net value' };
 const SORTERS = {
   case: (c) => caseNum(c.case_id),
   brand: (c) => String(c.brand || '').toLowerCase(),
@@ -926,6 +1118,7 @@ const SORTERS = {
   allocs: (c) => c.n_allocations || 0,
   verdict: (c) => VERDICT_RANK[String(c.verdict).toUpperCase()] ?? 3,
 };
+const NUM_SORTS = ['budget', 'allocated', 'unallocated', 'allocs'];
 
 function filterCases(all) {
   const f = state.cases.filters;
@@ -949,19 +1142,32 @@ function filterCases(all) {
   return list;
 }
 
+function outputChips(c) {
+  const items = [
+    ['proposed', 'Proposed test', c.has_proposed_test],
+    ['analyzed', 'Analyzed A/B test', c.has_analyzed_test],
+    ['creative', 'Creative edits', c.has_creative],
+    ['overrides', `Validated overrides${c.n_overrides ? ` (${c.n_overrides})` : ''}`, (c.n_overrides || 0) > 0],
+  ];
+  const on = items.filter((i) => i[2]).map((i) => i[1]);
+  return html`<span class="outs" role="img" aria-label="${on.length ? `Outputs: ${on.join(', ')}` : 'No extra outputs'}">${items.map(([k, t, v]) => html`<span class="out${v ? ' on' : ''}" data-tt="${v ? t : `${t}: none`}">${raw(ICON.out[k])}</span>`)}</span>`;
+}
+
 async function viewCases(ctx) {
   const data = await api.cases();
   if (!ctx.isCurrent()) return;
   const all = (data && data.cases) || [];
   const cs = state.cases;
 
-  // Deep-link params override remembered filters.
+  // Deep-link params override remembered state.
   const p = ctx.params;
   if ([...p.keys()].length) {
     cs.filters = { ...DEFAULT_FILTERS };
     for (const k of Object.keys(DEFAULT_FILTERS)) if (p.get(k)) cs.filters[k] = p.get(k);
+    cs.sort = { key: 'case', dir: 'asc' };
     if (p.get('sort')) { const [k, d] = p.get('sort').split(':'); if (SORTERS[k]) cs.sort = { key: k, dir: d === 'desc' ? 'desc' : 'asc' }; }
     cs.page = Math.max(1, Number(p.get('page')) || 1);
+    if (PAGE_SIZES.includes(Number(p.get('size')))) cs.pageSize = Number(p.get('size'));
   }
 
   const uniq = (fn) => [...new Set(all.flatMap(fn).filter(Boolean))];
@@ -970,30 +1176,27 @@ async function viewCases(ctx) {
   const tags = uniq((c) => c.tags || []).sort();
   const f = cs.filters;
   const opt = (v, label, cur) => html`<option value="${v}" ${v === cur ? raw('selected') : ''}>${label}</option>`;
+  const sel = (id, key, label, options) => html`<label for="${id}" class="sr-only">${label}</label><select id="${id}" class="select${f[key] ? ' is-set' : ''}" data-f="${key}">${options}</select>`;
+  const sortOpts = [['case:asc', 'Case number'], ['budget:desc', 'Budget, high first'], ['unallocated:desc', 'Held back, high first'], ['verdict:asc', 'Verdict, failing first'], ['brand:asc', 'Brand']];
 
   ctx.main.innerHTML = String(html`
-    <div class="page-head"><div class="page-head__title"><span class="eyebrow">Scored requests</span><h1>Cases</h1>
-      <div class="page-head__meta"><span>${plural(all.length, 'client request')} · search, filter and sort, then open a case for its full plan, checks and trace</span></div></div></div>
+    <div class="page-head"><div class="page-head__title"><h1>Cases</h1>
+      <p class="page-head__sub">${plural(all.length, 'client request')}. Search, filter and sort, then open a case for its plan, checks and trace.</p></div></div>
     ${missingBanner(data && data.missing)}
     <section class="card" aria-labelledby="cases-h">
       <h2 id="cases-h" class="sr-only">Case list</h2>
-      <form class="toolbar" role="search" aria-label="Filter cases" onsubmit="return false">
-        <div class="field field--grow"><label for="f-q">Search</label>
-          <div class="search">${raw(ICON.search)}<input id="f-q" class="input" type="search" placeholder="Case id, brand or question text" value="${f.q}" autocomplete="off"></div></div>
-        <div class="field"><label for="f-verdict">Verdict</label><select id="f-verdict" class="select" data-f="verdict">
-          ${opt('', 'All verdicts', f.verdict)}${['PASS', 'WARN', 'FAIL'].map((v) => opt(v, v, f.verdict))}</select></div>
-        <div class="field"><label for="f-objective">Objective</label><select id="f-objective" class="select" data-f="objective">
-          ${opt('', 'All objectives', f.objective)}${objectives.map((o) => opt(o, fmt.human(o), f.objective))}</select></div>
-        <div class="field"><label for="f-campaign">Campaign</label><select id="f-campaign" class="select" data-f="campaign" style="max-width:200px">
-          ${opt('', 'All campaigns', f.campaign)}${campaigns.map(([id, brand]) => opt(id, `${brand || id}`, f.campaign))}</select></div>
-        <div class="field"><label for="f-has">Includes</label><select id="f-has" class="select" data-f="has">
-          ${opt('', 'Anything', f.has)}${Object.entries(HAS_FILTERS).map(([k, [label]]) => opt(k, label, f.has))}</select></div>
-        ${tags.length ? html`<div class="field"><label for="f-tag">Tag</label><select id="f-tag" class="select" data-f="tag" style="max-width:180px">
-          ${opt('', 'All tags', f.tag)}${tags.map((t) => opt(t, fmt.human(t), f.tag))}</select></div>` : ''}
-        <div class="field"><span class="sr-only">Reset</span><button type="button" class="btn btn--ghost" id="f-reset">Reset</button></div>
+      <form class="filters" role="search" aria-label="Filter cases" onsubmit="return false">
+        <div class="search">${raw(ICON.search)}<label for="f-q" class="sr-only">Search cases</label><input id="f-q" class="input" type="search" placeholder="Search cases" title="Search by case id, brand or question text" value="${f.q}" autocomplete="off"></div>
+        ${sel('f-verdict', 'verdict', 'Verdict', html`${opt('', 'All verdicts', f.verdict)}${['PASS', 'WARN', 'FAIL'].map((v) => opt(v, v, f.verdict))}`)}
+        ${sel('f-objective', 'objective', 'Objective', html`${opt('', 'All objectives', f.objective)}${objectives.map((o) => opt(o, fmt.human(o), f.objective))}`)}
+        ${sel('f-campaign', 'campaign', 'Campaign', html`${opt('', 'All campaigns', f.campaign)}${campaigns.map(([id, brand]) => opt(id, `${brand || id}`, f.campaign))}`)}
+        ${sel('f-has', 'has', 'Includes', html`${opt('', 'Any output', f.has)}${Object.entries(HAS_FILTERS).map(([k, [label]]) => opt(k, label, f.has))}`)}
+        ${tags.length ? sel('f-tag', 'tag', 'Tag', html`${opt('', 'All tags', f.tag)}${tags.map((t) => opt(t, fmt.human(t), f.tag))}`) : ''}
+        <label for="f-sort" class="sr-only">Sort</label><select id="f-sort" class="select only-narrow">${sortOpts.map(([v, l]) => opt(v, l, `${cs.sort.key}:${cs.sort.dir}`))}</select>
+        <button type="button" class="btn btn--ghost" id="f-reset">Reset</button>
+        <span class="filters__count" id="result-line" aria-live="polite"></span>
       </form>
-      <div class="result-line" id="result-line" aria-live="polite"></div>
-      <div class="table-wrap" id="cases-table" tabindex="-1"></div>
+      <div class="table-wrap cases-wrap" id="cases-table" tabindex="-1"></div>
       <div class="pager" id="pager"></div>
     </section>`);
 
@@ -1006,41 +1209,37 @@ async function viewCases(ctx) {
     const start = (cs.page - 1) * cs.pageSize;
     const rows = list.slice(start, start + cs.pageSize);
 
-    const active = Object.entries(cs.filters).filter(([, v]) => v);
-    $('#result-line', ctx.main).innerHTML = String(html`<span><strong>${fmt.int(list.length)}</strong> of ${fmt.int(all.length)} cases</span>
-      ${active.length ? html`<span class="chips">${active.map(([k, v]) => html`<span class="tag">${k === 'q' ? `“${v}”` : k === 'has' ? HAS_FILTERS[v]?.[0] || v : k === 'campaign' ? (campaigns.find((c) => c[0] === v)?.[1] || v) : fmt.human(v)}</span>`)}</span>` : ''}
-      <span style="margin-left:auto">${fmt.money(list.reduce((a, c) => a + (c.budget_usd || 0), 0))} budget · ${fmt.money(list.reduce((a, c) => a + (c.unallocated_usd || 0), 0))} unallocated</span>`);
+    $('#result-line', ctx.main).innerHTML = String(html`<b>${fmt.int(list.length)}</b> of ${fmt.int(all.length)}<span class="sr-only"> cases</span> · ${fmt.usd(sum(list, (c) => c.budget_usd))} budget · ${fmt.usd(sum(list, (c) => c.unallocated_usd))} held back`);
+    $$('select[data-f]', ctx.main).forEach((s) => s.classList.toggle('is-set', !!cs.filters[s.dataset.f]));
+    const fs = $('#f-sort', ctx.main); if (fs) fs.value = `${cs.sort.key}:${cs.sort.dir}`;
 
     const s = cs.sort;
-    $('#cases-table', ctx.main).innerHTML = String(list.length ? html`<table class="data" aria-describedby="result-line">
+    $('#cases-table', ctx.main).innerHTML = String(list.length ? html`<table class="data cases-table" aria-describedby="result-line">
       <caption class="sr-only">Cases, sortable by column. Page ${cs.page} of ${pages}.</caption>
+      <colgroup><col class="c-case"><col class="c-brand"><col><col class="c-obj"><col class="c-money"><col class="c-money c-alloc"><col class="c-held"><col class="c-outs"><col class="c-verdict"></colgroup>
       <thead><tr>
-        ${sortHeader('Case', 'case', s)}${sortHeader('Brand', 'brand', s)}${sortHeader('Objective', 'objective', s, { cls: 'col-opt' })}
-        <th scope="col" class="col-opt-md">Question</th>
-        ${sortHeader('Budget', 'budget', s, { num: true })}${sortHeader('Allocated', 'allocated', s, { num: true })}${sortHeader('Unallocated', 'unallocated', s, { num: true })}
-        ${sortHeader('Allocs', 'allocs', s, { num: true, cls: 'col-opt' })}
-        <th scope="col"><span aria-hidden="true">Outputs</span><span class="sr-only">Outputs: proposed test, analyzed test, creative, overrides</span></th>
-        ${sortHeader('Verdict', 'verdict', s)}
+        ${sortHeader('Case', 'case', s)}${sortHeader('Brand', 'brand', s)}<th scope="col">Question</th>${sortHeader('Objective', 'objective', s, { cls: 'col-obj' })}
+        ${sortHeader('Budget', 'budget', s, { num: true })}${sortHeader('Allocated', 'allocated', s, { num: true, cls: 'col-alloc' })}${sortHeader('Held back', 'unallocated', s, { num: true })}
+        <th scope="col" class="col-outs">Outputs</th>${sortHeader('Verdict', 'verdict', s)}
       </tr></thead>
-      <tbody>${rows.map((c) => html`<tr class="clickable" data-id="${c.case_id}">
-        <td class="nowrap"><a href="#/case/${encodeURIComponent(c.case_id)}" class="mono">${c.case_id}</a></td>
-        <td class="nowrap">${c.brand || DASH}</td>
-        <td class="nowrap muted col-opt">${fmt.human(c.objective)}</td>
-        <td class="col-opt-md"><div class="q-cell" title="${c.question_short || ''}">${c.question_short || DASH}</div></td>
-        <td class="num">${fmt.money(c.budget_usd)}</td>
-        <td class="num">${fmt.money(c.allocated_usd)}</td>
-        <td class="num ${c.unallocated_usd > 0 ? '' : 'muted'}">${fmt.money(c.unallocated_usd)}</td>
-        <td class="num col-opt">${fmt.int(c.n_allocations)}</td>
-        <td>${outputIcons(c)}</td>
-        <td title="${c.reason || ''}">${verdictBadge(c.verdict)}</td>
-      </tr>`)}</tbody></table>` : html`<div class="card__body">${emptyNote('No cases match these filters.')} <p class="mt"><button type="button" class="btn" data-clear>Clear filters</button></p></div>`);
+      <tbody>${rows.map((c) => html`<tr data-id="${c.case_id}">
+        <td class="col-case"><a href="#/case/${encodeURIComponent(c.case_id)}" class="mono">${c.case_id}</a></td>
+        <td class="col-brand">${c.brand || DASH}</td>
+        <td class="col-q"><div class="q-cell" data-tt="${c.question_short || ''}">${c.question_short || DASH}</div></td>
+        <td class="col-obj muted">${OBJ_SHORT[c.objective] || fmt.human(c.objective)}</td>
+        <td class="num col-budget">${fmt.usd(c.budget_usd)}</td>
+        <td class="num col-alloc">${fmt.usd(c.allocated_usd)}</td>
+        <td class="num col-held${c.unallocated_usd > 0 ? '' : ' muted'}">${fmt.usd(c.unallocated_usd)}</td>
+        <td class="col-outs">${outputChips(c)}</td>
+        <td class="col-verdict" ${c.reason && verdictKey(c.verdict) !== 'pass' ? raw(`data-tt="${esc(c.reason)}"`) : ''}>${verdictBadge(c.verdict)}</td>
+      </tr>`)}</tbody></table>` : html`<div class="card__body">${emptyNote('No cases match these filters.')}<p style="margin-top:16px"><button type="button" class="btn" data-clear>Clear filters</button></p></div>`);
 
-    $('#pager', ctx.main).innerHTML = String(html`<span>Showing ${list.length ? fmt.int(start + 1) : 0}–${fmt.int(Math.min(start + cs.pageSize, list.length))} of ${fmt.int(list.length)}</span>
+    $('#pager', ctx.main).innerHTML = String(html`<span class="tnum">Showing ${list.length ? fmt.int(start + 1) : 0}–${fmt.int(Math.min(start + cs.pageSize, list.length))} of ${fmt.int(list.length)}</span>
       <div class="pager__ctrls">
         <label for="f-size" class="sr-only">Rows per page</label>
-        <select id="f-size" class="select" style="height:28px">${[25, 50, 100, 250].map((n) => html`<option value="${n}" ${n === cs.pageSize ? raw('selected') : ''}>${n} per page</option>`)}</select>
+        <select id="f-size" class="select">${PAGE_SIZES.map((n) => html`<option value="${n}" ${n === cs.pageSize ? raw('selected') : ''}>${n} per page</option>`)}</select>
         <button type="button" class="btn btn--sm" data-page="prev" ${cs.page <= 1 ? raw('disabled') : ''} aria-label="Previous page">${raw(ICON.left)}</button>
-        <span aria-live="polite">Page ${cs.page} of ${pages}</span>
+        <span class="tnum" aria-live="polite">Page ${cs.page} of ${pages}</span>
         <button type="button" class="btn btn--sm" data-page="next" ${cs.page >= pages ? raw('disabled') : ''} aria-label="Next page">${raw(ICON.right)}</button>
       </div>`);
 
@@ -1049,18 +1248,19 @@ async function viewCases(ctx) {
     for (const [k, v] of Object.entries(cs.filters)) if (v) qp.set(k, v);
     if (cs.sort.key !== 'case' || cs.sort.dir !== 'asc') qp.set('sort', `${cs.sort.key}:${cs.sort.dir}`);
     if (cs.page > 1) qp.set('page', cs.page);
+    if (cs.pageSize !== 50) qp.set('size', cs.pageSize);
     replaceHashQuery('/cases', qp);
     if (focusTable) $('#cases-table', ctx.main).focus({ preventScroll: true });
   };
 
   const setFilter = (k, v) => { cs.filters[k] = v; update({ resetPage: true }); };
-  let t;
-  $('#f-q', ctx.main).addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => setFilter('q', e.target.value), 120); });
-  $$('select[data-f]', ctx.main).forEach((sel) => sel.addEventListener('change', () => setFilter(sel.dataset.f, sel.value)));
+  let timer;
+  $('#f-q', ctx.main).addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => setFilter('q', e.target.value), 120); });
+  $$('select[data-f]', ctx.main).forEach((s) => s.addEventListener('change', () => setFilter(s.dataset.f, s.value)));
   const resetAll = () => {
     cs.filters = { ...DEFAULT_FILTERS };
     $('#f-q', ctx.main).value = '';
-    $$('select[data-f]', ctx.main).forEach((sel) => { sel.value = ''; });
+    $$('select[data-f]', ctx.main).forEach((s) => { s.value = ''; });
     update({ resetPage: true });
   };
   $('#f-reset', ctx.main).addEventListener('click', resetAll);
@@ -1069,38 +1269,42 @@ async function viewCases(ctx) {
     const sortBtn = e.target.closest('[data-sort]');
     if (sortBtn) {
       const k = sortBtn.dataset.sort;
-      cs.sort = cs.sort.key === k ? { key: k, dir: cs.sort.dir === 'asc' ? 'desc' : 'asc' } : { key: k, dir: ['budget', 'allocated', 'unallocated', 'allocs'].includes(k) ? 'desc' : 'asc' };
+      cs.sort = cs.sort.key === k ? { key: k, dir: cs.sort.dir === 'asc' ? 'desc' : 'asc' } : { key: k, dir: NUM_SORTS.includes(k) ? 'desc' : 'asc' };
       update({ resetPage: true });
       $(`[data-sort="${k}"]`, ctx.main)?.focus();
       return;
     }
     const pg = e.target.closest('[data-page]');
-    if (pg) { cs.page += pg.dataset.page === 'next' ? 1 : -1; update(); $(`[data-page="${pg.dataset.page}"]`, ctx.main)?.focus(); if ($(`[data-page="${pg.dataset.page}"]`, ctx.main)?.disabled) $('#cases-table', ctx.main).focus(); return; }
+    if (pg) {
+      cs.page += pg.dataset.page === 'next' ? 1 : -1;
+      update();
+      const again = $(`[data-page="${pg.dataset.page}"]`, ctx.main);
+      if (again && !again.disabled) again.focus(); else $('#cases-table', ctx.main).focus();
+      return;
+    }
     if (e.target.closest('[data-clear]')) { resetAll(); return; }
     const tr = e.target.closest('tr[data-id]');
     if (tr && !e.target.closest('a,button')) location.hash = `#/case/${encodeURIComponent(tr.dataset.id)}`;
   });
   ctx.main.addEventListener('change', (e) => {
     if (e.target.id === 'f-size') { cs.pageSize = Number(e.target.value) || 50; update({ resetPage: true }); $('#f-size', ctx.main)?.focus(); }
+    if (e.target.id === 'f-sort') { const [k, d] = e.target.value.split(':'); cs.sort = { key: k, dir: d }; update({ resetPage: true }); }
   });
 
   update();
 }
 
-function outputIcons(c) {
-  const items = [
-    ['T', 'Proposed test', c.has_proposed_test],
-    ['A', 'Analyzed A/B test', c.has_analyzed_test],
-    ['C', 'Creative recommendations', c.has_creative],
-    ['O', `Overrides${c.n_overrides ? ` (${c.n_overrides})` : ''}`, (c.n_overrides || 0) > 0],
-  ];
-  const on = items.filter((i) => i[2]).map((i) => i[1]);
-  return html`<span class="out-icons" role="img" aria-label="${on.length ? on.join(', ') : 'No extra outputs'}">${items.map(([l, t, v]) => html`<span class="out-icon${v ? ' on' : ''}" title="${t}${v ? '' : ': none'}">${l}</span>`)}</span>`;
-}
-
 /* =========================================================================
    View: Case detail
    ========================================================================= */
+
+const GROUP_ORDER = ['evidence', 'reasoning', 'decision'];
+const tally = (arr) => {
+  const t = { pass: 0, warn: 0, fail: 0, skip: 0 };
+  for (const c of arr) { const k = verdictKey(c.status); if (k in t) t[k]++; else t.skip++; }
+  t.applied = t.pass + t.warn + t.fail;
+  return t;
+};
 
 async function viewCase(ctx) {
   const id = decodeURIComponent(ctx.match[1]);
@@ -1126,19 +1330,18 @@ async function viewCase(ctx) {
   const verdict = (ev && ev.verdict) || (row && row.verdict);
   const tags = d.tags || (row && row.tags) || [];
 
-  const navBtn = (target, dir, label) => target
-    ? html`<a class="btn btn--sm" href="#/case/${encodeURIComponent(target)}" rel="${dir}" aria-label="${label}: ${target}" title="${label} (${dir === 'prev' ? '[' : ']'})">${dir === 'prev' ? raw(ICON.left) : ''}${dir === 'prev' ? 'Prev' : 'Next'}${dir === 'next' ? raw(ICON.right) : ''}</a>`
-    : html`<span class="btn btn--sm" aria-disabled="true">${dir === 'prev' ? raw(ICON.left) : ''}${dir === 'prev' ? 'Prev' : 'Next'}${dir === 'next' ? raw(ICON.right) : ''}</span>`;
+  const navBtn = (target, dir, label) => {
+    const inner = dir === 'prev' ? html`${raw(ICON.left)}Prev` : html`Next${raw(ICON.right)}`;
+    return target
+      ? html`<a class="btn btn--sm" href="#/case/${encodeURIComponent(target)}" rel="${dir}" aria-label="${label}: ${target}" data-tt="${tt(`${label}: ${target}`, [[dir === 'prev' ? '[' : ']', 'keyboard shortcut']])}">${inner}</a>`
+      : html`<span class="btn btn--sm" aria-disabled="true">${inner}</span>`;
+  };
 
   const head = html`<div class="page-head">
     <div class="page-head__title">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#/cases">Cases</a><span aria-hidden="true">/</span><span aria-current="page">${id}</span></nav>
       <div class="case-title"><h1>${id}</h1>${verdict ? verdictBadge(verdict, true) : ''}</div>
-      <div class="page-head__meta">
-        <span><b>${(brief && brief.brand) || (row && row.brand) || DASH}</b>${brief && brief.title ? ` · ${brief.title}` : ''}</span>
-        <span class="mono">${req.campaign_id || (row && row.campaign_id) || ''}</span>
-        ${ev && ev.reason && verdictKey(verdict) !== 'pass' ? html`<span style="color:var(--text-2)">${ev.reason}</span>` : ''}
-      </div>
+      <p class="case-meta"><b>${(brief && brief.brand) || (row && row.brand) || DASH}</b>${brief && brief.title ? ` · ${brief.title}` : ''} · <span class="mono">${req.campaign_id || (row && row.campaign_id) || ''}</span></p>
       ${tags.length ? html`<div class="chips" aria-label="Tags">${tags.map((t) => html`<a class="tag" href="#/cases?tag=${encodeURIComponent(t)}">${fmt.human(t)}</a>`)}</div>` : ''}
     </div>
     <div class="case-nav">
@@ -1149,8 +1352,10 @@ async function viewCase(ctx) {
 
   ctx.main.innerHTML = String(html`${head}
     ${missingBanner(d.missing)}
-    <div class="grid grid--main-rail">
-      <div class="stack">
+    ${ev && ev.reason && verdictKey(verdict) !== 'pass' ? html`<div class="note note--${verdictKey(verdict) === 'fail' ? 'fail' : 'warn'} banner" role="note">${raw(ICON[verdictKey(verdict) === 'fail' ? 'fail' : 'warn'])}<span><b>${STATUS_LABEL[verdictKey(verdict)] || verdict}:</b> ${ev.reason}</span></div>` : ''}
+    ${statStrip(req, plan, ev, row)}
+    <div class="detail">
+      <div class="detail__main stack">
         ${requestCard(req)}
         ${plan ? html`
           ${allocationCard(plan, req, scopeMap)}
@@ -1160,25 +1365,50 @@ async function viewCase(ctx) {
           ${card({ id: 'rationale', title: 'Rationale', body: plan.rationale ? html`<div class="prose"><p>${plan.rationale}</p></div>` : emptyNote('No rationale in this plan.') })}
         ` : card({ title: 'Plan', body: missingNote('The plan for this case') })}
         ${traceCard(d.trace)}
+        ${scopesCard(scopes, plan)}
+        ${briefCard(brief)}
       </div>
-      <div class="stack rail-split">
-        ${checksCard(ev)}
+      <aside class="detail__rail" aria-label="Evaluator checks and evidence">
         <div class="stack">
-          ${evidenceCard(plan && plan.evidence_refs)}
-          ${scopesCard(scopes, plan)}
-          ${briefCard(brief)}
+          <div class="rail-checks">${checksCard(ev)}</div>
+          <div class="rail-evidence">${evidenceCard(plan && plan.evidence_refs)}</div>
         </div>
-      </div>
+      </aside>
     </div>`);
 
   ctx.main.dataset.prev = prev || '';
   ctx.main.dataset.next = next || '';
+
+  const more = $('[data-trace-more]', ctx.main);
+  if (more) more.addEventListener('click', () => {
+    const open = more.getAttribute('aria-expanded') === 'true';
+    $$('.step--extra', ctx.main).forEach((li) => { li.hidden = open; });
+    more.setAttribute('aria-expanded', String(!open));
+    more.textContent = open ? more.dataset.showLabel : 'Show first 6 steps';
+    if (!open) $$('.step--extra', ctx.main)[0]?.querySelector('.step__name')?.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+function statStrip(req, plan, ev, row) {
+  const allocs = plan && Array.isArray(plan.allocations) ? plan.allocations : null;
+  const allocated = allocs ? sum(allocs, (a) => a.allocation_usd) : row ? row.allocated_usd : null;
+  const held = plan ? plan.unallocated_budget_usd : row ? row.unallocated_usd : null;
+  const budget = isNum(req.budget_usd) ? toNum(req.budget_usd) : row ? row.budget_usd : null;
+  const t = ev && Array.isArray(ev.checks) ? tally(ev.checks) : null;
+  const tiles = [
+    tile({ label: 'Budget', value: fmt.usd(budget), sub: fmt.human(req.objective) }),
+    tile({ label: 'Allocated', value: fmt.usd(allocated), sub: allocs ? `${fmt.share(allocated, budget)} · ${plural(allocs.length, 'placement')}` : '' }),
+    tile({ label: 'Held back', value: fmt.usd(held), sub: isNum(held) && held > 0 ? `${fmt.share(held, budget)} of budget` : 'Fully allocated' }),
+    t ? tile({ label: 'Evaluator checks passed', value: html`${fmt.int(t.pass)}<small>/${fmt.int(t.applied)}</small>`, sub: `${t.skip ? `${fmt.int(t.skip)} not applicable` : 'All applicable'}${t.warn ? ` · ${t.warn} warn` : ''}${t.fail ? ` · ${t.fail} fail` : ''}` })
+      : tile({ label: 'Evaluator checks passed', value: DASH, sub: 'Evaluation unavailable' }),
+  ];
+  return html`<div class="tiles tiles--4 stat-strip">${tiles}</div>`;
 }
 
 function requestCard(req) {
-  if (!req || !Object.keys(req).length) return card({ title: 'Request', body: missingNote('The request') });
+  if (!req || !Object.keys(req).length) return card({ title: 'Client request', body: missingNote('The request') });
   const secLimit = req.secondary_metric ? `${fmt.human(req.secondary_metric)} ${fmt.op(req.secondary_operator)} ${fmt.pct(req.secondary_limit_pct)}` : DASH;
-  const fact = (k, v, mono = false) => html`<div><dt>${k}</dt><dd>${mono ? html`<span class="mono">${v}</span>` : v}</dd></div>`;
+  const fact = (k, v) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`;
   return card({ id: 'request', title: 'Client request', body: html`
     <blockquote class="question">${req.question || DASH}</blockquote>
     <dl class="facts">
@@ -1200,30 +1430,28 @@ function scopeText(s) {
 
 function allocationCard(plan, req, scopeMap) {
   const allocs = Array.isArray(plan.allocations) ? plan.allocations : [];
-  const unalloc = plan.unallocated_budget_usd || 0;
-  const allocated = allocs.reduce((a, x) => a + (x.allocation_usd || 0), 0);
-  const budget = isNum(req.budget_usd) ? toNum(req.budget_usd) : allocated + unalloc;
-  const shades = ['var(--series-alloc)', 'var(--series-alloc-2)'];
-  const parts = allocs.map((a, i) => ({ value: a.allocation_usd || 0, label: `${a.ad_variant_id} in ${scopeId(a)}`, color: shades[i % 2] }));
+  const held = plan.unallocated_budget_usd || 0;
+  const allocated = sum(allocs, (a) => a.allocation_usd);
+  const budget = isNum(req.budget_usd) ? toNum(req.budget_usd) : allocated + held;
+  const parts = [
+    ...allocs.map((a) => ({ value: a.allocation_usd || 0, cls: 'seg-alloc', tip: tt(`${a.ad_variant_id} in ${scopeId(a)}`, [[fmt.money(a.allocation_usd), 'allocated'], [fmt.share(a.allocation_usd, budget), 'of budget'], ...(scopeMap.get(scopeId(a)) ? [[scopeText(scopeMap.get(scopeId(a))), null]] : [])]) })),
+    { value: held, cls: 'seg-held', tip: tt('Held back', [[fmt.money(held), 'not allocated'], [fmt.share(held, budget), 'of budget']]) },
+  ];
+  const label = `Budget split: ${fmt.money(allocated)} allocated across ${plural(allocs.length, 'placement')}, ${fmt.money(held)} held back of ${fmt.money(budget)}`;
   const body = html`
-    <div class="budget-split">
-      <div><div class="lbl">Budget</div><div class="big">${fmt.money(budget)}</div></div>
-      <div><div class="lbl">Allocated</div><div class="big" style="color:var(--accent-strong)">${fmt.money(allocated)}</div></div>
-      <div><div class="lbl">Unallocated</div><div class="big">${fmt.money(unalloc)}</div></div>
-      <div style="justify-self:end;align-self:center"><ul class="legend legend--row"><li><span class="sw sw--alloc" aria-hidden="true"></span>Allocated <span class="val">${fmt.share(allocated, budget)}</span></li><li><span class="sw sw--unalloc" aria-hidden="true"></span>Unallocated <span class="val">${fmt.share(unalloc, budget)}</span></li></ul></div>
-    </div>
-    ${splitBar(parts, unalloc, budget, `Budget split: ${fmt.money(allocated)} allocated across ${plural(allocs.length, 'placement')}, ${fmt.money(unalloc)} unallocated of ${fmt.money(budget)}`)}
-  `;
-  const table = allocs.length ? html`<div class="table-wrap mt" tabindex="0" role="region" aria-label="Allocations table"><table class="data">
-    <thead><tr><th scope="col">Ad</th><th scope="col">Scope</th><th scope="col">Placement</th><th scope="col" class="num">Allocation</th><th scope="col" class="num">Share of budget</th><th scope="col" class="num col-opt-md">Scope cap</th></tr></thead>
+    ${segBar(parts, label, { focusable: true })}
+    <div class="alloc-legend"><ul class="legend"><li><span class="sw seg-alloc" aria-hidden="true"></span>Allocated <b>${fmt.money(allocated)}</b> ${fmt.share(allocated, budget)}</li><li><span class="sw seg-held" aria-hidden="true"></span>Held back <b>${fmt.money(held)}</b> ${fmt.share(held, budget)}</li></ul>
+      <span class="muted tnum" style="font-size:13px">Budget ${fmt.money(budget)}</span></div>`;
+  const table = allocs.length ? html`<div class="table-wrap" style="margin:16px -24px -24px" tabindex="0" role="region" aria-label="Allocations table"><table class="data">
+    <thead><tr><th scope="col">Ad</th><th scope="col">Scope</th><th scope="col">Placement</th><th scope="col" class="num">Allocation</th><th scope="col" class="num">Share</th><th scope="col" class="num">Scope cap</th></tr></thead>
     <tbody>${allocs.map((a) => { const sc = scopeMap.get(scopeId(a)); return html`<tr>
       <td><span class="chip chip--accent">${a.ad_variant_id}</span></td><td><span class="chip">${scopeId(a)}</span></td>
       <td class="muted">${scopeText(sc) || DASH}</td>
       <td class="num"><b>${fmt.money(a.allocation_usd)}</b></td><td class="num">${fmt.share(a.allocation_usd, budget)}</td>
-      <td class="num muted col-opt-md">${sc && isNum(sc.max_spend_usd) ? fmt.money(sc.max_spend_usd) : DASH}</td></tr>`; })}
-    ${unalloc > 0 ? html`<tr><td colspan="3" class="muted">Unallocated (held back)</td><td class="num"><b>${fmt.money(unalloc)}</b></td><td class="num">${fmt.share(unalloc, budget)}</td><td class="col-opt-md"></td></tr>` : ''}
-    </tbody></table></div>` : html`<div class="mt">${emptyNote('Nothing was funded: the evidence did not support any eligible placement, so the full budget stays unallocated.')}</div>`;
-  return card({ id: 'allocations', title: 'Budget allocation', sub: 'Ads × eligible placements funded by the plan', count: allocs.length, body: html`${body}${table}` });
+      <td class="num muted">${sc && isNum(sc.max_spend_usd) ? fmt.money(sc.max_spend_usd) : DASH}</td></tr>`; })}
+    ${held > 0 ? html`<tr><td colspan="3" class="muted">Held back</td><td class="num"><b>${fmt.money(held)}</b></td><td class="num">${fmt.share(held, budget)}</td><td></td></tr>` : ''}
+    </tbody></table></div>` : html`<div style="margin-top:16px">${emptyNote('Nothing was funded: the evidence did not support any eligible placement, so the full budget is held back.')}</div>`;
+  return card({ id: 'allocations', title: 'Allocation', sub: 'Ads × eligible placements funded by the plan', count: allocs.length, body: html`${body}${table}` });
 }
 
 function metricsCard(plan, scopeMap) {
@@ -1235,7 +1463,7 @@ function metricsCard(plan, scopeMap) {
   const funded = rows.filter((r) => allocs.has(`${r.ad_variant_id}|${scopeId(r)}`)).length;
   return card({ id: 'metrics', title: 'Decision metrics', sub: `Per ad × scope at the cutoff · ${funded} of ${rows.length} pairs funded`, flush: true, body: html`
     <div class="table-wrap" tabindex="0" role="region" aria-label="Decision metrics table"><table class="data">
-      <thead><tr><th scope="col">Ad</th><th scope="col">Scope</th><th scope="col" class="num col-opt-md">Spend</th><th scope="col" class="num">Outcomes</th>
+      <thead><tr><th scope="col">Ad</th><th scope="col">Scope</th><th scope="col" class="num col-spend">Spend</th><th scope="col" class="num">Outcomes</th>
         <th scope="col" class="num wrap-h">${fmt.human(p0.name || 'Primary')}</th><th scope="col" class="num wrap-h">${fmt.human(s0.name || 'Secondary')}</th><th scope="col">Limit</th><th scope="col">Funding</th></tr></thead>
       <tbody>${rows.map((r) => {
         const key = `${r.ad_variant_id}|${scopeId(r)}`;
@@ -1245,10 +1473,10 @@ function metricsCard(plan, scopeMap) {
         const pst = r.primary && String(r.primary.status || '').toLowerCase();
         return html`<tr class="${isF ? 'is-funded' : ''}">
           <td><span class="chip chip--accent">${r.ad_variant_id}</span></td>
-          <td><span class="chip">${scopeId(r)}</span>${sc ? html`<span class="metric-sub">${sc.region || sc.country || ''}</span>` : ''}</td>
-          <td class="num col-opt-md">${fmt.money(r.spend_usd)}</td><td class="num">${fmt.int(r.qualifying_outcomes)}</td>
-          <td class="num">${r.primary ? fmt.metric(r.primary.value, r.primary.unit) : DASH}${pst && pst !== 'confirmed' ? html`<span class="metric-sub">${pst}</span>` : ''}</td>
-          <td class="num">${r.secondary ? fmt.metric(sec.value, sec.unit) : DASH}${isNum(sec.numerator) && isNum(sec.denominator) ? html`<span class="metric-sub">${fmt.int(sec.numerator)} / ${fmt.int(sec.denominator)}</span>` : ''}</td>
+          <td><span class="chip">${scopeId(r)}</span>${sc ? html`<span class="sub-num">${sc.region || sc.country || ''}</span>` : ''}</td>
+          <td class="num col-spend">${fmt.money(r.spend_usd)}</td><td class="num">${fmt.int(r.qualifying_outcomes)}</td>
+          <td class="num">${r.primary ? fmt.metric(r.primary.value, r.primary.unit) : DASH}${pst && pst !== 'confirmed' ? html`<span class="sub-num">${pst}</span>` : ''}</td>
+          <td class="num">${r.secondary ? fmt.metric(sec.value, sec.unit) : DASH}${isNum(sec.numerator) && isNum(sec.denominator) ? html`<span class="sub-num">${fmt.int(sec.numerator)} / ${fmt.int(sec.denominator)}</span>` : ''}</td>
           <td>${limitChip(r.secondary)}</td>
           <td>${isF ? html`<span class="funded">Funded ${fmt.money(allocs.get(key))}</span>` : html`<span class="unfunded">Not funded</span>`}</td>
         </tr>`;
@@ -1265,6 +1493,7 @@ function comparisonsCard(list) {
       ['Available for test', isNum(c.available_for_test_usd) ? fmt.money(c.available_for_test_usd) : null],
       ['Fits budget', typeof c.fits_budget === 'boolean' ? yesNo(c.fits_budget) : null],
       ['Sample per arm', isNum(c.sample_per_arm) ? fmt.int(c.sample_per_arm) : null],
+      ['Fits sample', typeof c.fits_sample === 'boolean' ? yesNo(c.fits_sample) : null],
       ['Delivery days', isNum(c.delivery_days) ? fmt.int(c.delivery_days) : null],
       ['Review days', isNum(c.review_days) ? fmt.int(c.review_days) : null],
       ['Result date', c.result_date || null],
@@ -1278,10 +1507,10 @@ function comparisonsCard(list) {
       </div>
       <div class="cmp__body">
         <div class="vh">
-          <div><h4>Varied</h4>${(c.varied || []).length ? html`<ul class="varied">${c.varied.map((v) => html`<li>${v}</li>`)}</ul>` : html`<span class="muted">${DASH}</span>`}</div>
-          <div><h4>Held fixed</h4>${(c.held_fixed || []).length ? html`<ul>${c.held_fixed.map((v) => html`<li>${v}</li>`)}</ul>` : html`<span class="muted">${DASH}</span>`}</div>
+          <div><h4 class="sub-h">Varied</h4>${(c.varied || []).length ? html`<ul class="varied">${c.varied.map((v) => html`<li>${v}</li>`)}</ul>` : html`<span class="muted">${DASH}</span>`}</div>
+          <div><h4 class="sub-h">Held fixed</h4>${(c.held_fixed || []).length ? html`<ul>${c.held_fixed.map((v) => html`<li>${v}</li>`)}</ul>` : html`<span class="muted">${DASH}</span>`}</div>
         </div>
-        ${c.finding ? html`<div><h4 class="sub-h">Finding</h4><p class="finding">${c.finding}</p></div>` : ''}
+        ${c.finding ? html`<div><h4 class="sub-h">Finding</h4><div class="finding measure-72">${raw(findingHtml(c.finding))}</div></div>` : ''}
         ${c.decision_rule ? html`<div><h4 class="sub-h">Decision rule</h4><p class="rule">${c.decision_rule}</p></div>` : ''}
         ${feas.length ? html`<div><h4 class="sub-h">Feasibility</h4><dl class="feas">${feas.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></div>` : ''}
       </div>
@@ -1290,50 +1519,36 @@ function comparisonsCard(list) {
   return card({ id: 'comparisons', title: 'Comparisons', sub: 'Completed A/B findings and proposed follow-up tests', count: items.length, body });
 }
 
-const TS_RE = /\b\d{1,2}:\d{2}(?:\.\d+)?(?:\s*[-–]\s*\d{1,2}:\d{2}(?:\.\d+)?)?(?:\s*s\b)?/g;
-function highlightRef(ref) {
-  const s = String(ref || '');
-  if (!s) return { isTime: false, out: DASH };
-  const parts = [];
-  let last = 0, m, any = false;
-  TS_RE.lastIndex = 0;
-  while ((m = TS_RE.exec(s))) {
-    any = true;
-    parts.push(esc(s.slice(last, m.index)), `<mark class="ts">${esc(m[0])}</mark>`);
-    last = m.index + m[0].length;
-  }
-  parts.push(esc(s.slice(last)));
-  return { isTime: any, out: raw(parts.join('')) };
-}
-
+const TS_RE = /\b\d{1,2}:\d{2}(?:\.\d+)?(?:\s*[-–]\s*\d{1,2}:\d{2}(?:\.\d+)?)?(?:\s*s\b)?/;
 function creativesCard(list) {
   const items = Array.isArray(list) ? list : [];
   const body = items.length ? items.map((c) => {
-    const { isTime, out } = highlightRef(c.reference);
+    const ref = String(c.reference || '');
+    const isTime = TS_RE.test(ref);
     return html`<article class="creative">
-      <div class="creative__head"><span class="chip chip--accent">${c.ad_variant_id}</span><span class="creative__el">${fmt.human(c.element)}</span>${c.source_id ? html`<span class="chip" title="Source">${c.source_id}</span>` : ''}</div>
-      <div class="ref ${isTime ? '' : 'ref--quote'}"><span class="sr-only">${isTime ? 'Timestamp reference:' : 'Quoted reference:'}</span>${raw(isTime ? ICON.clock : ICON.quote)}<span>${out}</span></div>
-      <p class="change"><b>Change:</b> ${c.proposed_change || DASH}</p>
-      ${c.reason ? html`<p class="reason">${c.reason}</p>` : ''}
+      <div class="creative__head"><span class="chip chip--accent">${c.ad_variant_id}</span><span class="creative__el">${fmt.human(c.element)}</span>${c.source_id ? html`<span class="chip" data-tt="Source">${c.source_id}</span>` : ''}</div>
+      ${ref ? html`<div><span class="chip chip--wrap${isTime ? '' : ''}"><span class="sr-only">${isTime ? 'Timestamp reference:' : 'Quoted reference:'}</span>${raw(isTime ? ICON.clock : ICON.quote)}<span${isTime ? raw(' class="mono"') : ''}>${ref}</span></span></div>` : ''}
+      <p class="creative__change"><b>Change:</b> ${c.proposed_change || DASH}</p>
+      ${c.reason ? html`<p class="creative__reason">${c.reason}</p>` : ''}
     </article>`;
   }) : emptyNote('No creative recommendations in this plan.');
   return card({ id: 'creatives', title: 'Creative recommendations', sub: 'Edits citing exact timestamps, image details or copy lines', count: items.length, body });
 }
 
 function evidenceCard(refs) {
-  if (refs == null) return card({ title: 'Evidence', body: missingNote('Evidence references') });
-  if (!refs.length) return card({ id: 'evidence', title: 'Evidence', body: emptyNote('No evidence cited.') });
-  return card({ id: 'evidence', title: 'Evidence cited', count: refs.length, flush: true, body: html`<ul class="refs">${refs.map((r) => html`<li><span class="chip" title="${r.source_id}">${r.source_id}</span><span>${r.detail || ''}</span></li>`)}</ul>` });
+  if (refs == null) return card({ title: 'Evidence cited', body: missingNote('Evidence references') });
+  if (!refs.length) return card({ id: 'evidence', title: 'Evidence cited', body: emptyNote('No evidence cited.') });
+  return card({ id: 'evidence', cls: 'evidence', title: 'Evidence cited', count: refs.length, body: html`<ul class="refs">${refs.map((r) => html`<li><span class="chip" data-tt="${r.source_id}">${r.source_id}</span><span>${r.detail || ''}</span></li>`)}</ul>` });
 }
 
 function scopesCard(scopes, plan) {
   if (!scopes.length) return '';
   const funded = new Set((plan && plan.allocations || []).map(scopeId));
-  return disclosure({ title: 'Case scopes', count: scopes.length, sub: 'Eligible placements and spend caps', body: html`<div class="table-wrap" style="margin:0 -18px"><table class="data">
+  return disclosure({ title: 'Case scopes', count: scopes.length, sub: 'Eligible placements and spend caps', body: html`<div class="table-wrap" style="margin:0 -24px" tabindex="0" role="region" aria-label="Case scopes table"><table class="data">
     <thead><tr><th scope="col">Scope</th><th scope="col">Placement</th><th scope="col">Eligible</th><th scope="col" class="num">Cap</th></tr></thead>
     <tbody>${scopes.map((s) => html`<tr class="${funded.has(s.scope_id) ? 'is-funded' : ''}"><td><span class="chip">${s.scope_id}</span></td>
-      <td class="muted" style="white-space:normal">${[s.region || s.country, s.audience, s.channel && fmt.human(s.channel), s.os && s.os !== 'any' ? s.os : '', s.language].filter(Boolean).join(' · ')}</td>
-      <td>${s.eligible ? html`<span class="limit-chip limit-chip--pass">${raw(ICON.pass)}Yes</span>` : html`<span class="limit-chip limit-chip--fail">${raw(ICON.fail)}No</span>`}</td>
+      <td class="muted">${[s.region || s.country, s.audience, s.channel && fmt.human(s.channel), s.os && s.os !== 'any' ? s.os : '', s.language].filter(Boolean).join(' · ')}</td>
+      <td>${yesNo(!!s.eligible)}</td>
       <td class="num">${fmt.money(s.max_spend_usd)}</td></tr>`)}</tbody></table></div>` });
 }
 
@@ -1342,69 +1557,75 @@ function briefCard(brief) {
   return disclosure({ title: 'Campaign brief', sub: [brief.brand, brief.title].filter(Boolean).join(' · '), body: brief.text ? html`<div class="prose">${raw(markdown(brief.text))}</div>` : emptyNote('The brief is empty.') });
 }
 
-const GROUP_ORDER = ['evidence', 'reasoning', 'decision'];
 function checksCard(ev) {
-  if (!ev) return card({ id: 'checks', title: 'Evaluator checks', body: missingNote('The evaluation for this case') });
+  if (!ev) return card({ id: 'checks', title: 'Evaluator', body: missingNote('The evaluation for this case') });
   const checks = Array.isArray(ev.checks) ? ev.checks : [];
   const groups = new Map();
   for (const c of checks) { const g = String(c.group || 'other').toLowerCase(); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(c); }
   const order = [...GROUP_ORDER.filter((g) => groups.has(g)), ...[...groups.keys()].filter((g) => !GROUP_ORDER.includes(g))];
-  const vk = verdictKey(ev.verdict);
-  const tally = (arr) => ['pass', 'warn', 'fail', 'skip'].map((k) => [k, arr.filter((c) => verdictKey(c.status) === k).length]).filter(([, n]) => n);
-  return card({ id: 'checks', title: 'Evaluator checks', count: checks.length, body: html`
-    <div class="checks-verdict checks-verdict--${['pass', 'warn', 'fail'].includes(vk) ? vk : 'pass'}">${verdictBadge(ev.verdict)}<span>${ev.reason || ''}</span></div>
-    ${order.length ? order.map((g) => html`<div class="check-group">
-      <div class="check-group__head"><h3>${fmt.human(g)}</h3><span class="mini-counts">${tally(groups.get(g)).map(([k, n]) => html`<span>${n} ${k}</span>`)}</span></div>
-      <ul class="check-list">${groups.get(g).map((c) => html`<li>${statusIcon(c.status)}<div><span class="nm">${fmt.human(c.name)}</span>${c.msg ? html`<span class="msg">${c.msg}</span>` : ''}</div></li>`)}</ul>
-    </div>`) : emptyNote('No individual checks recorded.')}` });
+  const rank = { fail: 0, warn: 1, pass: 2, skip: 3 };
+  return card({ id: 'checks', title: 'Evaluator', count: checks.length, body: html`
+    <div class="verdict-line">${verdictBadge(ev.verdict)}<span>${ev.reason || ''}</span></div>
+    ${order.length ? html`<div class="cgroups">${order.map((g) => {
+      const list = groups.get(g).slice().sort((a, b) => (rank[verdictKey(a.status)] ?? 3) - (rank[verdictKey(b.status)] ?? 3));
+      const t = tally(list);
+      const worst = t.fail ? 'fail' : t.warn ? 'warn' : t.applied ? 'pass' : 'skip';
+      return html`<details class="cgroup" ${t.fail || t.warn ? raw('open') : ''}>
+        <summary>${statusIcon(worst, worst === 'pass' ? 'All passed' : worst === 'skip' ? 'Not applicable' : STATUS_LABEL[worst])}<span class="cgroup__name">${fmt.human(g)}</span>
+          <span class="cgroup__fig"><b>${fmt.int(t.pass)}/${fmt.int(t.applied)}</b> passed${t.skip ? ` · ${t.skip} n/a` : ''}</span>${raw(ICON.chev.replace('<svg', '<svg class="chev"'))}</summary>
+        <ul class="check-list">${list.map((c) => html`<li>${statusIcon(c.status)}<div><span class="nm">${fmt.human(c.name)}</span>${c.msg ? html`<span class="msg">${c.msg}</span>` : ''}</div></li>`)}</ul>
+      </details>`;
+    })}</div>` : html`<div style="margin-top:16px">${emptyNote('No individual checks recorded.')}</div>`}` });
 }
 
 const STEP_TYPES = ['tool', 'llm', 'optimizer', 'validator', 'fallback'];
+const TRACE_VISIBLE = 6;
 function traceCard(trace) {
   if (!trace) return card({ id: 'trace', title: 'Agent trace', body: missingNote('The trace for this case') });
   const steps = Array.isArray(trace.steps) ? trace.steps : [];
   const llm = steps.filter((s) => s.type === 'llm');
-  const tokens = llm.reduce((a, s) => a + (s.input_tokens || 0) + (s.output_tokens || 0), 0);
-  const latency = llm.reduce((a, s) => a + (s.latency_ms || 0), 0);
+  const tokens = sum(llm, (s) => (s.input_tokens || 0) + (s.output_tokens || 0));
+  const latency = sum(llm, (s) => s.latency_ms);
   const typeCounts = STEP_TYPES.map((t) => [t, steps.filter((s) => s.type === t).length]).filter(([, n]) => n);
   const isEmptyIO = (v) => v == null || v === '' || v === '{}' || v === '[]';
 
   const timeline = steps.length ? html`<ol class="timeline">${steps.map((s, i) => {
     const t = STEP_TYPES.includes(s.type) ? s.type : 'other';
     const meta = [];
-    if (s.provider || s.model) meta.push(html`<span><span class="k">model</span> <span class="mono">${[s.provider, s.model].filter(Boolean).join(' / ')}</span></span>`);
-    if (isNum(s.input_tokens) || isNum(s.output_tokens)) meta.push(html`<span><span class="k">tokens</span> ${fmt.int(s.input_tokens)} in · ${fmt.int(s.output_tokens)} out</span>`);
-    if (isNum(s.latency_ms)) meta.push(html`<span><span class="k">latency</span> ${fmt.ms(s.latency_ms)}</span>`);
+    if (s.provider || s.model) meta.push(html`<span>model <b class="mono">${[s.provider, s.model].filter(Boolean).join(' / ')}</b></span>`);
+    if (isNum(s.input_tokens) || isNum(s.output_tokens)) meta.push(html`<span>tokens <b class="tnum">${fmt.int(s.input_tokens)} in · ${fmt.int(s.output_tokens)} out</b></span>`);
+    if (isNum(s.latency_ms)) meta.push(html`<span>latency <b class="tnum">${fmt.ms(s.latency_ms)}</b></span>`);
     if (s.cache_hit === true) meta.push(html`<span class="tag">cache hit</span>`);
     else if (s.cache_hit === false && t === 'llm') meta.push(html`<span class="tag">live call</span>`);
-    return html`<li class="step step--${t}">
+    return html`<li class="step step--${t}${i >= TRACE_VISIBLE ? ' step--extra' : ''}" ${i >= TRACE_VISIBLE ? raw('hidden') : ''}>
       <span class="step__dot" aria-hidden="true">${raw(ICON.step[t])}</span>
       <div class="step__body">
-        <div class="step__title"><span class="sr-only">Step ${i + 1}, ${t}:</span><span class="step__name">${s.name || DASH}</span><span class="step__type" aria-hidden="true">${t === 'other' ? s.type || 'step' : t}</span></div>
+        <div class="step__title"><span class="sr-only">Step ${i + 1}, ${t}:</span><span class="step__name">${s.name || DASH}</span><span class="step__type" aria-hidden="true">${t === 'llm' ? 'LLM' : t === 'other' ? s.type || 'step' : t}</span></div>
         ${meta.length ? html`<div class="step__meta">${meta}</div>` : ''}
         ${!isEmptyIO(s.input_summary) ? html`<div class="io"><span class="k">in</span>${s.input_summary}</div>` : ''}
         ${!isEmptyIO(s.output_summary) ? html`<div class="io"><span class="k">out</span>${s.output_summary}</div>` : ''}
         ${chips(s.source_ids, 6)}
       </div>
     </li>`;
-  })}</ol>` : emptyNote('The trace has no steps.');
+  })}</ol>
+  ${steps.length > TRACE_VISIBLE ? html`<div class="trace-more"><button type="button" class="btn btn--sm" data-trace-more aria-expanded="false" data-show-label="Show all ${steps.length} steps">Show all ${steps.length} steps</button></div>` : ''}` : emptyNote('The trace has no steps.');
 
   const applied = trace.overrides_applied;
   const dropped = Array.isArray(trace.overrides_dropped) ? trace.overrides_dropped : [];
   const issues = Array.isArray(trace.validator_issues) ? trace.validator_issues : [];
   const valueOf = (v) => (v != null && typeof v === 'object') ? html`<pre class="json">${JSON.stringify(v, null, 2)}</pre>` : String(v);
   const appliedEntries = applied && typeof applied === 'object' ? Object.entries(applied).filter(([, v]) => !(v == null || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length))) : [];
-  const flags = (o) => o && typeof o === 'object' ? html`<div class="chips">${Object.entries(o).map(([k, v]) => {
+  const flags = (o) => o && typeof o === 'object' && Object.keys(o).length ? html`<div class="chips">${Object.entries(o).map(([k, v]) => {
     const on = Array.isArray(v) ? v.length > 0 : !!v;
-    return html`<span class="tag" style="${on ? 'background:var(--accent-soft);color:var(--accent-strong);border-color:#c9dbf4' : ''}">${fmt.human(k)}: ${Array.isArray(v) ? (v.length ? v.join(', ') : 'none') : on ? 'yes' : 'no'}</span>`;
+    return html`<span class="tag${on ? ' tag--on' : ''}">${fmt.human(k)}: ${Array.isArray(v) ? (v.length ? v.join(', ') : 'none') : on ? 'yes' : 'no'}</span>`;
   })}</div>` : html`<span class="muted">${DASH}</span>`;
 
-  const extras = html`<div class="grid grid--2 mt" style="gap:12px 24px">
-    <div><h3 class="sub-h">Overrides applied</h3>${appliedEntries.length ? html`<dl class="kv">${appliedEntries.map(([k, v]) => html`<dt>${k}</dt><dd>${valueOf(v)}</dd>`)}</dl>` : html`<p class="muted" style="color:var(--text-3);font-size:12.5px">None applied.</p>`}</div>
-    <div><h3 class="sub-h">Overrides dropped</h3>${dropped.length ? html`<ul class="check-list">${dropped.map((x) => html`<li>${statusIcon('skip', 'Dropped')}<div>${typeof x === 'object' ? html`${x.reason ? html`<span class="nm">${x.reason}</span>` : ''}<pre class="json" style="margin-top:4px">${JSON.stringify(x, null, 2)}</pre>` : String(x)}</div></li>`)}</ul>` : html`<p style="color:var(--text-3);font-size:12.5px">None dropped.</p>`}</div>
+  const extras = html`<div class="trace-extras">
+    <div><h3 class="sub-h">Overrides applied</h3>${appliedEntries.length ? html`<dl class="kv">${appliedEntries.map(([k, v]) => html`<dt>${k}</dt><dd>${valueOf(v)}</dd>`)}</dl>` : html`<p class="empty-line">None applied.</p>`}</div>
+    <div><h3 class="sub-h">Overrides dropped</h3>${dropped.length ? html`<ul class="check-list">${dropped.map((x) => html`<li>${statusIcon('skip', 'Dropped')}<div>${typeof x === 'object' ? html`${x.reason ? html`<span class="nm">${x.reason}</span>` : ''}<pre class="json" style="margin-top:4px">${JSON.stringify(x, null, 2)}</pre>` : String(x)}</div></li>`)}</ul>` : html`<p class="empty-line">None dropped.</p>`}</div>
     <div><h3 class="sub-h">Required outputs</h3>${flags(trace.required_outputs)}</div>
     <div><h3 class="sub-h">Interpret needs</h3>${flags(trace.interpret_needs)}</div>
-    <div style="grid-column:1/-1"><h3 class="sub-h">Validator issues</h3>${issues.length ? html`<ul class="check-list">${issues.map((x) => html`<li>${statusIcon('fail', 'Issue')}<div class="msg">${typeof x === 'object' ? JSON.stringify(x) : String(x)}</div></li>`)}</ul>` : html`<p style="color:var(--text-3);font-size:12.5px">${statusIcon('pass', 'No issues')} <span style="vertical-align:3px">No validator issues.</span></p>`}</div>
+    <div class="full"><h3 class="sub-h">Validator issues</h3>${issues.length ? html`<ul class="check-list">${issues.map((x) => html`<li>${statusIcon('fail', 'Issue')}<div class="msg">${typeof x === 'object' ? JSON.stringify(x) : String(x)}</div></li>`)}</ul>` : html`<p class="empty-line">${statusIcon('pass', 'No issues')}No validator issues.</p>`}</div>
   </div>`;
 
   return card({ id: 'trace', title: 'Agent trace', count: steps.length, sub: html`Run <span class="mono">${trace.run_id || DASH}</span> · ${fmt.dateTime(trace.started_at)} → ${fmt.dateTime(trace.finished_at)}`, body: html`
@@ -1430,9 +1651,8 @@ function allocList(list, other) {
   if (typeof list === 'string') return html`<span class="mono">${list}</span>`;
   if (!list.length) return html`<span class="muted">none</span>`;
   const otherKeys = new Set(Array.isArray(other) ? other.map(allocKey) : []);
-  return html`<ul class="alloc-list">${list.map((a) => html`<li class="${Array.isArray(other) && !otherKeys.has(allocKey(a)) ? 'diff' : ''}">${a.ad_variant_id} · ${scopeId(a)} <span class="amt">${fmt.money(a.allocation_usd)}</span></li>`)}</ul>`;
+  return html`<ul class="alloc-list">${list.map((a) => { const d = Array.isArray(other) && !otherKeys.has(allocKey(a)); return html`<li class="${d ? 'is-diff' : ''}"><span>${a.ad_variant_id}</span><span>${scopeId(a)}</span><span class="amt">${fmt.money(a.allocation_usd)}</span>${d ? html`<span class="sr-only"> (differs)</span>` : ''}</li>`; })}</ul>`;
 }
-
 /** Numbers are percentages per the API (unless the original text says otherwise); strings like "37/37" pass through. */
 function sampleValue(m) {
   if (typeof m.value === 'number') return m.text && !/%/.test(m.text) ? m.text : fmt.pct(m.value);
@@ -1446,32 +1666,48 @@ async function viewSamples(ctx) {
   const rows = data ? data.rows : null;
   const scoring = s ? s.sample_scoring : null;
 
+  const hero = () => {
+    if (!Array.isArray(rows)) return html`<section class="card hero s-12" aria-labelledby="sh-h"><h2 class="hero__label" id="sh-h">Worked samples</h2>${missingNote('Sample comparison')}</section>`;
+    const n = rows.length, ok = rows.filter((r) => r.allocation_match).length;
+    const uOk = rows.filter((r) => Number(r.expected_unallocated) === Number(r.got_unallocated)).length;
+    const label = `${ok} of ${n} sample allocations exact, ${n - ok} differ`;
+    return html`<section class="card hero s-12" aria-labelledby="sh-h">
+      <div><h2 class="hero__label" id="sh-h">Worked samples</h2>
+      <p class="hero__fig"><span>${fmt.int(ok)}/${fmt.int(n)}</span> <span>allocations exact</span></p></div>
+      <p class="hero__sub">Expected vs produced allocations for every worked sample · unallocated budget matches in <b>${fmt.int(uOk)}/${fmt.int(n)}</b></p>
+      <div class="hero__foot">${segBar([{ value: ok, cls: 'seg-pass', tip: tt('Exact', [[fmt.int(ok), 'samples'], [fmt.share(ok, n), 'of samples']]) }, { value: n - ok, cls: 'seg-fail', tip: tt('Differs', [[fmt.int(n - ok), 'samples'], [fmt.share(n - ok, n), 'of samples']]) }], label, { focusable: true })}
+        <ul class="legend"><li>${statusIcon('pass', 'Exact')}Exact <b>${fmt.int(ok)}</b></li><li>${statusIcon('fail', 'Differs')}Differs <b>${fmt.int(n - ok)}</b></li></ul></div>
+    </section>`;
+  };
+
   const render = () => {
     const only = state.samples.onlyMismatch;
     const list = Array.isArray(rows) ? rows.filter((r) => !only || !r.allocation_match).sort((a, b) => caseNum(a.case_id) - caseNum(b.case_id)) : [];
-    const matched = Array.isArray(rows) ? rows.filter((r) => r.allocation_match).length : 0;
     return html`
-      <div class="page-head"><div class="page-head__title"><span class="eyebrow">Worked samples</span><h1>Samples</h1>
-        <div class="page-head__meta"><span>Expected vs produced allocations for the worked samples${Array.isArray(rows) ? html` · <b>${fmt.int(matched)}/${fmt.int(rows.length)}</b> exact` : ''}</span></div></div></div>
+      <div class="page-head"><div class="page-head__title"><h1>Samples</h1>
+        <p class="page-head__sub">The run scored against the reference sample output.</p></div></div>
       ${missingBanner(data && data.missing)}
-      ${card({ id: 'scoring', title: 'Sample scoring', sub: 'Scored against the reference sample output', body: scoring == null ? missingNote('Sample scoring') : !scoring.length ? emptyNote('No sample measures.') : html`<div class="measures">${scoring.map((m) => html`<div class="measure"><div class="measure__name">${m.measure}</div><div class="measure__value">${sampleValue(m)}</div>${m.detail ? html`<div class="measure__detail">${m.detail}</div>` : ''}</div>`)}</div>` })}
-      <div class="mt">${card({ id: 'samples', title: 'Allocations: expected vs got', count: Array.isArray(rows) ? list.length : null, flush: true,
-        right: Array.isArray(rows) ? html`<div class="seg" role="group" aria-label="Rows to show"><button type="button" data-only="0" aria-pressed="${!only}">All</button><button type="button" data-only="1" aria-pressed="${only}">Mismatches only</button></div>` : '',
+      <div class="grid">${hero()}</div>
+      <div class="section">
+        <h2 class="sub-h" style="font-size:16px;color:var(--ink);margin-bottom:16px">Sample scoring</h2>
+        ${scoring == null ? missingNote('Sample scoring') : !scoring.length ? emptyNote('No sample measures.') : html`<div class="tiles tiles--3 tiles--align">${scoring.map((m) => tile({ label: m.measure, value: sampleValue(m), sub: m.detail || ' ' }))}</div>`}
+      </div>
+      <div class="grid">${card({ id: 'samples', cls: 's-12', title: 'Allocations: expected vs got', count: Array.isArray(rows) ? list.length : null, flush: true,
+        tools: Array.isArray(rows) ? html`<div class="seg" role="group" aria-label="Rows to show"><button type="button" data-only="0" aria-pressed="${!only}">All</button><button type="button" data-only="1" aria-pressed="${only}">Mismatches only</button></div>` : '',
         body: rows == null ? html`<div class="card__body">${missingNote('Sample comparison')}</div>` : !list.length ? html`<div class="card__body">${emptyNote(only ? 'Every sample matches exactly.' : 'No sample rows.')}</div>` : html`
           <div class="table-wrap" tabindex="0" role="region" aria-label="Samples table"><table class="data">
-            <thead><tr><th scope="col">Case</th><th scope="col">Match</th><th scope="col">Expected allocations</th><th scope="col">Got allocations</th><th scope="col" class="num">Expected unallocated</th><th scope="col" class="num">Got unallocated</th></tr></thead>
+            <thead><tr><th scope="col">Case</th><th scope="col">Match</th><th scope="col">Expected allocations</th><th scope="col">Got allocations</th><th scope="col" class="num">Unallocated</th></tr></thead>
             <tbody>${list.map((r) => {
               const exp = normAllocs(r.expected_allocations), got = normAllocs(r.got_allocations);
               const uMatch = Number(r.expected_unallocated) === Number(r.got_unallocated);
               return html`<tr>
                 <td><a class="mono" href="#/case/${encodeURIComponent(r.case_id)}">${r.case_id}</a></td>
-                <td>${r.allocation_match ? html`<span class="match" style="color:var(--good-ink)">${statusIcon('pass', 'Match')}Exact</span>` : html`<span class="match" style="color:var(--bad-ink)">${statusIcon('fail', 'Mismatch')}Differs</span>`}</td>
+                <td>${r.allocation_match ? html`<span class="match t-pass">${statusIcon('pass', 'Match')}Exact</span>` : html`<span class="match t-fail">${statusIcon('fail', 'Mismatch')}Differs</span>`}</td>
                 <td>${allocList(exp, null)}</td><td>${allocList(got, exp)}</td>
-                <td class="num">${fmt.money(Number(r.expected_unallocated))}</td>
-                <td class="num"><span class="${uMatch ? '' : 'diff'}">${fmt.money(Number(r.got_unallocated))}</span></td>
+                <td class="num">${uMatch ? fmt.money(Number(r.got_unallocated)) : html`<span class="diff">${fmt.money(Number(r.got_unallocated))}</span><span class="sub-num">expected ${fmt.money(Number(r.expected_unallocated))}</span>`}</td>
               </tr>`;
-            })}</tbody></table></div>
-          <div class="card__foot">Highlighted values differ from the expected sample output.</div>` })}</div>`;
+            })}</tbody></table></div>`,
+        foot: Array.isArray(rows) && list.length ? 'Highlighted values differ from the expected sample output.' : '' })}</div>`;
   };
   ctx.main.innerHTML = String(render());
   ctx.main.addEventListener('click', (e) => {
@@ -1501,59 +1737,71 @@ async function viewEvaluation(ctx) {
     const groups = new Map();
     for (const r of rates) { const g = String(r.group || 'other').toLowerCase(); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(r); }
     const order = [...GROUP_ORDER.filter((g) => groups.has(g)), ...[...groups.keys()].filter((g) => !GROUP_ORDER.includes(g))];
-    const bar = (r) => {
-      const applied = (r.pass || 0) + (r.warn || 0) + (r.fail || 0);
-      if (!applied) return html`<span class="muted">not applicable</span>`;
-      const w = (n) => (100 * n) / applied;
-      return html`<div class="inline-bar"><div class="inline-bar__track" role="img" aria-label="${r.pass} pass, ${r.warn} warn, ${r.fail} fail of ${applied} applied">
-        <i style="width:${w(r.pass || 0)}%;background:var(--good)"></i><i style="width:${w(r.warn || 0)}%;background:var(--warn)"></i><i style="width:${w(r.fail || 0)}%;background:var(--bad)"></i></div>
-        <span class="inline-bar__val">${fmt.share(r.pass || 0, applied)}</span></div>`;
-    };
-    ratesBody = html`<div class="table-wrap" tabindex="0" role="region" aria-label="Check pass rates"><table class="data">
-      <thead><tr><th scope="col">Check</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Warn</th><th scope="col" class="num">Fail</th><th scope="col" class="num">Skip</th><th scope="col" style="min-width:200px">Pass rate (where applied)</th></tr></thead>
-      ${order.map((g) => html`<tbody><tr class="group-row"><th scope="rowgroup" colspan="6" style="position:static;background:var(--surface-2);text-transform:uppercase;letter-spacing:.05em">${fmt.human(g)}</th></tr>
-        ${groups.get(g).map((r) => html`<tr><th scope="row" style="position:static;background:none;font-weight:500;color:var(--text);font-size:13px;white-space:normal">${fmt.human(r.name)}</th>
-          <td class="num">${fmt.int(r.pass)}</td><td class="num ${r.warn ? '' : 'muted'}">${r.warn ? html`<b style="color:var(--warn-ink)">${fmt.int(r.warn)}</b>` : fmt.int(r.warn)}</td>
-          <td class="num ${r.fail ? '' : 'muted'}">${r.fail ? html`<b style="color:var(--bad-ink)">${fmt.int(r.fail)}</b>` : fmt.int(r.fail)}</td>
-          <td class="num muted">${fmt.int(r.skip)}</td><td>${bar(r)}</td></tr>`)}</tbody>`)}
-    </table></div>
-    <div class="card__foot"><ul class="legend legend--row"><li><span class="sw" style="background:var(--good)" aria-hidden="true"></span>Pass</li><li><span class="sw" style="background:var(--warn)" aria-hidden="true"></span>Warn</li><li><span class="sw" style="background:var(--bad)" aria-hidden="true"></span>Fail</li><li>Skip = check not applicable to the case</li></ul></div>`;
+    const applied = (r) => (r.pass || 0) + (r.warn || 0) + (r.fail || 0);
+    const chart = html`${order.map((g) => {
+      const list = groups.get(g);
+      const gp = sum(list, (r) => r.pass), ga = sum(list, applied);
+      return html`<div class="rates-group"><span>${fmt.human(g)} · ${plural(list.length, 'check')}</span><span class="tnum">${fmt.share(gp, ga)} pass where applied</span></div>
+      <ul class="rates" aria-label="${fmt.human(g)} checks">${list.map((r) => {
+        const a = applied(r);
+        const name = fmt.human(r.name);
+        const label = `${name}: ${fmt.int(r.pass)} pass, ${fmt.int(r.warn)} warn, ${fmt.int(r.fail)} fail of ${fmt.int(a)} applied; ${fmt.int(r.skip)} not applicable`;
+        const tip = tt(name, [[fmt.share(r.pass || 0, a), 'pass where applied'], [fmt.int(r.pass), 'pass'], [fmt.int(r.warn), 'warn'], [fmt.int(r.fail), 'fail'], [fmt.int(r.skip), 'not applicable']]);
+        return html`<li class="rate">
+          <span class="rate__name">${name}</span>
+          ${a ? html`<div class="segbar" role="img" aria-label="${label}" tabindex="0" data-tt="${tip}">${['pass', 'warn', 'fail'].filter((k) => r[k] > 0).map((k) => html`<i class="seg-${k}" style="flex:${r[k]} 1 0"></i>`)}</div>` : html`<div class="segbar segbar--empty" role="img" aria-label="${name}: not applicable to any case" tabindex="0" data-tt="${tip}"></div>`}
+          <span class="rate__share">${a ? fmt.share(r.pass || 0, a) : 'n/a'}</span>
+          <span class="rate__counts">${r.warn ? html`<b class="t-warn">${fmt.int(r.warn)} warn</b> · ` : ''}${r.fail ? html`<b class="t-fail">${fmt.int(r.fail)} fail</b> · ` : ''}${fmt.int(a)} applied${r.skip ? ` · ${fmt.int(r.skip)} skipped` : ''}</span>
+        </li>`;
+      })}</ul>`;
+    })}
+    <div class="card__foot"><ul class="legend"><li>${statusIcon('pass', 'Pass')}Pass</li><li>${statusIcon('warn', 'Warn')}Warn</li><li>${statusIcon('fail', 'Fail')}Fail</li><li>Skipped = the check does not apply to the case</li></ul></div>`;
+    const table = html`<div class="table-wrap" tabindex="0" role="region" aria-label="Check pass rates table"><table class="data">
+      <thead><tr><th scope="col">Check</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Warn</th><th scope="col" class="num">Fail</th><th scope="col" class="num">Skipped</th><th scope="col" class="num">Pass rate</th></tr></thead>
+      ${order.map((g) => html`<tbody><tr class="group-row"><th scope="rowgroup" colspan="6">${fmt.human(g)}</th></tr>
+        ${groups.get(g).map((r) => html`<tr><th scope="row">${fmt.human(r.name)}</th>
+          <td class="num">${fmt.int(r.pass)}</td><td class="num ${r.warn ? 't-warn' : 'muted'}">${fmt.int(r.warn)}</td>
+          <td class="num ${r.fail ? 't-fail' : 'muted'}">${fmt.int(r.fail)}</td><td class="num muted">${fmt.int(r.skip)}</td>
+          <td class="num">${applied(r) ? fmt.share(r.pass || 0, applied(r)) : 'n/a'}</td></tr>`)}</tbody>`)}
+    </table></div>`;
+    ratesBody = chartFrame('rates', chart, table);
   }
 
-  let usageBody = '';
+  let usageTiles = '', perModel = '', byTask = '';
   if (u) {
-    const tasks = Array.isArray(u.by_task) ? u.by_task : [];
-    const tmax = Math.max(...tasks.map((t) => (t.input_tokens || 0) + (t.output_tokens || 0)), 1);
-    const mini = (k, v, note = '') => html`<div class="measure"><div class="measure__name">${k}</div><div class="measure__value">${v}</div>${note ? html`<div class="measure__detail">${note}</div>` : ''}</div>`;
-    usageBody = html`
-      <div class="measures">
-        ${mini('Requests', fmt.int(u.requests))}
-        ${mini('Model calls', fmt.int(u.calls), `${fmt.int(u.live_calls)} live · ${fmt.int(u.cache_hits)} cache hits · ${fmt.int(u.failed_calls)} failed`)}
-        ${mini('Input tokens', fmt.int(u.input_tokens))}
-        ${mini('Output tokens', fmt.int(u.output_tokens))}
-        ${mini('Tokens per request', fmt.int(u.avg_tokens_per_request), `${fmt.int(u.total_tokens)} total`)}
-        ${mini('Actual cost', fmt.money(u.actual_cost_usd), 'Free-tier keys')}
-        ${mini('List-price cost', fmt.money(u.list_cost_usd), `${fmt.money(u.list_cost_per_request_usd, 4)} per request`)}
-      </div>`;
-    var tasksTable = tasks.length ? html`<div class="table-wrap" tabindex="0" role="region" aria-label="Usage by task"><table class="data">
-      <thead><tr><th scope="col">Task</th><th scope="col" class="num">Calls</th><th scope="col" class="num">Input tokens</th><th scope="col" class="num">Output tokens</th><th scope="col" style="min-width:180px">Tokens</th></tr></thead>
-      <tbody>${tasks.map((t) => html`<tr><td class="mono">${t.task}</td><td class="num">${fmt.int(t.calls)}</td><td class="num">${fmt.int(t.input_tokens)}</td><td class="num">${fmt.int(t.output_tokens)}</td>
-        <td><div class="inline-bar"><div class="inline-bar__track" aria-hidden="true"><i style="width:${(100 * (t.input_tokens || 0)) / tmax}%;background:var(--series-alloc)"></i><i style="width:${(100 * (t.output_tokens || 0)) / tmax}%;background:var(--step-llm)"></i></div><span class="inline-bar__val">${fmt.share((t.input_tokens || 0) + (t.output_tokens || 0), u.total_tokens)}</span></div></td></tr>`)}</tbody></table></div>
-      <div class="card__foot"><ul class="legend legend--row"><li><span class="sw" style="background:var(--series-alloc)" aria-hidden="true"></span>Input tokens</li><li><span class="sw" style="background:var(--step-llm)" aria-hidden="true"></span>Output tokens</li></ul></div>` : html`<div class="card__body">${emptyNote('No per-task breakdown.')}</div>`;
+    usageTiles = html`<div class="tiles tiles--3 tiles--align">
+      ${tile({ label: 'Requests', value: fmt.int(u.requests), sub: `${fmt.int(u.calls)} model calls` })}
+      ${tile({ label: 'Model calls', value: fmt.int(u.calls), sub: `${fmt.int(u.live_calls)} live · ${fmt.int(u.cache_hits)} cache hits · ${fmt.int(u.failed_calls)} failed` })}
+      ${tile({ label: 'Tokens', value: fmt.compact(u.total_tokens), sub: `${fmt.int(u.input_tokens)} in · ${fmt.int(u.output_tokens)} out` })}
+      ${tile({ label: 'Tokens per request', value: fmt.int(u.avg_tokens_per_request), sub: 'Average over all requests' })}
+      ${tile({ label: 'Actual cost', value: fmt.money(u.actual_cost_usd), sub: 'Free-tier keys' })}
+      ${tile({ label: 'List-price cost', value: fmt.money(u.list_cost_usd), sub: `${fmt.money(u.list_cost_per_request_usd, 4)} per request` })}
+    </div>`;
+    const models = Array.isArray(u.per_model) ? [...u.per_model].sort((a, b) => (b.calls || 0) - (a.calls || 0)) : [];
+    perModel = card({ id: 'per-model', cls: 's-12', title: 'Per model', flush: true, body: models.length ? modelTable(models, u) : html`<div class="card__body">${emptyNote('No model calls recorded.')}</div>` });
+    const tasks = Array.isArray(u.by_task) ? [...u.by_task].sort((a, b) => (b.input_tokens || 0) + (b.output_tokens || 0) - (a.input_tokens || 0) - (a.output_tokens || 0)) : [];
+    const ttot = (t) => (t.input_tokens || 0) + (t.output_tokens || 0);
+    const tmax = Math.max(...tasks.map(ttot), 1);
+    byTask = card({ id: 'by-task', cls: 's-12', title: 'By task', flush: true, body: tasks.length ? html`<div class="table-wrap" tabindex="0" role="region" aria-label="Usage per task"><table class="data usage-table">
+      <colgroup><col class="u-name"><col class="u-calls"><col class="u-in"><col class="u-out"><col class="u-bar"><col class="u-last"></colgroup>
+      <thead><tr><th scope="col">Task</th><th scope="col" class="num">Calls</th><th scope="col" class="num">Input tokens</th><th scope="col" class="num">Output tokens</th><th scope="col">Share of tokens</th><th scope="col" class="num">Tokens per call</th></tr></thead>
+      <tbody>${tasks.map((t) => html`<tr><th scope="row"><span class="mono">${t.task}</span></th><td class="num">${fmt.int(t.calls)}</td><td class="num">${fmt.int(t.input_tokens)}</td><td class="num">${fmt.int(t.output_tokens)}</td>
+        <td><div class="cell-bar"><span class="bar1" role="img" aria-label="${fmt.share(ttot(t), u.total_tokens)} of tokens" data-tt="${tt(t.task, [[fmt.int(ttot(t)), 'tokens'], [fmt.share(ttot(t), u.total_tokens), 'of all tokens']])}"><i style="width:${((100 * ttot(t)) / tmax).toFixed(2)}%"></i></span><span class="val">${fmt.share(ttot(t), u.total_tokens)}</span></div></td>
+        <td class="num">${t.calls ? fmt.int(ttot(t) / t.calls) : DASH}</td></tr>`)}</tbody></table></div>` : html`<div class="card__body">${emptyNote('No per-task breakdown.')}</div>` });
   }
 
   ctx.main.innerHTML = String(html`
-    <div class="page-head"><div class="page-head__title"><span class="eyebrow">Evaluator and usage</span><h1>Evaluation</h1>
-      <div class="page-head__meta">${c ? html`<span><b>${fmt.int(c.PASS)}</b> PASS · <b>${fmt.int(c.WARN)}</b> WARN · <b>${fmt.int(c.FAIL)}</b> FAIL over ${fmt.int(c.cases)} cases</span>` : ''}
-        <a href="#/cases?verdict=WARN">View WARN cases</a><a href="#/cases?verdict=FAIL">View FAIL cases</a></div></div></div>
+    <div class="page-head"><div class="page-head__title"><h1>Evaluation</h1>
+      <p class="page-head__sub">${c ? html`<b>${fmt.int(c.PASS)}</b> pass · <b>${fmt.int(c.WARN)}</b> warn · <b>${fmt.int(c.FAIL)}</b> fail over ${fmt.int(c.cases)} cases · ` : ''}<a href="#/cases?verdict=WARN">View warnings</a> · <a href="#/cases?verdict=FAIL">View failures</a></p></div></div>
     ${missingBanner(s.missing)}
-    ${s.usage_note ? html`<div class="note" style="margin-bottom:16px">${raw(ICON.info)}<span>${s.usage_note}</span></div>` : ''}
-    ${card({ id: 'rates', title: 'Check pass rates', sub: 'Every check the evaluator runs, grouped by evidence, reasoning and decision', flush: true, body: ratesBody })}
-    <div class="mt">${card({ id: 'usage', title: 'Usage and cost', sub: u && u.run_id ? html`Usage ledger for run <span class="mono">${u.run_id}</span>` : '', body: u ? usageBody : missingNote('The usage report') })}</div>
-    ${u ? html`<div class="stack mt">
-      ${card({ id: 'per-model', title: 'Per model', flush: true, body: modelTable(u.per_model, u) })}
-      ${card({ id: 'by-task', title: 'By task', flush: true, body: tasksTable })}
-    </div>` : ''}`);
+    ${s.usage_note ? html`<div class="note banner">${raw(ICON.info)}<span>${s.usage_note}</span></div>` : ''}
+    <div class="grid">${card({ id: 'rates', cls: 's-12', title: 'Check pass rates', sub: 'Every check the evaluator runs, grouped by evidence, reasoning and decision', flush: true, tools: rates && rates.length ? tableToggle('rates', 'check pass rates') : '', body: ratesBody })}</div>
+    <div class="section">
+      <h2 style="margin-bottom:${u && u.run_id ? '4px' : '16px'}">Usage and cost</h2>
+      ${u && u.run_id ? html`<p class="card__sub" style="margin:0 0 16px">Usage ledger for run <span class="mono">${u.run_id}</span></p>` : ''}
+      ${u ? usageTiles : missingNote('The usage report')}
+    </div>
+    ${u ? html`<div class="grid">${perModel}${byTask}</div>` : ''}`);
 }
 
 /* =========================================================================
@@ -1569,8 +1817,24 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ']' && main.dataset.next) location.hash = `#/case/${encodeURIComponent(main.dataset.next)}`;
 });
 
+// Table toggles (chart <-> table twin); state survives re-renders within the session.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-table-toggle]');
+  if (!b) return;
+  const key = b.dataset.tableToggle;
+  const on = !state.tables.has(key);
+  if (on) state.tables.add(key); else state.tables.delete(key);
+  $$('[data-table-toggle]').filter((x) => x.dataset.tableToggle === key).forEach((x) => x.setAttribute('aria-pressed', String(on)));
+  $$('[data-cf]').filter((f) => f.dataset.cf === key).forEach((f) => {
+    const [chart, table] = f.children;
+    chart.hidden = on;
+    table.hidden = !on;
+  });
+  hideTip();
+});
+
 window.addEventListener('hashchange', () => {
-  // Clear per-view data hooks; views attach listeners to #main, so replace it to drop them.
+  // Views attach listeners to #main, so replace it to drop them.
   const old = $('#main');
   const fresh = old.cloneNode(false);
   old.replaceWith(fresh);
@@ -1578,5 +1842,7 @@ window.addEventListener('hashchange', () => {
 });
 
 if (!location.hash) history.replaceState(null, '', `${location.pathname}${location.search}#/overview`);
+initTooltips();
+initTheme();
 router();
 loadChrome();

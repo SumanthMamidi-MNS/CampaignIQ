@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <title>CampaignIQ · Run dashboard</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b4fa0'/%3E%3Cpath d='M9 21V13M16 21V9M23 21v-5' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23257de0'/%3E%3Cpath d='M9 21V13M16 21V9M23 21v-5' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    /* Apply a saved theme before first paint; it beats prefers-color-scheme both ways. */
+    try { var t = localStorage.getItem('ciq-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* storage blocked */ }
+  </script>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
@@ -19,7 +23,6 @@
           <path d="M9 21V13M16 21V9M23 21v-5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
         </svg>
         <span class="brand__name">CampaignIQ</span>
-        <span class="brand__sub">Run dashboard</span>
       </a>
       <nav class="app-nav" aria-label="Primary">
         <ul>
@@ -29,19 +32,25 @@
           <li><a href="#/evaluation" data-route="evaluation">Evaluation</a></li>
         </ul>
       </nav>
-      <div class="run-chip" id="run-chip" aria-live="polite"></div>
+      <div class="app-header__end">
+        <div class="run-chip" id="run-chip"></div>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.6 10.2A5.8 5.8 0 0 1 5.8 2.4a5.8 5.8 0 1 0 7.8 7.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main" class="app-main" tabindex="-1">
-    <div class="state state--loading" role="status">
-      <span class="spinner" aria-hidden="true"></span> Loading dashboard…
-    </div>
+    <div class="state" role="status"><span class="spinner" aria-hidden="true"></span>Loading dashboard…</div>
   </main>
 
   <footer class="app-footer">
-    <span>CampaignIQ · read-only view of the scored run</span>
-    <span id="health" class="health"></span>
+    <div class="app-footer__inner">
+      <span>CampaignIQ · read-only view of the scored run</span>
+      <span id="health" class="health"></span>
+    </div>
   </footer>
 
   <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>

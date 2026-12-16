@@ -30,6 +30,9 @@ Living plan, focused on completion. Results are announced 2026-12-15.
 ## Phase 6 — Dashboard ✅ (2026-12-13)
 - Read-only local dashboard (stdlib server + vanilla JS) over the shipped artifacts: overview, cases, case detail with trace timeline, samples, evaluation. Verified in the browser at desktop and mobile widths; start.bat opens it.
 
+## Phase 7 — Dashboard v2 redesign ✅ (2026-12-16)
+- Research-backed spec (docs/dashboard_design.md) implemented in code/dashboard/static: inverted-pyramid Overview, aligned 12-column grid, no donut, thin same-ramp bars, overflow-free tables, collapsible evaluator rail, dark/light theme. Checked at 1440/1280/1024/768/390.
+
 ## Remaining / next
 - Final (2026-12-13): evaluator 499 PASS / 1 WARN (reviewed false positive) / 0 FAIL on 500 cases. Samples: 37/37 allocations, 270/270 metrics, 7/7 tests, 7/7 creatives, 0/30 unrequested. 147 tests pass, ruff clean.
 - Submission files built and verified (19/19 packager checks) in submission/: code.zip, output.csv, chat_transcript.zip.

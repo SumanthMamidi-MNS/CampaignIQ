@@ -14,3 +14,6 @@ Redo after the quota reset plus three trap fixes (played window, conditional tes
 
 ## 2026-12-13 (dashboard)
 GitHub collapsed to a single main branch. Built a read-only dashboard (stdlib API + vanilla JS UI, evaluator JSON export) over the shipped results, verified it in the browser, and made start.bat set up and open it (start.bat run regenerates results). 155 tests pass.
+
+## 2026-12-16 (dashboard v2)
+Redesigned the dashboard per a research-backed spec (docs/dashboard_design.md): hero figure plus aligned stat tiles instead of the donut, thin same-ramp campaign bars, an overflow-free Cases table, a case page with a stat strip and collapsible evaluator rail, and dark/light themes. Verified at 1280/375 by the lead and at 5 widths by the frontend subagent.
