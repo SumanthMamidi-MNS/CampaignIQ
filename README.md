@@ -1,155 +1,208 @@
-# CampaignIQ
+<div align="center">
 
-**An evidence-grounded AI agent that decides where a marketing agency's next ad dollar should go.**
+<img src="docs/assets/banner.svg" alt="CampaignIQ" width="100%">
 
-Built for the [HackerRank Orchestrate](docs/challenge/README.md) challenge (December 2026). For each client request, CampaignIQ reads the campaign brief, performance reports, A/B tests and the creatives themselves (copy, images and video), then returns a budget plan that the evidence can defend.
+### Where should a client's next ad dollar go? CampaignIQ answers with evidence.
 
-- **Allocates:** which ads to fund, in which eligible placements, and how much.
-- **Protects:** the client's secondary-metric limit (return rate, uninstall rate and so on), spend caps, and the evidence cutoff date.
-- **Holds back:** unsupported money stays unallocated, with what would release it.
-- **Explains:** completed A/B results, creative edits citing exact timestamps, image details or copy lines, and follow-up tests with cost, sample size and timing.
+It reads the campaign brief, performance reports, A/B tests and the creatives themselves,
+then returns a budget plan that every number in the data can defend.
 
-An evaluator then re-derives every decision from the raw records, and a local **dashboard** lets you browse every plan, check and agent trace.
+[![Built for HackerRank Orchestrate](https://img.shields.io/badge/built_for-HackerRank_Orchestrate_Dec_2026-2EC866?labelColor=0b1220)](docs/challenge/README.md)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white&labelColor=0b1220)](#run-it)
+[![Google Gemini](https://img.shields.io/badge/Google-Gemini-8E75B2?logo=googlegemini&logoColor=white&labelColor=0b1220)](#how-it-works)
+[![Groq fallback](https://img.shields.io/badge/Groq-fallback-F55036?labelColor=0b1220)](#how-it-works)
+[![Evaluator: 499/500 pass](https://img.shields.io/badge/evaluator-499%2F500_pass-1F845A?labelColor=0b1220)](#tests-and-measured-quality)
+[![Tests: 155 passing](https://img.shields.io/badge/tests-155_passing-1F845A?labelColor=0b1220)](#tests-and-measured-quality)
+[![Dashboard: zero dependencies](https://img.shields.io/badge/dashboard-zero_dependencies-257DE0?labelColor=0b1220)](#screenshots)
 
----
+</div>
 
-## Results
+> [!NOTE]
+> Built for **HackerRank Orchestrate (December 2026)**, the challenge *Are the Campaigns Working?*:
+> decide, across 500 client requests from 30 campaigns, which ads to fund, where to run them and how much to spend.
 
-Final run over all **500 scored requests** (30 client campaigns):
+## The problem
 
-| Measure | Result |
-| --- | --- |
-| Output contract and constraints | 500/500 plans valid: budget reconciled, caps and eligibility respected, citations visible at the cutoff |
-| Evaluator verdicts (one per request) | **499 PASS · 1 WARN · 0 FAIL** |
-| Worked samples: allocations and unallocated budget | **37/37** exact |
-| Worked samples: decision metrics | **270/270** (value, status and limit check) |
-| Worked samples: A/B findings · proposed tests · creative edits | 2/2 · 7/7 · 7/7, and 0/30 added where not requested |
-| Worked samples: citation overlap | 94.8% recall · 99.3% precision |
-| Token usage | 4.60M tokens over 1,304 model calls, about 9.2k per request |
-| Cost | $0 on free tiers; about $2.44 for all 500 at paid list prices (about $0.005 per request) |
+It's budget review day at a marketing agency. One ad gets the most clicks. Another brings in more
+fulfilled orders. The latest results from a third market are still coming in. Each client has a fixed
+budget, a result to improve, and a limit on a second metric they must protect, such as returns at or
+below 8% or uninstalls at or below 10%.
 
-The single WARN (case_412) has been reviewed and is a false positive; see [`code/README.md`](code/README.md#results-final-submitted-run).
+The right answer hides in the raw records. One delivery ran to an audience that can't be booked. A
+"winning" A/B arm was padded with a non-randomized refill. A video test showed viewers only a 4-second
+cut. A test price lives in a signed quote, not in the question. An LLM that skims will confidently fund
+the wrong ad.
 
----
+## What it does
 
-## Example
+| | |
+|---|---|
+| **Reads** | Retrieves the brief, eligible placements, spend caps, delivery and outcome reports, A/B tests, video playback segments and the creatives. A record counts only if it was reported **by the evidence cutoff**. |
+| **Interprets** | An LLM reads each question for its twists: a closed market, a value per unit stated only in the text, a minimum-outcome rule, a creative required by placement approval. Every change it proposes must **cite a record**, or it is dropped. |
+| **Allocates** | A deterministic optimizer ranks eligible ad × placement pairs that are *confirmed* within the client's limit and fills each up to its cap and the budget. |
+| **Holds back** | Money the evidence can't support stays **unallocated**, and the plan says what would release it. |
+| **Explains** | Completed A/B results with both arms; creative edits that cite exact **timestamps**, image details or copy lines; follow-up tests with cost, sample size, result date and budget/deadline fit. |
+| **Proves** | An evaluator re-derives every plan from the raw records and gives **one verdict per request**: evidence, reasoning and decision checks. |
+| **Shows** | A local dashboard to browse every plan, check and agent trace, with no dependencies and working offline. |
 
-**Request (case_50, abridged):** *"Reserve the supported rollout in New York City and Chicago first. Use the signed New York placement quote to price the test and decide whether both arms can report by January 31."*
+**Design principle: the LLM reads and reasons, code computes every number.** Allocations, metrics,
+test costs and dates are never produced by the model. The model's text is accepted only if every number
+in it appears in the evidence, and every citation is visible at the cutoff.
 
-The price isn't in the question. It's in a signed limit record: **$22 per arm, a $6 setup fee, 15 recipients per arm, 18 assigned per day, and 2 review days**. CampaignIQ finds the record, does the arithmetic in code, and returns (abridged from `output.csv`):
+## Screenshots
 
-```json
-{"allocations": [{"ad_variant_id": "ad_01", "scope": {"scope_id": "scope_287"}, "allocation_usd": 47},
-                 {"ad_variant_id": "ad_05", "scope": {"scope_id": "scope_288"}, "allocation_usd": 68}],
- "unallocated_budget_usd": 51,
- "proposed_test": {"arms": ["ad_01 (model check prompt)", "ad_05 (general safety)"],
-                   "estimated_cost_usd": 50.0, "available_for_test_usd": 51.0, "fits_budget": true,
-                   "sample_per_arm": 15, "delivery_days": 1, "review_days": 2,
-                   "result_date": "2026-01-31", "fits_deadline": true,
-                   "decision_rule": "Switch if cost_per_outcome is lower and kit_eligibility_rejection_rate <= 12.0% after both arms settle."}}
-```
-
-$51 stays unallocated because ad_01 hit its signed cap and ad_05 failed the 12% rejection limit in New York, and the plan says so.
-
----
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/screenshots/1-overview.png" alt="Run overview with the hero verdict and stat tiles" width="100%"><br>
+      <sub>Overview: 499 of 500 plans pass; budget, tokens and cost at a glance.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/screenshots/2-light-theme.png" alt="The overview in light theme" width="100%"><br>
+      <sub>Light and dark themes, remembered across visits.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/screenshots/3-campaign-budget.png" alt="Budget allocated per campaign" width="100%"><br>
+      <sub>Allocated vs. held back for all 30 campaigns; a row opens its cases.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/screenshots/4-cases.png" alt="Searchable table of all 500 cases" width="100%"><br>
+      <sub>All 500 requests, with search, filters and sorting kept in the link.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/screenshots/5-case-detail.png" alt="Case detail with request, stat strip and evaluator" width="100%"><br>
+      <sub>A case: the client request, the split, and the evaluator's verdict.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/screenshots/6-decision-metrics.png" alt="Decision metrics and a proposed test priced from a quote" width="100%"><br>
+      <sub>ad_05 fails the 12% limit; the quote-priced test reports by Jan 31.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/screenshots/7-ab-refill-trap.png" alt="A/B finding that excludes a non-randomized refill" width="100%"><br>
+      <sub>A/B trap: the refill wasn't randomized, so the clean "lift" reverses.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/screenshots/8-evaluation.png" alt="Evaluator check pass rates" width="100%"><br>
+      <sub>18 evaluator checks across evidence, reasoning and decision.</sub>
+    </td>
+  </tr>
+</table>
 
 ## How it works
 
-```text
-request ─► cutoff-aware evidence tools ─► LLM interprets the question ─► validated, cited overrides
-                                                                              │
-  plan ◄─ validate & repair ◄─ LLM writes the reasoning ◄─ creative / A-B tools ◄─ deterministic optimizer
+```
+request ─► evidence tools (cutoff-aware) ─► LLM reads the question ─► cited overrides
+                                                                          │
+                                       validated: record exists, visible, in this case
+                                                                          │
+plan ◄─ validate & repair ◄─ LLM writes reasoning ◄─ A/B · video tools ◄─ optimizer
 ```
 
-**Code computes every number; the LLM reads and reasons.**
+- **Evidence at the cutoff.** Only records reported by the request's `as_of` date count, using the latest
+  report per delivery. A NULL count with a settle date is *pending* and never funds a pair.
+- **Optimizer.** Eligible, limit-passing pairs are ranked by the client's objective (lowest cost per outcome,
+  most confirmed outcomes, or highest net value) and filled up to min(ad cap, placement room, budget).
+  This reproduces all 37 worked sample allocations exactly.
+- **Creative catalog.** A single cached Gemini vision pass over all 91 images and videos gives timestamped
+  shots, on-screen text and the moment the product first appears, so plans cite exact moments.
+- **Evidence traps handled in code:** videos that played only a cut window, A/B arms padded by
+  non-randomized refills (in case_219 the "lift" reverses), conditional test requests, test quotes in
+  signed records, future-dated limits, and ad caps below placement caps.
+- **Free-tier friendly.** A model pool (Gemini 3.5 Flash → 3.5/3.1 Flash-Lite → Groq gpt-oss-120b → Qwen),
+  one rate limiter per model, skipping of exhausted daily quotas, and a response cache. About 9.2k tokens
+  per request.
 
-| Stage | Owner | What it does |
-| --- | --- | --- |
-| Evidence | Code | Retrieves the brief, scopes, performance, limits, A/B tests, video segments and creatives. A record is visible only if it was reported by the cutoff. |
-| Interpret | LLM | Reads the question for constraints (closed markets, minimum outcomes, per-unit values, required creatives, test quotes). Each override must cite a record or it is dropped. |
-| Optimize | Code | Ranks eligible, limit-passing ad × placement pairs by the client's objective and fills them up to the scope cap, ad cap and budget. Reproduces all 37 sample allocations. |
-| Creatives | VLM, cached | One Gemini pass over all 91 media files gives timestamped shots, on-screen text and when the product or app first appears. |
-| Compose | LLM | Writes A/B findings, creative recommendations, proposed tests and the rationale, using only numbers that code computed. |
-| Validate | Code | Checks the output contract, budget, caps, eligibility, cutoff and citations, and that every number is grounded. One repair attempt, then a deterministic fallback. |
+## Tech
 
-**Models:** Gemini 3.5 Flash, falling back to Gemini 3.5 / 3.1 Flash-Lite and then Groq (gpt-oss-120b, Qwen). Each model has its own rate limiter, and an exhausted daily quota moves the run to the next model. All responses are cached.
+Python 3.12 · SQLite · Google Gemini (`google-genai`) · Groq · `imageio-ffmpeg` · standard-library HTTP
+server · vanilla JS/CSS dashboard · pytest · ruff
 
----
+```
+code/agent/        data, metrics, optimizer, tools, LLM client, planner, checks, prompts
+code/evaluation/   evaluator: per-case verdicts, sample scoring, usage and cost report
+code/dashboard/    read-only local dashboard: stdlib server, JSON API, static UI
+code/scripts/      creative catalog builder, redo-list builder, submission packager
+code/traces/       one trace per request: tools, LLM calls, tokens, overrides, checks
+code/tests/        test suite
+docs/              PRD, architecture, decisions, phases, dashboard design spec
+```
 
-## Evidence traps it handles
+## Run it
 
-The dataset hides decisive details in the raw records. CampaignIQ detects each of these in code and explains it in the plan:
-
-| Trap | What CampaignIQ does |
-| --- | --- |
-| Results reported after the cutoff or still pending | Ignores them, never funds on a pending secondary, and says when the result settles |
-| Strong numbers from an ineligible audience | Never funds an ineligible scope |
-| Ad cap below the placement cap | Gives the leftover room to the next-best passing ad |
-| "Next release" limits dated after the deadline | Doesn't apply them |
-| A/B tests that showed viewers only a **cut** of the video | Cites timestamps only inside the window that actually played |
-| A treatment arm padded by a **non-randomized refill** | Compares the randomized blocks only and doesn't credit the pooled lift (in case_219 it reverses) |
-| "Test only if the current cohort has a settled count of zero" | Evaluates the condition against the latest visible report |
-| Test prices, sample sizes and review days hidden in **signed records** | Parses them and computes cost, result date and fit in code |
-| A/B tests that changed several things at once | Credits the full ad, not a single element, and proposes an isolating test |
-
----
-
-## Quick start
-
-**Requirements:** Python 3.12+ and a [Gemini API key](https://aistudio.google.com/apikey). The free tier works; a Groq key is optional.
+**Prerequisites:** Python 3.12+ and a [Gemini API key](https://aistudio.google.com/apikey) (the free tier
+works). A Groq key is optional.
 
 ```powershell
-copy code\.env.example code\.env     # add GEMINI_API_KEY (and optionally GROQ_API_KEY)
-.\start.bat                          # sets up .venv and deps, then opens the dashboard (generates results only if missing)
-.\start.bat run                      # regenerates output.csv with the agent, evaluates, then opens the dashboard
+copy code\.env.example code\.env     # add GEMINI_API_KEY (Groq key optional)
+.\start.bat                          # sets up .venv, then opens the dashboard
+.\start.bat run                      # rerun the agent first (uses API quota)
 ```
 
-Any OS:
+Any OS (on macOS/Linux use `.venv/bin/python`):
 
 ```bash
-python -m venv .venv && .venv/Scripts/python -m pip install -r code/requirements.txt   # .venv/bin/python on macOS/Linux
-.venv/Scripts/python code/main.py --workers 4 --resume     # writes output.csv (500 plans)
-.venv/Scripts/python code/evaluation/main.py               # writes evaluation.md and usage_report.md
-.venv/Scripts/python code/main.py --offline --sample       # LLM-free deterministic check: 37/37 samples
-.venv/Scripts/python code/dashboard/server.py --open      # dashboard at http://127.0.0.1:8765
-.venv/Scripts/python -m pytest code/tests -q               # test suite
+python -m venv .venv
+.venv/Scripts/python -m pip install -r code/requirements.txt
+.venv/Scripts/python code/main.py --workers 4 --resume  # 500 plans → output.csv
+.venv/Scripts/python code/evaluation/main.py            # evaluation + usage reports
+.venv/Scripts/python code/dashboard/server.py --open    # http://127.0.0.1:8765
 ```
 
-Design details, the evaluator, configuration, traces and reproducibility notes are in **[code/README.md](code/README.md)**.
+No API key? `python code/main.py --offline` runs the deterministic path. Its allocations match the LLM run except in the 23 cases where a cited LLM override applies.
 
----
+## Tests and measured quality
 
-## Dashboard
+```powershell
+.venv\Scripts\python -m pytest code\tests -q          # 155 tests
+.venv\Scripts\python -m ruff check code               # lint
+.venv\Scripts\python code\main.py --offline --sample  # 37/37 worked samples, no LLM
+```
 
-A read-only local dashboard (`code/dashboard/`, Python standard library and vanilla JS; works offline) built from the shipped results:
-
-- **Overview:** verdicts, budget allocated vs. held back per campaign, outputs mix, evidence traps handled, and model usage and cost.
-- **Cases:** all 500 requests, with search, filters (verdict, objective, campaign, tests, creatives, trap tags) and sortable columns.
-- **Case detail:** the request, the allocation, decision metrics with limit checks, A/B findings and proposed tests with feasibility, creative edits, evidence, the evaluator's checks, and the agent's step-by-step trace.
-- **Samples and Evaluation:** the 37 worked samples (expected vs. produced), check pass rates, and token and cost breakdowns.
-
-The API is documented in [`code/dashboard/API.md`](code/dashboard/API.md).
-
----
-
-## Repository layout
-
-| Path | Contents |
+| Measure | Result |
 | --- | --- |
-| [`code/agent/`](code/agent/) | Data layer, metrics, optimizer, tools, LLM client, planner, validators, prompts |
-| [`code/evaluation/`](code/evaluation/) | Evaluator plus the generated [`evaluation.md`](code/evaluation/evaluation.md), `evaluation.json` and [`usage_report.md`](code/evaluation/usage_report.md) |
-| [`code/dashboard/`](code/dashboard/) | Read-only local dashboard: stdlib server, JSON API and static UI |
-| [`code/traces/scored/`](code/traces/scored/) | One trace per request: tool calls, LLM calls with token counts, overrides, validator results |
-| [`code/artifacts/`](code/artifacts/) | Cached creative catalog and the sample run |
-| [`code/tests/`](code/tests/) | Test suite |
-| [`docs/`](docs/) | PRD, architecture, decision log, phases, build log |
-| [`dataset/`](dataset/) · [`docs/challenge/`](docs/challenge/) · [`AGENTS.md`](AGENTS.md) | Challenge inputs and rules, unchanged (see Acknowledgements) |
-| `start.bat` | One-click Windows launcher |
+| Worked samples: allocations and unallocated budget | **37/37** exact |
+| Worked samples: decision metrics (value, status, limit check) | **270/270** |
+| Worked samples: A/B findings · proposed tests · creative edits | 2/2 · 7/7 · 7/7, with none added where not requested (0/30) |
+| Worked samples: citation overlap | 94.8% recall · 99.3% precision |
+| All 500 requests: evaluator verdicts | **499 PASS · 1 WARN · 0 FAIL** |
+| Tokens and cost | 4.60M tokens over 1,304 calls; $0 on free tiers (about $2.44 at list prices) |
 
-**Tech stack:** Python 3.12 · SQLite · Google Gemini (`google-genai`) · Groq · `imageio-ffmpeg` · pytest · ruff
+The 37 worked samples are the only ground truth, so treat the 500-request verdicts as a consistency
+guard, not an accuracy claim. The evaluator reuses the agent's data layer, and it recomputes every number
+from the raw records to compensate. The one WARN (case_412) was reviewed: it is the valid control of the
+refill trap, and the evaluator's generic "asks about a test" rule flags it anyway.
+Details: [code/README.md](code/README.md) · [evaluation report](code/evaluation/evaluation.md) ·
+[usage report](code/evaluation/usage_report.md).
 
----
+## Limits and next steps
+
+- **Mixed prompt versions.** Free-tier daily quotas meant fixes were applied with targeted `--redo` runs, so
+  cases ran on prompt versions v2–v5. Each trace records the prompt hash it actually used. A single rerun on
+  one version is the cleanest next step.
+- **Lighter models did most of the work.** The free tier allows only 20 Gemini 3.5 Flash requests per day,
+  so most calls used Flash-Lite and Groq. A stronger model would sharpen the wording; it wouldn't change
+  the numbers.
+- **Some request signals are pattern-based.** Detecting "propose a test" or "only if the count is zero" uses
+  phrasing patterns calibrated on the samples. The *answers* always come from evidence, but new phrasings
+  could be missed.
+- **The evaluator isn't fully independent** (see above). A separate implementation and an LLM judge on
+  every case are next.
+
+## Documentation
+
+Architecture, decision log, phases and the dashboard design spec are in [docs/](docs/). The full solution
+guide (configuration, traces, reproducibility) is in [code/README.md](code/README.md).
 
 ## Acknowledgements
 
-The challenge kit belongs to **HackerRank**, from [interviewstreet/hackerrank-orchestrate-december26](https://github.com/interviewstreet/hackerrank-orchestrate-december26). That covers the dataset (including the synthetic performance data and the third-party brand creatives used for evaluation), the challenge brief and rules in `docs/challenge/`, and `AGENTS.md`. The CampaignIQ agent, evaluator and documentation are the author's work.
+The challenge kit belongs to **HackerRank**
+([interviewstreet/hackerrank-orchestrate-december26](https://github.com/interviewstreet/hackerrank-orchestrate-december26)).
+That covers the dataset (synthetic performance data and the third-party brand creatives used for
+evaluation), the challenge brief in [docs/challenge/](docs/challenge/) and `AGENTS.md`. CampaignIQ itself
+(the agent, evaluator, dashboard and documentation) is the author's work.
