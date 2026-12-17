@@ -7,15 +7,14 @@
 It reads the campaign brief, performance reports, A/B tests and the creatives themselves,
 then returns a budget plan that every number in the data can defend.
 
-[![Built for HackerRank Orchestrate](https://img.shields.io/badge/HackerRank-Orchestrate_%E2%80%9926-FFB547?labelColor=0b1220&style=for-the-badge)](docs/challenge/README.md)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-4DA3FF?logo=python&logoColor=white&labelColor=0b1220&style=for-the-badge)](#run-it)
-[![Google Gemini](https://img.shields.io/badge/Gemini-primary-7C5CFF?logo=googlegemini&logoColor=white&labelColor=0b1220&style=for-the-badge)](#how-it-works)
-[![Groq fallback](https://img.shields.io/badge/Groq-fallback-C084FC?labelColor=0b1220&style=for-the-badge)](#how-it-works)
-<br>
-[![Evaluator: 499/500 pass](https://img.shields.io/badge/evaluator-499%2F500_pass-2DD4A7?labelColor=0b1220&style=for-the-badge)](#tests-and-measured-quality)
-[![Tests: 155 passing](https://img.shields.io/badge/tests-155_passing-2DD4A7?labelColor=0b1220&style=for-the-badge)](#tests-and-measured-quality)
-[![Dashboard: zero dependencies](https://img.shields.io/badge/dashboard-0_dependencies-38BDF8?labelColor=0b1220&style=for-the-badge)](#screenshots)
-[![License: MIT](https://img.shields.io/badge/license-MIT-FFB547?labelColor=0b1220&style=for-the-badge)](LICENSE)
+[![Built for HackerRank Orchestrate](https://img.shields.io/badge/built_for-HackerRank_Orchestrate_2026-FFB547?labelColor=172B4D)](docs/challenge/README.md)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-4DA3FF?logo=python&logoColor=white&labelColor=172B4D)](#run-it)
+[![Google Gemini](https://img.shields.io/badge/Google-Gemini-7C5CFF?logo=googlegemini&logoColor=white&labelColor=172B4D)](#how-it-works)
+[![Groq fallback](https://img.shields.io/badge/Groq-fallback-C084FC?labelColor=172B4D)](#how-it-works)
+[![Evaluator: 499/500 pass](https://img.shields.io/badge/evaluator-499%2F500_pass-2DD4A7?labelColor=172B4D)](#tests-and-measured-quality)
+[![Tests: 155 passing](https://img.shields.io/badge/tests-155_passing-2DD4A7?labelColor=172B4D)](#tests-and-measured-quality)
+[![Dashboard: zero dependencies](https://img.shields.io/badge/dashboard-zero_dependencies-38BDF8?labelColor=172B4D)](#screenshots)
+[![License: MIT](https://img.shields.io/badge/license-MIT-FFB547?labelColor=172B4D)](LICENSE)
 
 </div>
 

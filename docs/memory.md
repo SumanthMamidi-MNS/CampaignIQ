@@ -19,4 +19,4 @@ GitHub collapsed to a single main branch. Built a read-only dashboard (stdlib AP
 Redesigned the dashboard per a research-backed spec (docs/dashboard_design.md): hero figure plus aligned stat tiles instead of the donut, thin same-ramp campaign bars, an overflow-free Cases table, a case page with a stat strip and collapsible evaluator rail, and dark/light themes. Verified at 1280/375 by the lead and at 5 widths by the frontend subagent.
 
 ## 2026-12-17 (README brand)
-Replaced the SVG banner with a rendered PNG (Bricolage Grotesque wordmark with a gradient "IQ", mono budget-split motif, source in docs/assets/banner.html), restyled the badges as for-the-badge in the banner palette, and added the MIT license.
+Replaced the SVG banner with a rendered PNG (Bricolage Grotesque wordmark with a gradient "IQ", mono budget-split motif, source in docs/assets/banner.html), recolored the badges in the banner palette (flat style with a 172B4D label, matching Decision-Ledger), and added the MIT license.
