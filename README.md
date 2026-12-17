@@ -1,19 +1,21 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="CampaignIQ" width="100%">
+<img src="docs/assets/banner.png" alt="CampaignIQ" width="100%">
 
 ### Where should a client's next ad dollar go? CampaignIQ answers with evidence.
 
 It reads the campaign brief, performance reports, A/B tests and the creatives themselves,
 then returns a budget plan that every number in the data can defend.
 
-[![Built for HackerRank Orchestrate](https://img.shields.io/badge/built_for-HackerRank_Orchestrate_Dec_2026-2EC866?labelColor=0b1220)](docs/challenge/README.md)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white&labelColor=0b1220)](#run-it)
-[![Google Gemini](https://img.shields.io/badge/Google-Gemini-8E75B2?logo=googlegemini&logoColor=white&labelColor=0b1220)](#how-it-works)
-[![Groq fallback](https://img.shields.io/badge/Groq-fallback-F55036?labelColor=0b1220)](#how-it-works)
-[![Evaluator: 499/500 pass](https://img.shields.io/badge/evaluator-499%2F500_pass-1F845A?labelColor=0b1220)](#tests-and-measured-quality)
-[![Tests: 155 passing](https://img.shields.io/badge/tests-155_passing-1F845A?labelColor=0b1220)](#tests-and-measured-quality)
-[![Dashboard: zero dependencies](https://img.shields.io/badge/dashboard-zero_dependencies-257DE0?labelColor=0b1220)](#screenshots)
+[![Built for HackerRank Orchestrate](https://img.shields.io/badge/HackerRank-Orchestrate_%E2%80%9926-FFB547?labelColor=0b1220&style=for-the-badge)](docs/challenge/README.md)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-4DA3FF?logo=python&logoColor=white&labelColor=0b1220&style=for-the-badge)](#run-it)
+[![Google Gemini](https://img.shields.io/badge/Gemini-primary-7C5CFF?logo=googlegemini&logoColor=white&labelColor=0b1220&style=for-the-badge)](#how-it-works)
+[![Groq fallback](https://img.shields.io/badge/Groq-fallback-C084FC?labelColor=0b1220&style=for-the-badge)](#how-it-works)
+<br>
+[![Evaluator: 499/500 pass](https://img.shields.io/badge/evaluator-499%2F500_pass-2DD4A7?labelColor=0b1220&style=for-the-badge)](#tests-and-measured-quality)
+[![Tests: 155 passing](https://img.shields.io/badge/tests-155_passing-2DD4A7?labelColor=0b1220&style=for-the-badge)](#tests-and-measured-quality)
+[![Dashboard: zero dependencies](https://img.shields.io/badge/dashboard-0_dependencies-38BDF8?labelColor=0b1220&style=for-the-badge)](#screenshots)
+[![License: MIT](https://img.shields.io/badge/license-MIT-FFB547?labelColor=0b1220&style=for-the-badge)](LICENSE)
 
 </div>
 
@@ -206,3 +208,9 @@ The challenge kit belongs to **HackerRank**
 That covers the dataset (synthetic performance data and the third-party brand creatives used for
 evaluation), the challenge brief in [docs/challenge/](docs/challenge/) and `AGENTS.md`. CampaignIQ itself
 (the agent, evaluator, dashboard and documentation) is the author's work.
+
+## License
+
+The CampaignIQ code and documentation are released under the [MIT License](LICENSE).
+The HackerRank challenge kit (the dataset, the brief in `docs/challenge/` and `AGENTS.md`) is not
+covered by this license; it belongs to HackerRank, as described above.
