@@ -25,3 +25,6 @@ code/artifacts/sample_run.csv
 
 # Local Claude Code / preview config
 /.claude/
+
+# Local AI-assistant project instructions (kept on this machine, not published)
+/CLAUDE.md
